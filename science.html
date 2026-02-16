@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science - AbbVie | Pushing the Boundaries of What's Possible</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ============================================
+           SCIENCE PAGE - SPECIFIC STYLES
+           ============================================ */
+
+        /* Therapeutic Areas Grid */
+        .therapeutic-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .therapeutic-card {
+            border-radius: var(--radius-card);
+            padding: 48px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+        }
+
+        .therapeutic-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .therapeutic-card::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 200px;
+            height: 200px;
+            border-radius: var(--radius-circle);
+            background: rgba(255, 255, 255, 0.06);
+            transition: transform 0.6s var(--ease-smooth);
+        }
+
+        .therapeutic-card:hover::before {
+            transform: scale(1.3);
+        }
+
+        .therapeutic-card::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: -40px;
+            width: 140px;
+            height: 140px;
+            border-radius: var(--radius-circle);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .therapeutic-card.purple-card {
+            background: linear-gradient(135deg, #6B3FA0 0%, #8B5FC0 100%);
+        }
+
+        .therapeutic-card.blue-card {
+            background: linear-gradient(135deg, #0052CC 0%, #0077FF 100%);
+        }
+
+        .therapeutic-card.navy-card {
+            background: linear-gradient(135deg, #071D49 0%, #0A3070 100%);
+        }
+
+        .therapeutic-card.teal-card {
+            background: linear-gradient(135deg, #0D7C5F 0%, #2E8540 100%);
+        }
+
+        .therapeutic-card-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .therapeutic-card-icon svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+        .therapeutic-card h3 {
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .therapeutic-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.85);
+            position: relative;
+            z-index: 1;
+        }
+
+        .therapeutic-card .card-cta {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--white);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap var(--transition-fast);
+            position: relative;
+            z-index: 1;
+        }
+
+        .therapeutic-card .card-cta svg {
+            width: 16px;
+            height: 16px;
+            transition: transform var(--transition-fast);
+        }
+
+        .therapeutic-card:hover .card-cta svg {
+            transform: translateX(4px);
+        }
+
+        .therapeutic-card:hover .card-cta {
+            gap: 12px;
+        }
+
+        /* Pipeline Section */
+        .pipeline-wrapper {
+            margin-top: 60px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .pipeline-table {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            min-width: 700px;
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .pipeline-col {
+            border-right: 1px solid var(--border-color);
+        }
+
+        .pipeline-col:last-child {
+            border-right: none;
+        }
+
+        .pipeline-header {
+            padding: 20px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            border-bottom: 3px solid var(--blue-brand);
+        }
+
+        .pipeline-col:nth-child(1) .pipeline-header {
+            background: rgba(0, 102, 245, 0.06);
+            border-bottom-color: var(--blue-light);
+        }
+
+        .pipeline-col:nth-child(2) .pipeline-header {
+            background: rgba(0, 102, 245, 0.08);
+            border-bottom-color: var(--blue-brand);
+        }
+
+        .pipeline-col:nth-child(3) .pipeline-header {
+            background: rgba(107, 63, 160, 0.08);
+            border-bottom-color: var(--purple-accent);
+        }
+
+        .pipeline-col:nth-child(4) .pipeline-header {
+            background: rgba(46, 133, 64, 0.08);
+            border-bottom-color: var(--green-accent);
+        }
+
+        .pipeline-items {
+            padding: 16px;
+        }
+
+        .pipeline-item {
+            background: var(--off-white);
+            border-radius: var(--radius-small);
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            transition: all var(--transition-fast);
+            cursor: default;
+        }
+
+        .pipeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .pipeline-item:hover {
+            background: var(--gray-200);
+            transform: translateX(4px);
+        }
+
+        .pipeline-item-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 4px;
+        }
+
+        .pipeline-item-indication {
+            font-size: 12px;
+            color: var(--gray-600);
+            line-height: 1.4;
+        }
+
+        .pipeline-item-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-top: 6px;
+        }
+
+        .tag-immunology { background: rgba(107, 63, 160, 0.12); color: var(--purple-accent); }
+        .tag-oncology { background: rgba(0, 102, 245, 0.12); color: var(--blue-brand); }
+        .tag-neuro { background: rgba(7, 29, 73, 0.1); color: var(--navy-dark); }
+        .tag-eye { background: rgba(46, 133, 64, 0.12); color: var(--green-accent); }
+
+        /* Research Approach Section */
+        .research-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .research-text .eyebrow {
+            color: var(--purple-accent);
+        }
+
+        .research-text h2 {
+            font-size: clamp(28px, 3vw, 42px);
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .research-text p {
+            font-size: 17px;
+            line-height: 1.75;
+            color: var(--gray-700);
+            margin-bottom: 16px;
+        }
+
+        .research-text p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .research-image {
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            height: 520px;
+            position: relative;
+        }
+
+        .research-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-smooth);
+        }
+
+        .research-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .research-image .floating-stat {
+            position: absolute;
+            bottom: 32px;
+            left: 32px;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px 28px;
+            box-shadow: 0 8px 32px rgba(7, 29, 73, 0.15);
+        }
+
+        .floating-stat .stat-num {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--blue-brand);
+            line-height: 1;
+        }
+
+        .floating-stat .stat-txt {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-top: 4px;
+        }
+
+        /* Clinical Trials Section */
+        .clinical-trials-card {
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            position: relative;
+            height: 440px;
+            display: flex;
+            align-items: center;
+        }
+
+        .clinical-trials-card .card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .clinical-trials-card .card-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-smooth);
+        }
+
+        .clinical-trials-card:hover .card-bg img {
+            transform: scale(1.03);
+        }
+
+        .clinical-trials-card .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(7, 29, 73, 0.92) 0%,
+                rgba(7, 29, 73, 0.7) 50%,
+                rgba(7, 29, 73, 0.5) 100%
+            );
+            z-index: 1;
+        }
+
+        .clinical-trials-card .card-content {
+            position: relative;
+            z-index: 2;
+            padding: 64px;
+            max-width: 560px;
+        }
+
+        .clinical-trials-card .card-content .eyebrow {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .clinical-trials-card .card-content h2 {
+            color: var(--white);
+            font-size: 36px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .clinical-trials-card .card-content p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 32px;
+        }
+
+        .btn-white-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 14px 28px;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-white-outline:hover {
+            background: white;
+            color: var(--navy-dark);
+            border-color: white;
+        }
+
+        .btn-white-outline svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Publications Section */
+        .publications-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 60px;
+        }
+
+        .publication-card {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-card);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 320px;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth);
+        }
+
+        .publication-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card);
+            border-color: transparent;
+        }
+
+        .publication-date {
+            font-size: 13px;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+
+        .publication-journal {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--purple-accent);
+            margin-bottom: 16px;
+        }
+
+        .publication-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.45;
+            color: var(--navy-dark);
+            margin-bottom: 20px;
+        }
+
+        .publication-card .cta-link {
+            margin-top: auto;
+        }
+
+        /* ============================================
+           SCIENCE PAGE - RESPONSIVE
+           ============================================ */
+        @media (max-width: 1200px) {
+            .research-split {
+                gap: 48px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .therapeutic-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .therapeutic-card {
+                height: auto;
+                min-height: 260px;
+            }
+
+            .research-split {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .research-image {
+                height: 380px;
+            }
+
+            .publications-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .clinical-trials-card {
+                height: 380px;
+            }
+
+            .clinical-trials-card .card-content {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .therapeutic-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .therapeutic-card {
+                padding: 36px;
+                min-height: 220px;
+            }
+
+            .pipeline-table {
+                min-width: 600px;
+            }
+
+            .research-split {
+                grid-template-columns: 1fr;
+            }
+
+            .research-image {
+                height: 300px;
+            }
+
+            .clinical-trials-card {
+                height: auto;
+                min-height: 360px;
+            }
+
+            .clinical-trials-card .card-content {
+                padding: 32px;
+            }
+
+            .clinical-trials-card .card-content h2 {
+                font-size: 28px;
+            }
+
+            .publications-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .publication-card {
+                min-height: auto;
+                padding: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#mainContent" class="skip-to-content">Skip to Main Content</a>
+
+    <nav class="main-nav" id="mainNav">
+        <div class="container nav-content">
+            <a href="index.html" class="logo-link" aria-label="AbbVie Home">
+                <img src="logo.png" alt="AbbVie" style="height: 32px; width: auto;">
+            </a>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="who-we-are.html">Who We Are</a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-title">Who We Are</div>
+                        <div class="mega-menu-links">
+                            <a href="who-we-are.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="who-we-are.html#leaders">Our Leaders <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="who-we-are.html#principles">Our Principles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="who-we-are.html#stories">Our Stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="who-we-are.html#positions">Positions &amp; Views <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <a href="science.html" class="active">Science</a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-title">Science</div>
+                        <div class="mega-menu-links">
+                            <a href="science.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="science.html#areas">Areas of Focus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="science.html#pipeline">Pipeline <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="science.html#trials">Clinical Trials <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="science.html#people">Our People <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="science.html#partner">Partner with Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <a href="patients.html">Patients</a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-title">Patients</div>
+                        <div class="mega-menu-links">
+                            <a href="patients.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="patients.html#support">Patient Support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="patients.html#assistance">Patient Assistance <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="patients.html#access">Patient Access &amp; Affordability <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <a href="join-us.html">Join Us</a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-title">Join Us</div>
+                        <div class="mega-menu-links">
+                            <a href="join-us.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="join-us.html#life">Life at AbbVie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="join-us.html#accommodations">Reasonable Accommodations <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <a href="sustainability.html">Sustainability</a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-title">Sustainability</div>
+                        <div class="mega-menu-links">
+                            <a href="sustainability.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="sustainability.html#foundation">AbbVie Foundation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="sustainability.html#esg">ESG Reports <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="nav-utilities">
+                <div class="utility-wrapper" style="position:relative;">
+                    <button class="utility-link" id="moreBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        More
+                    </button>
+                    <div class="more-dropdown" id="moreDropdown">
+                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2z"/></svg> News Center</a>
+                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Investors</a>
+                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 3l-4 4-4-4"/></svg> Contract Manufacturing</a>
+                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Medical Information</a>
+                    </div>
+                </div>
+                <div class="utility-wrapper" style="position:relative;">
+                    <button class="utility-link" id="globalBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        Global
+                    </button>
+                    <div class="global-dropdown" id="globalDropdown">
+                        <div class="global-dropdown-title">Select a Region</div>
+                        <div class="global-regions">
+                            <a href="#">United States <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="#">Europe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="#">Asia Pacific <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="#">Latin America <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="#">Middle East &amp; Africa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="#">Canada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+                <button class="search-btn" id="searchOpen" aria-label="Search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+                <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="nav-backdrop" id="navBackdrop"></div>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="who-we-are.html">Who We Are</a>
+        <a href="science.html">Science</a>
+        <a href="patients.html">Patients</a>
+        <a href="join-us.html">Join Us</a>
+        <a href="sustainability.html">Sustainability</a>
+    </div>
+
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-close" id="searchClose">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <div class="search-overlay-inner">
+            <input type="text" placeholder="What are you looking for?" id="searchInput" autocomplete="off">
+        </div>
+    </div>
+
+    <main id="mainContent">
+        <!-- ==========================================
+             SUBPAGE HERO
+             ========================================== -->
+        <section class="hero hero-sub">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1920&q=85" alt="Scientific microscope and laboratory research">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <span class="eyebrow">Science</span>
+                    <h1 class="h1-hero">Pushing the boundaries of what's possible.</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             THERAPEUTIC AREAS SECTION
+             ========================================== -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow">Therapeutic Areas</span>
+                        <h2 class="h2-section">Focused on areas of <span class="accent-purple">unmet medical need.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">We focus our efforts in therapeutic areas where we can leverage our deep scientific expertise and unique capabilities to create transformative medicines for patients around the world.</p>
+                        <a href="#" class="cta-link">Explore All Areas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+                </div>
+
+                <div class="therapeutic-grid">
+                    <!-- Immunology -->
+                    <div class="therapeutic-card purple-card reveal reveal-delay-1">
+                        <div>
+                            <div class="therapeutic-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <h3>Immunology</h3>
+                            <p>Leading the way in immunology with treatments that help patients living with chronic immune-mediated diseases reclaim their lives.</p>
+                        </div>
+                        <a href="#" class="card-cta">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+                    <!-- Oncology -->
+                    <div class="therapeutic-card blue-card reveal reveal-delay-2">
+                        <div>
+                            <div class="therapeutic-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                            </div>
+                            <h3>Oncology</h3>
+                            <p>Pioneering novel therapies that target key pathways in blood cancers and solid tumors to improve outcomes for patients with cancer.</p>
+                        </div>
+                        <a href="#" class="card-cta">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+                    <!-- Neuroscience -->
+                    <div class="therapeutic-card navy-card reveal reveal-delay-3">
+                        <div>
+                            <div class="therapeutic-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2z"/></svg>
+                            </div>
+                            <h3>Neuroscience</h3>
+                            <p>Addressing some of the most complex neurological and psychiatric disorders, including migraine, Parkinson's disease, and Alzheimer's.</p>
+                        </div>
+                        <a href="#" class="card-cta">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+                    <!-- Eye Care -->
+                    <div class="therapeutic-card teal-card reveal reveal-delay-4">
+                        <div>
+                            <div class="therapeutic-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </div>
+                            <h3>Eye Care</h3>
+                            <p>Developing innovative treatments across the full spectrum of eye care, from dry eye disease to glaucoma and retinal conditions.</p>
+                        </div>
+                        <a href="#" class="card-cta">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             PIPELINE SECTION
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow">Our Pipeline</span>
+                        <h2 class="h2-section">Advancing a <span class="accent-blue">robust pipeline.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">Our pipeline includes more than 90 compounds and products in development across immunology, oncology, neuroscience, eye care, and aesthetics.</p>
+                        <a href="#" class="cta-link">View Full Pipeline <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+                </div>
+
+                <div class="pipeline-wrapper reveal">
+                    <div class="pipeline-table">
+                        <!-- Phase 1 -->
+                        <div class="pipeline-col">
+                            <div class="pipeline-header">Phase 1</div>
+                            <div class="pipeline-items">
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">ABBV-903</div>
+                                    <div class="pipeline-item-indication">Solid Tumors</div>
+                                    <span class="pipeline-item-tag tag-oncology">Oncology</span>
+                                </div>
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">ABBV-467</div>
+                                    <div class="pipeline-item-indication">BCL-2 Inhibitor</div>
+                                    <span class="pipeline-item-tag tag-oncology">Oncology</span>
+                                </div>
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">ABBV-319</div>
+                                    <div class="pipeline-item-indication">Multiple Myeloma</div>
+                                    <span class="pipeline-item-tag tag-oncology">Oncology</span>
+                                </div>
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">ABBV-744</div>
+                                    <div class="pipeline-item-indication">Parkinson's Disease</div>
+                                    <span class="pipeline-item-tag tag-neuro">Neuroscience</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Phase 2 -->
+                        <div class="pipeline-col">
+                            <div class="pipeline-header">Phase 2</div>
+                            <div class="pipeline-items">
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">ABBV-154</div>
+                                    <div class="pipeline-item-indication">Rheumatoid Arthritis</div>
+                                    <span class="pipeline-item-tag tag-immunology">Immunology</span>
+                                </div>
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">ABBV-383</div>
+                                    <div class="pipeline-item-indication">Multiple Myeloma</div>
+                                    <span class="pipeline-item-tag tag-oncology">Oncology</span>
+                                </div>
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">ABBV-951</div>
+                                    <div class="pipeline-item-indication">Alzheimer's Disease</div>
+                                    <span class="pipeline-item-tag tag-neuro">Neuroscience</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Phase 3 -->
+                        <div class="pipeline-col">
+                            <div class="pipeline-header">Phase 3</div>
+                            <div class="pipeline-items">
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">ABBV-599</div>
+                                    <div class="pipeline-item-indication">Crohn's Disease</div>
+                                    <span class="pipeline-item-tag tag-immunology">Immunology</span>
+                                </div>
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">ABBV-157</div>
+                                    <div class="pipeline-item-indication">Psoriatic Arthritis</div>
+                                    <span class="pipeline-item-tag tag-immunology">Immunology</span>
+                                </div>
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">ABBV-706</div>
+                                    <div class="pipeline-item-indication">Dry Eye Disease</div>
+                                    <span class="pipeline-item-tag tag-eye">Eye Care</span>
+                                </div>
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">ABBV-261</div>
+                                    <div class="pipeline-item-indication">Migraine Prevention</div>
+                                    <span class="pipeline-item-tag tag-neuro">Neuroscience</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Market -->
+                        <div class="pipeline-col">
+                            <div class="pipeline-header">Market</div>
+                            <div class="pipeline-items">
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">SKYRIZI</div>
+                                    <div class="pipeline-item-indication">Psoriasis, Crohn's Disease</div>
+                                    <span class="pipeline-item-tag tag-immunology">Immunology</span>
+                                </div>
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">RINVOQ</div>
+                                    <div class="pipeline-item-indication">Rheumatoid Arthritis, AD</div>
+                                    <span class="pipeline-item-tag tag-immunology">Immunology</span>
+                                </div>
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">VENCLEXTA</div>
+                                    <div class="pipeline-item-indication">CLL, AML</div>
+                                    <span class="pipeline-item-tag tag-oncology">Oncology</span>
+                                </div>
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">QULIPTA</div>
+                                    <div class="pipeline-item-indication">Migraine Prevention</div>
+                                    <span class="pipeline-item-tag tag-neuro">Neuroscience</span>
+                                </div>
+                                <div class="pipeline-item">
+                                    <div class="pipeline-item-name">VUITY</div>
+                                    <div class="pipeline-item-indication">Presbyopia</div>
+                                    <span class="pipeline-item-tag tag-eye">Eye Care</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             RESEARCH APPROACH SECTION
+             ========================================== -->
+        <section class="section-padding" style="background: var(--gray-50);">
+            <div class="container">
+                <div class="research-split">
+                    <div class="research-text reveal">
+                        <span class="eyebrow">Our Approach</span>
+                        <h2>Our relentless pursuit of better science.</h2>
+                        <p>At AbbVie, we take a patient-centered approach to R&D, combining deep disease biology expertise with cutting-edge technology platforms to identify and advance the most promising therapeutic candidates.</p>
+                        <p>We leverage our proprietary drug development capabilities, including antibody-drug conjugates, small molecules, and biologics, to create differentiated therapies with the potential to transform standards of care.</p>
+                        <p>Our scientists are empowered to think boldly, challenge assumptions, and pursue breakthrough discoveries that could change the trajectory of serious diseases.</p>
+                        <a href="#" class="cta-link">Our R&D Strategy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+                    <div class="research-image reveal reveal-delay-2">
+                        <img src="https://images.unsplash.com/photo-1581093458791-9d42e3c7e117?w=800&q=80" alt="Scientist conducting laboratory research">
+                        <div class="floating-stat">
+                            <div class="stat-num">90+</div>
+                            <div class="stat-txt">Compounds in development</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CLINICAL TRIALS SECTION
+             ========================================== -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="clinical-trials-card reveal">
+                    <div class="card-bg">
+                        <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=1200&q=80" alt="Molecular structure and scientific research">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="card-content">
+                        <span class="eyebrow">Clinical Studies</span>
+                        <h2>Explore Our Clinical Trials</h2>
+                        <p>We are committed to conducting clinical trials that advance scientific understanding and bring new treatment options to patients. Find a trial near you or learn about our ongoing studies across multiple therapeutic areas.</p>
+                        <a href="#" class="btn-white-outline">
+                            Find a Trial
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             PUBLICATIONS SECTION
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow">Publications</span>
+                        <h2 class="h2-section">Latest scientific <span class="accent-purple">publications.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">Our researchers regularly publish findings in leading peer-reviewed journals, contributing to the global body of scientific knowledge.</p>
+                    </div>
+                </div>
+
+                <div class="publications-grid">
+                    <div class="publication-card reveal reveal-delay-1">
+                        <div>
+                            <div class="publication-date">January 28, 2026</div>
+                            <div class="publication-journal">The New England Journal of Medicine</div>
+                            <h4>Long-Term Efficacy and Safety of Risankizumab in Patients With Moderate-to-Severe Crohn's Disease: 3-Year Results</h4>
+                        </div>
+                        <a href="#" class="cta-link">Read Publication <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+                    <div class="publication-card reveal reveal-delay-2">
+                        <div>
+                            <div class="publication-date">January 15, 2026</div>
+                            <div class="publication-journal">The Lancet Oncology</div>
+                            <h4>Venetoclax Plus Azacitidine in Previously Untreated Acute Myeloid Leukemia: Updated 4-Year Survival Data</h4>
+                        </div>
+                        <a href="#" class="cta-link">Read Publication <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+                    <div class="publication-card reveal reveal-delay-3">
+                        <div>
+                            <div class="publication-date">December 12, 2025</div>
+                            <div class="publication-journal">JAMA Neurology</div>
+                            <h4>Atogepant for the Preventive Treatment of Chronic Migraine: Sustained Efficacy Over 52 Weeks in a Randomized Trial</h4>
+                        </div>
+                        <a href="#" class="cta-link">Read Publication <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CTA BANNER
+             ========================================== -->
+        <section class="container" style="margin-bottom: 120px;">
+            <div class="cta-banner reveal">
+                <h2>Partner with us to advance science.</h2>
+                <button class="cta-btn-outline" onclick="window.location.href='#'">Get in Touch</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a href="index.html" class="footer-logo" aria-label="AbbVie Home">
+                        <img src="logo.png" alt="AbbVie" style="height: 28px; width: auto;">
+                    </a>
+                    <div class="footer-main-links">
+                        <a href="who-we-are.html">Who We Are</a>
+                        <a href="science.html">Science</a>
+                        <a href="patients.html">Patients</a>
+                        <a href="join-us.html">Join Us</a>
+                        <a href="sustainability.html">Sustainability</a>
+                    </div>
+                    <div class="social-row">
+                        <a href="#" class="social-circle" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                        <a href="#" class="social-circle" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+                        <a href="#" class="social-circle" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                        <a href="#" class="social-circle" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                        <a href="#" class="social-circle" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white"/></svg></a>
+                    </div>
+                </div>
+                <div>
+                    <span class="footer-col-title">Popular Pages</span>
+                    <ul class="footer-sub-links">
+                        <li><a href="#">Press Releases</a></li>
+                        <li><a href="#">Our Products</a></li>
+                        <li><a href="#">Clinical Trials</a></li>
+                        <li><a href="join-us.html">Careers</a></li>
+                        <li><a href="#">Investors</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <span class="footer-col-title">External Links</span>
+                    <ul class="footer-sub-links">
+                        <li><a href="#">AbbVie Contract Manufacturing</a></li>
+                        <li><a href="#">AbbVie Foundation</a></li>
+                        <li><a href="#">Allergan Aesthetics</a></li>
+                        <li><a href="#">AbbVie Pro</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AbbVie Inc. North Chicago, Illinois, U.S.A.</p>
+                <div class="footer-legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Cookie Settings</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </div>
+
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-close" id="videoModalClose">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <div class="video-modal-inner">Video Player Placeholder</div>
+    </div>
+
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-banner-inner">
+            <p class="cookie-banner-text">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies. <a href="#">Learn more</a></p>
+            <div class="cookie-banner-actions">
+                <button class="cookie-accept" id="cookieAccept">Accept All</button>
+                <button class="cookie-settings" id="cookieSettings">Cookie Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

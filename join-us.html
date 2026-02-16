@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Us - AbbVie Careers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ============================================
+           JOIN US PAGE-SPECIFIC STYLES
+           ============================================ */
+
+        /* Why AbbVie - Icon Grid */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+            margin-top: 60px;
+        }
+
+        .why-card {
+            background: var(--off-white);
+            border-radius: var(--radius-card);
+            padding: 40px 32px;
+            text-align: center;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+        }
+
+        .why-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .why-card-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--white);
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .why-card-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--blue-brand);
+        }
+
+        .why-card h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .why-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--gray-700);
+        }
+
+        /* Life at AbbVie - Photo Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            grid-template-rows: 280px 280px;
+            gap: 20px;
+            margin-top: 60px;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-smooth);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-row: 1 / 3;
+        }
+
+        .gallery-item:nth-child(2) {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .gallery-item:nth-child(3) {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .gallery-item:nth-child(4) {
+            grid-column: 1 / 3;
+            height: 260px;
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 32px;
+            background: linear-gradient(transparent, rgba(7, 29, 73, 0.7));
+        }
+
+        .gallery-item-overlay span {
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        /* Career Areas */
+        .career-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .career-card {
+            display: flex;
+            align-items: stretch;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+            cursor: pointer;
+        }
+
+        .career-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .career-accent {
+            width: 6px;
+            flex-shrink: 0;
+        }
+
+        .career-accent.blue { background: var(--blue-brand); }
+        .career-accent.purple { background: var(--purple-accent); }
+        .career-accent.navy { background: var(--navy-dark); }
+
+        .career-card-content {
+            padding: 32px 36px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .career-card-text h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .career-card-text p {
+            font-size: 15px;
+            line-height: 1.55;
+            color: var(--gray-700);
+        }
+
+        .career-card-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-circle);
+            border: 1.5px solid var(--gray-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all var(--transition-fast);
+            color: var(--navy-dark);
+        }
+
+        .career-card:hover .career-card-arrow {
+            border-color: var(--blue-brand);
+            color: var(--blue-brand);
+            background: rgba(0, 102, 245, 0.05);
+        }
+
+        .career-card-arrow svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            background: var(--off-white);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 60px;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            border-radius: var(--radius-card);
+            padding: 44px 36px;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .benefit-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--off-white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+
+        .benefit-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--blue-brand);
+        }
+
+        .benefit-card h4 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .benefit-list {
+            list-style: none;
+        }
+
+        .benefit-list li {
+            font-size: 15px;
+            line-height: 1.55;
+            color: var(--gray-700);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .benefit-list li:last-child {
+            border-bottom: none;
+        }
+
+        .benefit-list li svg {
+            width: 16px;
+            height: 16px;
+            color: var(--green-accent);
+            flex-shrink: 0;
+        }
+
+        /* Job Search CTA */
+        .job-search-section {
+            background: var(--navy-dark);
+            padding: 100px 0;
+        }
+
+        .job-search-section h2 {
+            color: var(--white);
+            font-size: clamp(32px, 3.5vw, 48px);
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .job-search-section p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .job-search-bar {
+            display: flex;
+            gap: 0;
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .job-search-bar input {
+            flex: 1;
+            padding: 20px 32px;
+            font-family: var(--font-primary);
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: var(--navy-dark);
+            background: transparent;
+            min-width: 0;
+        }
+
+        .job-search-bar input::placeholder {
+            color: var(--gray-500);
+        }
+
+        .job-search-divider {
+            width: 1px;
+            background: var(--border-color);
+            margin: 12px 0;
+        }
+
+        .job-search-bar select {
+            padding: 20px 24px;
+            font-family: var(--font-primary);
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: var(--navy-dark);
+            background: transparent;
+            cursor: pointer;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23495057' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 44px;
+            min-width: 180px;
+        }
+
+        .job-search-bar button {
+            background: var(--blue-brand);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-family: var(--font-primary);
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .job-search-bar button:hover {
+            background: #0052cc;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-card);
+            padding: 48px;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .testimonial-quote-icon {
+            width: 40px;
+            height: 40px;
+            color: var(--blue-brand);
+            opacity: 0.3;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-quote {
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--navy-dark);
+            font-style: italic;
+            margin-bottom: 32px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .testimonial-photo {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-circle);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .testimonial-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-name {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .testimonial-role {
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        /* Responsive - Page Specific */
+        @media (max-width: 1200px) {
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .career-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 260px 260px;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-row: auto;
+            }
+
+            .gallery-item:nth-child(4) {
+                grid-column: 1 / 3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .why-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .why-card {
+                padding: 32px 24px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(4, 220px);
+            }
+
+            .gallery-item:nth-child(4) {
+                grid-column: auto;
+                height: auto;
+            }
+
+            .career-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .job-search-bar {
+                flex-direction: column;
+                border-radius: var(--radius-card);
+            }
+
+            .job-search-divider {
+                width: calc(100% - 48px);
+                height: 1px;
+                margin: 0 24px;
+            }
+
+            .job-search-bar select {
+                min-width: auto;
+            }
+
+            .job-search-bar button {
+                border-radius: 0 0 var(--radius-card) var(--radius-card);
+                padding: 18px 40px;
+            }
+
+            .job-search-section {
+                padding: 60px 0;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .testimonial-card {
+                padding: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#mainContent" class="skip-to-content">Skip to Main Content</a>
+    <nav class="main-nav" id="mainNav">
+        <div class="container nav-content">
+            <a href="index.html" class="logo-link" aria-label="AbbVie Home"><img src="logo.png" alt="AbbVie" style="height: 32px; width: auto;"></a>
+            <ul class="nav-links">
+                <li><a href="who-we-are.html">Who We Are</a><div class="mega-menu"><div class="mega-menu-title">Who We Are</div><div class="mega-menu-links"><a href="who-we-are.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="who-we-are.html#leaders">Our Leaders <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="who-we-are.html#principles">Our Principles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="who-we-are.html#stories">Our Stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="who-we-are.html#positions">Positions &amp; Views <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a></div></div></li>
+                <li><a href="science.html">Science</a><div class="mega-menu"><div class="mega-menu-title">Science</div><div class="mega-menu-links"><a href="science.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="science.html#areas">Areas of Focus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="science.html#pipeline">Pipeline <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="science.html#trials">Clinical Trials <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="science.html#people">Our People <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="science.html#partner">Partner with Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a></div></div></li>
+                <li><a href="patients.html">Patients</a><div class="mega-menu"><div class="mega-menu-title">Patients</div><div class="mega-menu-links"><a href="patients.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="patients.html#support">Patient Support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="patients.html#assistance">Patient Assistance <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="patients.html#access">Patient Access &amp; Affordability <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a></div></div></li>
+                <li><a href="join-us.html" class="active">Join Us</a><div class="mega-menu"><div class="mega-menu-title">Join Us</div><div class="mega-menu-links"><a href="join-us.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="join-us.html#life">Life at AbbVie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="join-us.html#accommodations">Reasonable Accommodations <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a></div></div></li>
+                <li><a href="sustainability.html">Sustainability</a><div class="mega-menu"><div class="mega-menu-title">Sustainability</div><div class="mega-menu-links"><a href="sustainability.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="sustainability.html#foundation">AbbVie Foundation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="sustainability.html#esg">ESG Reports <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a></div></div></li>
+            </ul>
+            <div class="nav-utilities">
+                <div class="utility-wrapper" style="position:relative;"><button class="utility-link" id="moreBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> More</button><div class="more-dropdown" id="moreDropdown"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2z"/></svg> News Center</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Investors</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 3l-4 4-4-4"/></svg> Contract Manufacturing</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Medical Information</a></div></div>
+                <div class="utility-wrapper" style="position:relative;"><button class="utility-link" id="globalBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Global</button><div class="global-dropdown" id="globalDropdown"><div class="global-dropdown-title">Select a Region</div><div class="global-regions"><a href="#">United States <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="#">Europe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="#">Asia Pacific <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="#">Latin America <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="#">Middle East &amp; Africa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="#">Canada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a></div></div></div>
+                <button class="search-btn" id="searchOpen" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+                <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+    <div class="nav-backdrop" id="navBackdrop"></div>
+    <div class="mobile-nav" id="mobileNav"><a href="who-we-are.html">Who We Are</a><a href="science.html">Science</a><a href="patients.html">Patients</a><a href="join-us.html">Join Us</a><a href="sustainability.html">Sustainability</a></div>
+    <div class="search-overlay" id="searchOverlay"><div class="search-close" id="searchClose"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="search-overlay-inner"><input type="text" placeholder="What are you looking for?" id="searchInput" autocomplete="off"></div></div>
+
+    <main id="mainContent">
+        <!-- ==========================================
+             SUBPAGE HERO
+             ========================================== -->
+        <section class="hero hero-sub">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=85" alt="Team collaboration at AbbVie">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <span class="eyebrow">Join Us</span>
+                    <h1 class="h1-hero">Where purpose meets possibility.</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             WHY ABBVIE SECTION
+             ========================================== -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow accent-blue">Careers</span>
+                        <h2 class="h2-section">Why work at <span class="accent-purple">AbbVie?</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">At AbbVie, you will find a place where your work has purpose, your growth has no limits, and your contributions make a real difference in the lives of patients around the world.</p>
+                    </div>
+                </div>
+
+                <div class="why-grid">
+                    <!-- Impact -->
+                    <div class="why-card reveal reveal-delay-1">
+                        <div class="why-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </div>
+                        <h4>Impact</h4>
+                        <p>Make a meaningful difference in patients' lives every single day through groundbreaking therapies.</p>
+                    </div>
+
+                    <!-- Growth -->
+                    <div class="why-card reveal reveal-delay-2">
+                        <div class="why-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="19" x2="12" y2="5"/>
+                                <polyline points="5 12 12 5 19 12"/>
+                            </svg>
+                        </div>
+                        <h4>Growth</h4>
+                        <p>Develop your career with world-class mentors and continuous learning opportunities across the globe.</p>
+                    </div>
+
+                    <!-- Innovation -->
+                    <div class="why-card reveal reveal-delay-3">
+                        <div class="why-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 18h6"/>
+                                <path d="M10 22h4"/>
+                                <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+                            </svg>
+                        </div>
+                        <h4>Innovation</h4>
+                        <p>Work on cutting-edge science and technology that is transforming patient care worldwide.</p>
+                    </div>
+
+                    <!-- Culture -->
+                    <div class="why-card reveal reveal-delay-4">
+                        <div class="why-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h4>Culture</h4>
+                        <p>Join a diverse and inclusive community where every voice is valued and respected.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             LIFE AT ABBVIE - PHOTO GALLERY
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow accent-blue">Culture</span>
+                        <h2 class="h2-section">Life at <span class="accent-purple">AbbVie.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">We foster a collaborative, inclusive culture where people thrive. From our labs to our offices, every day brings new opportunities to grow and make a difference.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item reveal reveal-delay-1">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Modern office space at AbbVie">
+                        <div class="gallery-item-overlay">
+                            <span>Our Workspaces</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal reveal-delay-2">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80" alt="Lab work at AbbVie">
+                        <div class="gallery-item-overlay">
+                            <span>Innovation Labs</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal reveal-delay-3">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80" alt="Team meeting at AbbVie">
+                        <div class="gallery-item-overlay">
+                            <span>Team Collaboration</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal reveal-delay-4">
+                        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600&q=80" alt="Presentation at AbbVie">
+                        <div class="gallery-item-overlay">
+                            <span>Knowledge Sharing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CAREER AREAS SECTION
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow accent-blue">Opportunities</span>
+                        <h2 class="h2-section">Explore <span class="accent-blue">career areas.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">Whether you are a scientist, strategist, engineer, or analyst, there is a place for you at AbbVie. Discover where your skills and passion can make the greatest impact.</p>
+                    </div>
+                </div>
+
+                <div class="career-grid">
+                    <!-- Research & Development -->
+                    <div class="career-card reveal reveal-delay-1">
+                        <div class="career-accent blue"></div>
+                        <div class="career-card-content">
+                            <div class="career-card-text">
+                                <h4>Research &amp; Development</h4>
+                                <p>Discover and develop transformative therapies across immunology, oncology, neuroscience, and eye care.</p>
+                            </div>
+                            <div class="career-card-arrow">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Commercial -->
+                    <div class="career-card reveal reveal-delay-2">
+                        <div class="career-accent purple"></div>
+                        <div class="career-card-content">
+                            <div class="career-card-text">
+                                <h4>Commercial</h4>
+                                <p>Drive market strategy and ensure our life-changing medicines reach the patients who need them most.</p>
+                            </div>
+                            <div class="career-card-arrow">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manufacturing & Operations -->
+                    <div class="career-card reveal reveal-delay-3">
+                        <div class="career-accent navy"></div>
+                        <div class="career-card-content">
+                            <div class="career-card-text">
+                                <h4>Manufacturing &amp; Operations</h4>
+                                <p>Build and maintain the world-class facilities and processes that bring our therapies to patients globally.</p>
+                            </div>
+                            <div class="career-card-arrow">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Science & IT -->
+                    <div class="career-card reveal reveal-delay-4">
+                        <div class="career-accent blue"></div>
+                        <div class="career-card-content">
+                            <div class="career-card-text">
+                                <h4>Data Science &amp; IT</h4>
+                                <p>Leverage data, AI, and digital platforms to accelerate drug discovery and enhance business operations.</p>
+                            </div>
+                            <div class="career-card-arrow">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Finance & Business -->
+                    <div class="career-card reveal reveal-delay-1">
+                        <div class="career-accent purple"></div>
+                        <div class="career-card-content">
+                            <div class="career-card-text">
+                                <h4>Finance &amp; Business</h4>
+                                <p>Shape strategic decisions and drive sustainable growth through financial planning, analysis, and governance.</p>
+                            </div>
+                            <div class="career-card-arrow">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medical Affairs -->
+                    <div class="career-card reveal reveal-delay-2">
+                        <div class="career-accent navy"></div>
+                        <div class="career-card-content">
+                            <div class="career-card-text">
+                                <h4>Medical Affairs</h4>
+                                <p>Bridge the gap between clinical science and patient care through medical education, research, and partnerships.</p>
+                            </div>
+                            <div class="career-card-arrow">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BENEFITS SECTION
+             ========================================== -->
+        <section class="benefits-section section-padding">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow accent-blue">Benefits</span>
+                        <h2 class="h2-section">Comprehensive <span class="accent-purple">benefits.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">We invest in our people with industry-leading benefits that support your health, financial security, and work-life balance from day one.</p>
+                    </div>
+                </div>
+
+                <div class="benefits-grid">
+                    <!-- Health & Wellness -->
+                    <div class="benefit-card reveal reveal-delay-1">
+                        <div class="benefit-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <h4>Health &amp; Wellness</h4>
+                        <ul class="benefit-list">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Comprehensive medical coverage
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Dental and vision plans
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Mental health and EAP resources
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                On-site fitness centers
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Financial -->
+                    <div class="benefit-card reveal reveal-delay-2">
+                        <div class="benefit-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"/>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <h4>Financial</h4>
+                        <ul class="benefit-list">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                401(k) with company match
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Employee stock purchase plan
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Annual performance bonuses
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Tuition reimbursement
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Work-Life Balance -->
+                    <div class="benefit-card reveal reveal-delay-3">
+                        <div class="benefit-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <h4>Work-Life Balance</h4>
+                        <ul class="benefit-list">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Flexible work arrangements
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Generous paid time off
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Paid parental leave
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Volunteer time off
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             JOB SEARCH CTA
+             ========================================== -->
+        <section class="job-search-section">
+            <div class="container">
+                <h2 class="reveal">Find your next opportunity</h2>
+                <p class="reveal reveal-delay-1">Search thousands of open positions across the globe</p>
+                <div class="job-search-bar reveal reveal-delay-2">
+                    <input type="text" placeholder="Job title, keyword, or req ID">
+                    <div class="job-search-divider"></div>
+                    <select aria-label="Location">
+                        <option value="">All Locations</option>
+                        <option value="us">United States</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="de">Germany</option>
+                        <option value="jp">Japan</option>
+                        <option value="ie">Ireland</option>
+                        <option value="ca">Canada</option>
+                        <option value="pr">Puerto Rico</option>
+                    </select>
+                    <button type="button">Search Jobs</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             EMPLOYEE TESTIMONIALS
+             ========================================== -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow accent-blue">Our People</span>
+                        <h2 class="h2-section">Hear from our <span class="accent-purple">team.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">Our employees are our greatest advocates. Here is what they have to say about working at AbbVie.</p>
+                    </div>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card reveal reveal-delay-1">
+                        <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                        <p class="testimonial-quote">"What sets AbbVie apart is the genuine commitment to patients. Every day, I know my work in the lab is directly connected to improving someone's quality of life. The collaborative environment and access to cutting-edge technology make it truly exciting."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-photo">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="Marcus Chen">
+                            </div>
+                            <div>
+                                <div class="testimonial-name">Marcus Chen</div>
+                                <div class="testimonial-role">Senior Research Scientist, Immunology</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card reveal reveal-delay-2">
+                        <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                        <p class="testimonial-quote">"I joined AbbVie as an intern and have grown into a leadership role over the past eight years. The mentorship programs and investment in professional development are unmatched. I feel empowered to take on new challenges and lead cross-functional teams."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-photo">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80" alt="Sarah Mitchell">
+                            </div>
+                            <div>
+                                <div class="testimonial-name">Sarah Mitchell</div>
+                                <div class="testimonial-role">Director, Commercial Strategy</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer"><div class="container"><div class="footer-content"><div><a href="index.html" class="footer-logo" aria-label="AbbVie Home"><img src="logo.png" alt="AbbVie" style="height: 28px; width: auto;"></a><div class="footer-main-links"><a href="who-we-are.html">Who We Are</a><a href="science.html">Science</a><a href="patients.html">Patients</a><a href="join-us.html">Join Us</a><a href="sustainability.html">Sustainability</a></div><div class="social-row"><a href="#" class="social-circle" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#" class="social-circle" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a><a href="#" class="social-circle" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="#" class="social-circle" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="#" class="social-circle" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white"/></svg></a></div></div><div><span class="footer-col-title">Popular Pages</span><ul class="footer-sub-links"><li><a href="#">Press Releases</a></li><li><a href="#">Our Products</a></li><li><a href="#">Clinical Trials</a></li><li><a href="join-us.html">Careers</a></li><li><a href="#">Investors</a></li></ul></div><div><span class="footer-col-title">External Links</span><ul class="footer-sub-links"><li><a href="#">AbbVie Contract Manufacturing</a></li><li><a href="#">AbbVie Foundation</a></li><li><a href="#">Allergan Aesthetics</a></li><li><a href="#">AbbVie Pro</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 AbbVie Inc. North Chicago, Illinois, U.S.A.</p><div class="footer-legal-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Cookie Settings</a><a href="#">Contact Us</a><a href="#">Sitemap</a></div></div></div></footer>
+
+    <div class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg></div>
+    <div class="video-modal" id="videoModal"><div class="video-modal-close" id="videoModalClose"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="video-modal-inner">Video Player Placeholder</div></div>
+    <div class="cookie-banner" id="cookieBanner"><div class="cookie-banner-inner"><p class="cookie-banner-text">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies. <a href="#">Learn more</a></p><div class="cookie-banner-actions"><button class="cookie-accept" id="cookieAccept">Accept All</button><button class="cookie-settings" id="cookieSettings">Cookie Settings</button></div></div></div>
+    <script src="main.js"></script>
+</body>
+
+</html>

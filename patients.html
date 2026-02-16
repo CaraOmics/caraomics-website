@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients - AbbVie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ============================================
+           PATIENTS PAGE-SPECIFIC STYLES
+           ============================================ */
+
+        /* Support Program Cards */
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 60px;
+        }
+
+        .support-card {
+            background: var(--off-white);
+            border-radius: var(--radius-card);
+            padding: 44px 36px;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .support-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .support-card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+
+        .support-card-icon.icon-blue {
+            background: rgba(0, 102, 245, 0.1);
+            color: var(--blue-brand);
+        }
+
+        .support-card-icon.icon-purple {
+            background: rgba(107, 63, 160, 0.1);
+            color: var(--purple-accent);
+        }
+
+        .support-card-icon.icon-green {
+            background: rgba(46, 133, 64, 0.1);
+            color: var(--green-accent);
+        }
+
+        .support-card-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .support-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .support-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--gray-700);
+            flex: 1;
+        }
+
+        .support-card .cta-link {
+            margin-top: 24px;
+        }
+
+        /* Medicines / Therapeutic Area Cards */
+        .medicines-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .medicine-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-card);
+            padding: 40px 40px 40px 44px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+        }
+
+        .medicine-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .medicine-card.bar-blue::before { background: var(--blue-brand); }
+        .medicine-card.bar-purple::before { background: var(--purple-accent); }
+        .medicine-card.bar-green::before { background: var(--green-accent); }
+        .medicine-card.bar-orange::before { background: var(--orange-accent); }
+
+        .medicine-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+            border-color: transparent;
+        }
+
+        .medicine-card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .medicine-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .medicine-card-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .medicine-card.bar-blue .medicine-card-icon {
+            background: rgba(0, 102, 245, 0.08);
+            color: var(--blue-brand);
+        }
+
+        .medicine-card.bar-purple .medicine-card-icon {
+            background: rgba(107, 63, 160, 0.08);
+            color: var(--purple-accent);
+        }
+
+        .medicine-card.bar-green .medicine-card-icon {
+            background: rgba(46, 133, 64, 0.08);
+            color: var(--green-accent);
+        }
+
+        .medicine-card.bar-orange .medicine-card-icon {
+            background: rgba(207, 69, 28, 0.08);
+            color: var(--orange-accent);
+        }
+
+        .medicine-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .medicine-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--gray-700);
+        }
+
+        .medicine-card .cta-link {
+            margin-top: 16px;
+        }
+
+        /* Patient Stories Section */
+        .patient-stories-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .patient-story-image {
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            height: 520px;
+        }
+
+        .patient-story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-smooth);
+        }
+
+        .patient-story-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .patient-story-text {
+            max-width: 520px;
+        }
+
+        .quote-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--blue-brand);
+            opacity: 0.3;
+            margin-bottom: 24px;
+        }
+
+        .patient-quote {
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--navy-dark);
+            margin-bottom: 32px;
+            font-style: italic;
+        }
+
+        .patient-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 4px;
+        }
+
+        .patient-condition {
+            font-size: 15px;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        .patient-divider {
+            width: 48px;
+            height: 3px;
+            background: var(--blue-brand);
+            border-radius: 2px;
+            margin-bottom: 20px;
+        }
+
+        /* Clinical Trials Banner */
+        .clinical-trials-banner {
+            background: var(--navy-dark);
+            padding: 80px 0;
+        }
+
+        .trials-inner {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .trials-inner .eyebrow {
+            color: var(--blue-muted);
+        }
+
+        .trials-inner h2 {
+            color: var(--white);
+            font-size: clamp(32px, 3.5vw, 48px);
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.15;
+        }
+
+        .trials-inner p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 36px;
+        }
+
+        .trials-search-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--blue-brand);
+            color: var(--white);
+            padding: 18px 40px;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: 2px solid var(--blue-brand);
+        }
+
+        .trials-search-btn:hover {
+            background: transparent;
+            border-color: var(--white);
+        }
+
+        .trials-search-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* FAQ Accordion */
+        .faq-list {
+            max-width: 860px;
+            margin: 60px auto 0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .faq-item:first-child {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 0;
+            font-family: var(--font-primary);
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--navy-dark);
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            gap: 24px;
+            transition: color var(--transition-fast);
+        }
+
+        .faq-question:hover {
+            color: var(--blue-brand);
+        }
+
+        .faq-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-circle);
+            border: 1.5px solid var(--gray-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .faq-icon svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+            color: var(--navy-dark);
+        }
+
+        .faq-item.open .faq-icon {
+            background: var(--blue-brand);
+            border-color: var(--blue-brand);
+        }
+
+        .faq-item.open .faq-icon svg {
+            transform: rotate(45deg);
+            color: var(--white);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s var(--ease-smooth), padding 0.4s var(--ease-smooth);
+        }
+
+        .faq-answer-inner {
+            padding-bottom: 28px;
+        }
+
+        .faq-answer-inner p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--gray-700);
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 400px;
+        }
+
+        /* Responsive overrides for patients page */
+        @media (max-width: 1024px) {
+            .support-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .medicines-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .patient-stories-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .patient-story-image {
+                height: 400px;
+            }
+
+            .patient-story-text {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .medicines-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .patient-stories-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .patient-story-image {
+                height: 320px;
+            }
+
+            .patient-quote {
+                font-size: 20px;
+            }
+
+            .clinical-trials-banner {
+                padding: 60px 0;
+            }
+
+            .trials-inner h2 {
+                font-size: 28px;
+            }
+
+            .faq-question {
+                font-size: 17px;
+                padding: 22px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#mainContent" class="skip-to-content">Skip to Main Content</a>
+
+    <nav class="main-nav" id="mainNav">
+        <div class="container nav-content">
+            <a href="index.html" class="logo-link" aria-label="AbbVie Home">
+                <img src="logo.png" alt="AbbVie" style="height: 32px; width: auto;">
+            </a>
+            <ul class="nav-links">
+                <li><a href="who-we-are.html">Who We Are</a><div class="mega-menu"><div class="mega-menu-title">Who We Are</div><div class="mega-menu-links"><a href="who-we-are.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="who-we-are.html#leaders">Our Leaders <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="who-we-are.html#principles">Our Principles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="who-we-are.html#stories">Our Stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="who-we-are.html#positions">Positions &amp; Views <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a></div></div></li>
+                <li><a href="science.html">Science</a><div class="mega-menu"><div class="mega-menu-title">Science</div><div class="mega-menu-links"><a href="science.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="science.html#areas">Areas of Focus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="science.html#pipeline">Pipeline <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="science.html#trials">Clinical Trials <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="science.html#people">Our People <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="science.html#partner">Partner with Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a></div></div></li>
+                <li><a href="patients.html" class="active">Patients</a><div class="mega-menu"><div class="mega-menu-title">Patients</div><div class="mega-menu-links"><a href="patients.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="patients.html#support">Patient Support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="patients.html#assistance">Patient Assistance <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="patients.html#access">Patient Access &amp; Affordability <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a></div></div></li>
+                <li><a href="join-us.html">Join Us</a><div class="mega-menu"><div class="mega-menu-title">Join Us</div><div class="mega-menu-links"><a href="join-us.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="join-us.html#life">Life at AbbVie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="join-us.html#accommodations">Reasonable Accommodations <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a></div></div></li>
+                <li><a href="sustainability.html">Sustainability</a><div class="mega-menu"><div class="mega-menu-title">Sustainability</div><div class="mega-menu-links"><a href="sustainability.html">Overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="sustainability.html#foundation">AbbVie Foundation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a><a href="sustainability.html#esg">ESG Reports <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a></div></div></li>
+            </ul>
+            <div class="nav-utilities">
+                <div class="utility-wrapper" style="position:relative;">
+                    <button class="utility-link" id="moreBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> More
+                    </button>
+                    <div class="more-dropdown" id="moreDropdown">
+                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2z"/></svg> News Center</a>
+                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Investors</a>
+                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 3l-4 4-4-4"/></svg> Contract Manufacturing</a>
+                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Medical Information</a>
+                    </div>
+                </div>
+                <div class="utility-wrapper" style="position:relative;">
+                    <button class="utility-link" id="globalBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Global
+                    </button>
+                    <div class="global-dropdown" id="globalDropdown">
+                        <div class="global-dropdown-title">Select a Region</div>
+                        <div class="global-regions">
+                            <a href="#">United States <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="#">Europe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="#">Asia Pacific <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="#">Latin America <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="#">Middle East &amp; Africa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="#">Canada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+                <button class="search-btn" id="searchOpen" aria-label="Search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+                <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+    <div class="nav-backdrop" id="navBackdrop"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="who-we-are.html">Who We Are</a><a href="science.html">Science</a><a href="patients.html">Patients</a><a href="join-us.html">Join Us</a><a href="sustainability.html">Sustainability</a>
+    </div>
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-close" id="searchClose"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+        <div class="search-overlay-inner"><input type="text" placeholder="What are you looking for?" id="searchInput" autocomplete="off"></div>
+    </div>
+
+    <main id="mainContent">
+        <!-- ==========================================
+             SUBPAGE HERO
+             ========================================== -->
+        <section class="hero hero-sub">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=1920&q=85" alt="Doctor consulting with patient">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <span class="eyebrow">Patients</span>
+                    <h1 class="h1-hero">Putting patients first in everything we do.</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             PATIENT SUPPORT SECTION
+             ========================================== -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow">Patient Support</span>
+                        <h2 class="h2-section">Resources to help you on <span class="accent-purple">your journey.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">We believe that every patient deserves access to the resources, education, and support they need. Our comprehensive programs are designed to help you navigate your treatment with confidence, from diagnosis through ongoing care.</p>
+                    </div>
+                </div>
+
+                <div class="support-grid">
+                    <!-- Financial Assistance -->
+                    <div class="support-card reveal reveal-delay-1">
+                        <div class="support-card-icon icon-blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="16"/>
+                                <line x1="9" y1="11" x2="15" y2="11"/>
+                                <line x1="9" y1="13" x2="15" y2="13"/>
+                            </svg>
+                        </div>
+                        <h3>Financial Assistance</h3>
+                        <p>Eligible patients may qualify for co-pay savings, free medication programs, and other financial support to help reduce out-of-pocket costs for their treatments.</p>
+                        <a href="#" class="cta-link">Explore Programs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+
+                    <!-- Patient Education -->
+                    <div class="support-card reveal reveal-delay-2">
+                        <div class="support-card-icon icon-purple">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                            </svg>
+                        </div>
+                        <h3>Patient Education</h3>
+                        <p>Access comprehensive resources about your condition, treatment options, and lifestyle tips to help you better understand and manage your health every day.</p>
+                        <a href="#" class="cta-link">Find Resources <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+
+                    <!-- Treatment Support -->
+                    <div class="support-card reveal reveal-delay-3">
+                        <div class="support-card-icon icon-green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <h3>Treatment Support</h3>
+                        <p>From injection training to nurse support lines, our dedicated teams are here to help you feel confident and supported throughout your entire treatment journey.</p>
+                        <a href="#" class="cta-link">Get Support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             OUR MEDICINES SECTION
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow">Our Medicines</span>
+                        <h2 class="h2-section">Medicines that make <span class="accent-blue">a difference.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">We develop and deliver innovative therapies across key therapeutic areas, addressing some of the world's most complex and serious diseases to improve the lives of millions.</p>
+                    </div>
+                </div>
+
+                <div class="medicines-grid">
+                    <!-- Immunology -->
+                    <div class="medicine-card bar-blue reveal reveal-delay-1">
+                        <div class="medicine-card-header">
+                            <div class="medicine-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                            </div>
+                            <h3>Immunology</h3>
+                        </div>
+                        <p>Leading therapies for chronic immune-mediated diseases including rheumatoid arthritis, psoriasis, psoriatic arthritis, Crohn's disease, and ulcerative colitis.</p>
+                        <a href="#" class="cta-link">View Immunology <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+
+                    <!-- Oncology -->
+                    <div class="medicine-card bar-purple reveal reveal-delay-2">
+                        <div class="medicine-card-header">
+                            <div class="medicine-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M12 1v4"/>
+                                    <path d="M12 19v4"/>
+                                    <path d="M4.22 4.22l2.83 2.83"/>
+                                    <path d="M16.95 16.95l2.83 2.83"/>
+                                    <path d="M1 12h4"/>
+                                    <path d="M19 12h4"/>
+                                    <path d="M4.22 19.78l2.83-2.83"/>
+                                    <path d="M16.95 7.05l2.83-2.83"/>
+                                </svg>
+                            </div>
+                            <h3>Oncology</h3>
+                        </div>
+                        <p>Advancing targeted therapies and combination approaches for blood cancers and solid tumors, with a focus on improving outcomes for patients with hard-to-treat cancers.</p>
+                        <a href="#" class="cta-link">View Oncology <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+
+                    <!-- Neuroscience -->
+                    <div class="medicine-card bar-green reveal reveal-delay-3">
+                        <div class="medicine-card-header">
+                            <div class="medicine-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                            </div>
+                            <h3>Neuroscience</h3>
+                        </div>
+                        <p>Pioneering treatments for neurological and psychiatric conditions including migraine, Parkinson's disease, Alzheimer's disease, and other movement disorders.</p>
+                        <a href="#" class="cta-link">View Neuroscience <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+
+                    <!-- Eye Care -->
+                    <div class="medicine-card bar-orange reveal reveal-delay-4">
+                        <div class="medicine-card-header">
+                            <div class="medicine-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </div>
+                            <h3>Eye Care</h3>
+                        </div>
+                        <p>Comprehensive portfolio of eye care treatments addressing conditions from dry eye disease and glaucoma to retinal disorders, helping preserve and improve patients' vision.</p>
+                        <a href="#" class="cta-link">View Eye Care <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             PATIENT STORIES SECTION
+             ========================================== -->
+        <section class="section-padding" style="background: var(--off-white);">
+            <div class="container">
+                <div class="content-block reveal" style="margin-bottom: 0;">
+                    <div class="content-block-header">
+                        <span class="eyebrow">Patient Stories</span>
+                        <h2 class="h2-section">Real stories of <span class="accent-purple">hope and resilience.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">Behind every medicine is a person with a story. These patients inspire us to keep pushing forward in our commitment to make a remarkable impact on people's lives.</p>
+                    </div>
+                </div>
+
+                <div class="patient-stories-layout reveal">
+                    <div class="patient-story-image">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80" alt="Patient sharing their story">
+                    </div>
+                    <div class="patient-story-text">
+                        <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z"/>
+                        </svg>
+                        <p class="patient-quote">The treatment changed my life. After years of struggling with chronic pain and inflammation, I finally feel like myself again. I can play with my grandchildren, tend my garden, and enjoy the simple things I had lost.</p>
+                        <div class="patient-divider"></div>
+                        <p class="patient-name">Margaret T.</p>
+                        <p class="patient-condition">Living with Rheumatoid Arthritis</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CLINICAL TRIALS BANNER
+             ========================================== -->
+        <section class="clinical-trials-banner">
+            <div class="container">
+                <div class="trials-inner reveal">
+                    <span class="eyebrow">Clinical Research</span>
+                    <h2>Find a Clinical Trial</h2>
+                    <p>Clinical trials are essential to advancing medicine and bringing new treatment options to patients. Search our database of active studies to find a trial that may be right for you or someone you care about.</p>
+                    <a href="#" class="trials-search-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        Search Clinical Trials
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             FAQ SECTION
+             ========================================== -->
+        <section class="section-padding">
+            <div class="container">
+                <div style="text-align: center;" class="reveal">
+                    <span class="eyebrow" style="color: var(--blue-brand);">Frequently Asked Questions</span>
+                    <h2 class="h2-section" style="max-width: 600px; margin: 0 auto;">How can we <span class="accent-purple">help you?</span></h2>
+                </div>
+
+                <div class="faq-list">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item reveal reveal-delay-1">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How do I access patient assistance programs?</span>
+                            <div class="faq-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Our patient assistance programs are available to eligible individuals who need help affording their medications. You can apply through your healthcare provider, visit our dedicated patient support websites for specific medicines, or call our patient assistance hotline at 1-800-222-6885. Our team will guide you through the eligibility requirements and application process.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="faq-item reveal reveal-delay-1">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>What support programs are available for my condition?</span>
+                            <div class="faq-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>We offer condition-specific support programs across immunology, oncology, neuroscience, and eye care. These programs may include nurse educators, injection training, treatment reminders, co-pay assistance cards, and educational materials tailored to your specific condition. Visit the therapeutic area pages above or speak with your healthcare provider to learn which programs are available for your treatment.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="faq-item reveal reveal-delay-2">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How do I find a clinical trial near me?</span>
+                            <div class="faq-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>You can search for AbbVie clinical trials using our clinical trial search tool above, or visit ClinicalTrials.gov for a comprehensive listing. You can filter by condition, location, and study phase. We also recommend discussing clinical trial options with your healthcare provider, who can help determine whether a particular study may be appropriate for your situation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="faq-item reveal reveal-delay-2">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Can I get help with insurance coverage for my medication?</span>
+                            <div class="faq-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Yes. Many of our patient support programs include insurance navigation services. Our dedicated specialists can help you understand your insurance benefits, assist with prior authorizations, explore appeals when coverage is denied, and identify alternative funding sources. Contact the support program specific to your medication to connect with an insurance specialist.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 5 -->
+                    <div class="faq-item reveal reveal-delay-3">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How do I report a side effect or adverse event?</span>
+                            <div class="faq-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>If you experience a side effect while taking an AbbVie medication, please contact your healthcare provider immediately. You can also report adverse events directly to AbbVie by calling 1-800-633-9110 or by visiting the FDA's MedWatch program at medwatch.fda.gov. Your safety is our highest priority and we take all reports seriously to continually monitor the safety profiles of our medicines.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a href="index.html" class="footer-logo" aria-label="AbbVie Home"><img src="logo.png" alt="AbbVie" style="height: 28px; width: auto;"></a>
+                    <div class="footer-main-links"><a href="who-we-are.html">Who We Are</a><a href="science.html">Science</a><a href="patients.html">Patients</a><a href="join-us.html">Join Us</a><a href="sustainability.html">Sustainability</a></div>
+                    <div class="social-row">
+                        <a href="#" class="social-circle" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                        <a href="#" class="social-circle" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+                        <a href="#" class="social-circle" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                        <a href="#" class="social-circle" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                        <a href="#" class="social-circle" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white"/></svg></a>
+                    </div>
+                </div>
+                <div><span class="footer-col-title">Popular Pages</span><ul class="footer-sub-links"><li><a href="#">Press Releases</a></li><li><a href="#">Our Products</a></li><li><a href="#">Clinical Trials</a></li><li><a href="join-us.html">Careers</a></li><li><a href="#">Investors</a></li></ul></div>
+                <div><span class="footer-col-title">External Links</span><ul class="footer-sub-links"><li><a href="#">AbbVie Contract Manufacturing</a></li><li><a href="#">AbbVie Foundation</a></li><li><a href="#">Allergan Aesthetics</a></li><li><a href="#">AbbVie Pro</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AbbVie Inc. North Chicago, Illinois, U.S.A.</p>
+                <div class="footer-legal-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Cookie Settings</a><a href="#">Contact Us</a><a href="#">Sitemap</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg></div>
+    <div class="video-modal" id="videoModal"><div class="video-modal-close" id="videoModalClose"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="video-modal-inner">Video Player Placeholder</div></div>
+    <div class="cookie-banner" id="cookieBanner"><div class="cookie-banner-inner"><p class="cookie-banner-text">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies. <a href="#">Learn more</a></p><div class="cookie-banner-actions"><button class="cookie-accept" id="cookieAccept">Accept All</button><button class="cookie-settings" id="cookieSettings">Cookie Settings</button></div></div></div>
+    <script src="main.js"></script>
+</body>
+
+</html>
