@@ -4,10 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Who We Are - AbbVie</title>
+    <title>Who We Are - CaraOmics</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;600;700;800&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;600;700;800&family=Playfair+Display:ital@1&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <style>
         /* ============================================
@@ -339,23 +341,64 @@
             animation: mapPulseRing 2s ease-in-out infinite;
         }
 
-        .map-dot:nth-child(2) { animation-delay: 0.5s; }
-        .map-dot:nth-child(2)::after { animation-delay: 0.5s; }
-        .map-dot:nth-child(3) { animation-delay: 1s; }
-        .map-dot:nth-child(3)::after { animation-delay: 1s; }
-        .map-dot:nth-child(4) { animation-delay: 1.5s; }
-        .map-dot:nth-child(4)::after { animation-delay: 1.5s; }
-        .map-dot:nth-child(5) { animation-delay: 0.7s; }
-        .map-dot:nth-child(5)::after { animation-delay: 0.7s; }
+        .map-dot:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .map-dot:nth-child(2)::after {
+            animation-delay: 0.5s;
+        }
+
+        .map-dot:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .map-dot:nth-child(3)::after {
+            animation-delay: 1s;
+        }
+
+        .map-dot:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+
+        .map-dot:nth-child(4)::after {
+            animation-delay: 1.5s;
+        }
+
+        .map-dot:nth-child(5) {
+            animation-delay: 0.7s;
+        }
+
+        .map-dot:nth-child(5)::after {
+            animation-delay: 0.7s;
+        }
 
         @keyframes mapPulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.2); opacity: 0.7; }
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
         }
 
         @keyframes mapPulseRing {
-            0%, 100% { transform: scale(1); opacity: 0.4; }
-            50% { transform: scale(1.5); opacity: 0; }
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.4;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
         }
 
         /* Page-Specific Responsive */
@@ -394,7 +437,7 @@
             }
 
             .leader-card-img {
-                height: 300px;
+                height: 400px;
             }
 
             .values-grid {
@@ -443,126 +486,105 @@
 
     <nav class="main-nav" id="mainNav">
         <div class="container nav-content">
-            <a href="index.html" class="logo-link" aria-label="AbbVie Home">
-                <img src="logo.png" alt="AbbVie" style="height: 32px; width: auto;">
+            <a href="index.html" class="logo-link" aria-label="CaraOmics Home">
+                <img src="logo.png" alt="CaraOmics" style="height: 32px; width: auto;">
             </a>
 
             <ul class="nav-links">
                 <li>
                     <a href="who-we-are.html" class="active">Who We Are</a>
-                    <div class="mega-menu" data-menu="who-we-are">
-                        <div class="mega-menu-inner">
-                            <div class="mega-menu-links">
-                                <a href="who-we-are.html">Overview</a>
-                                <a href="who-we-are.html#leaders">Our Leaders</a>
-                                <a href="who-we-are.html#principles">Our Principles</a>
-                                <a href="who-we-are.html#stories">Our Stories</a>
-                                <a href="who-we-are.html#positions">Positions &amp; Views</a>
-                            </div>
-                            <button class="mega-menu-close" aria-label="Close menu">
-                                CLOSE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                            </button>
-                        </div>
-                    </div>
+
                 </li>
                 <li>
                     <a href="science.html">Science</a>
-                    <div class="mega-menu" data-menu="science">
-                        <div class="mega-menu-inner">
-                            <div class="mega-menu-links">
-                                <a href="science.html">Overview</a>
-                                <a href="science.html#areas">Areas of Focus</a>
-                                <a href="science.html#pipeline">Pipeline</a>
-                                <a href="science.html#trials">Clinical Trials</a>
-                                <a href="science.html#people">Our People</a>
-                                <a href="science.html#partner">Partner with Us</a>
-                            </div>
-                            <button class="mega-menu-close" aria-label="Close menu">
-                                CLOSE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                            </button>
-                        </div>
-                    </div>
+
                 </li>
-                <li>
-                    <a href="patients.html">Patients</a>
-                    <div class="mega-menu" data-menu="patients">
-                        <div class="mega-menu-inner">
-                            <div class="mega-menu-links">
-                                <a href="patients.html">Overview</a>
-                                <a href="patients.html#support">Patient Support</a>
-                                <a href="patients.html#assistance">Patient Assistance</a>
-                                <a href="patients.html#access">Patient Access &amp; Affordability</a>
-                            </div>
-                            <button class="mega-menu-close" aria-label="Close menu">
-                                CLOSE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                </li>
+
                 <li>
                     <a href="join-us.html">Join Us</a>
-                    <div class="mega-menu" data-menu="join-us">
-                        <div class="mega-menu-inner">
-                            <div class="mega-menu-links">
-                                <a href="join-us.html">Overview</a>
-                                <a href="join-us.html#life">Life at AbbVie</a>
-                                <a href="join-us.html#accommodations">Reasonable Accommodations</a>
-                            </div>
-                            <button class="mega-menu-close" aria-label="Close menu">
-                                CLOSE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                            </button>
-                        </div>
-                    </div>
+
                 </li>
-                <li>
-                    <a href="sustainability.html">Sustainability</a>
-                    <div class="mega-menu" data-menu="sustainability">
-                        <div class="mega-menu-inner">
-                            <div class="mega-menu-links">
-                                <a href="sustainability.html">Overview</a>
-                                <a href="sustainability.html#foundation">AbbVie Foundation</a>
-                                <a href="sustainability.html#esg">ESG Reports</a>
-                            </div>
-                            <button class="mega-menu-close" aria-label="Close menu">
-                                CLOSE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                </li>
+
             </ul>
 
             <div class="nav-utilities">
                 <div class="utility-wrapper" style="position:relative;">
                     <button class="utility-link" id="moreBtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                        More
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
                     </button>
                     <div class="more-dropdown" id="moreDropdown">
-                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2z"/></svg> News Center</a>
-                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Investors</a>
-                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 3l-4 4-4-4"/></svg> Contract Manufacturing</a>
-                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Medical Information</a>
+                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round">
+                                <path
+                                    d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2z" />
+                            </svg> News Center</a>
+                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg> Investors</a>
+                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                <path d="M16 3l-4 4-4-4" />
+                            </svg> Contract Manufacturing</a>
+                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg> Medical Information</a>
                     </div>
                 </div>
                 <div class="utility-wrapper" style="position:relative;">
                     <button class="utility-link" id="globalBtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                        Global
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
                     </button>
                     <div class="global-dropdown" id="globalDropdown">
                         <div class="global-dropdown-title">Select a Region</div>
                         <div class="global-regions">
-                            <a href="#">United States <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
-                            <a href="#">Europe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
-                            <a href="#">Asia Pacific <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
-                            <a href="#">Latin America <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
-                            <a href="#">Middle East &amp; Africa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
-                            <a href="#">Canada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                            <a href="#">United States <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></a>
+                            <a href="#">Europe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></a>
+                            <a href="#">Asia Pacific <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></a>
+                            <a href="#">Latin America <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></a>
+                            <a href="#">Middle East &amp; Africa <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></a>
+                            <a href="#">Canada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></a>
                         </div>
                     </div>
                 </div>
                 <button class="search-btn" id="searchOpen" aria-label="Search">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
                 </button>
                 <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
             </div>
@@ -574,14 +596,18 @@
     <div class="mobile-nav" id="mobileNav">
         <a href="who-we-are.html">Who We Are</a>
         <a href="science.html">Science</a>
-        <a href="patients.html">Patients</a>
+
         <a href="join-us.html">Join Us</a>
-        <a href="sustainability.html">Sustainability</a>
+
     </div>
 
     <div class="search-overlay" id="searchOverlay">
         <div class="search-close" id="searchClose">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
         </div>
         <div class="search-overlay-inner">
             <input type="text" placeholder="What are you looking for?" id="searchInput" autocomplete="off">
@@ -594,13 +620,15 @@
              ========================================== -->
         <section class="hero hero-sub">
             <div class="hero-bg">
-                <img src="https://images.unsplash.com/photo-1504439468489-c8920d796a29?w=1920&q=85" alt="Modern office building">
+                <video id="heroVid" autoplay muted loop playsinline>
+                    <source src="whoweare.mp4" type="video/mp4">
+                </video>
                 <div class="hero-overlay"></div>
             </div>
             <div class="container">
                 <div class="hero-content">
-                    <span class="eyebrow">Who We Are</span>
-                    <h1 class="h1-hero">Remarkable impact on people's lives.</h1>
+                    <!-- <span class="eyebrow">Who We Are</span> -->
+                    <h1 class="h1-hero">Who We Are</h1>
                 </div>
             </div>
         </section>
@@ -612,13 +640,21 @@
             <div class="container">
                 <div class="content-block reveal">
                     <div class="content-block-header">
-                        <span class="eyebrow accent-blue">Our Mission</span>
-                        <h2 class="h2-section">We discover and deliver innovative medicines that solve <span class="accent-purple">serious health issues.</span></h2>
+                        <span class="eyebrow accent-blue">OUR MISSION</span>
+                        <h2 class="h2-section">We eliminate the infrastructure bottleneck in Digital Health Twin
+                            development.</h2>
                     </div>
                     <div class="content-block-body mission-content">
-                        <p class="body-text">AbbVie's mission is to discover and deliver innovative medicines and solutions that address complex health issues today and tomorrow. We strive to have a remarkable impact on people's lives across several key therapeutic areas: immunology, oncology, neuroscience, and eye care, as well as products and services across our Allergan Aesthetics portfolio.</p>
-                        <p class="body-text" style="margin-top: 20px;">Founded in 2013, AbbVie has grown into one of the world's largest biopharmaceutical companies, driven by the belief that scientific innovation and patient-focused values can transform the way the world approaches health. Every day, our approximately 50,000 employees across 175+ countries are guided by our commitment to finding answers and making a lasting difference.</p>
-                        <a href="science.html" class="cta-link">Explore Our Science <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                        <p class="body-text">CaraOmics provides EU-compliant MLOps infrastructure for academic
+                            researchers and pharmaceutical companies building predictive AI models. Our platform reduces
+                            the time and cost of DHT development—letting you build in months instead of years, without
+                            hiring six specialized teams or spending millions on custom infrastructure.</p>
+                        <p class="body-text" style="margin-top: 20px;">We make regulatory compliance manageable, not a
+                            barrier to innovation.</p>
+                        <a href="science.html" class="cta-link">Explore Our Science <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                <polyline points="9 6 15 12 9 18" />
+                            </svg></a>
                     </div>
                 </div>
             </div>
@@ -631,85 +667,58 @@
             <div class="container">
                 <div class="reveal">
                     <span class="eyebrow accent-blue">Leadership</span>
-                    <h2 class="h2-section" style="max-width: 600px;">The team leading our <span class="accent-purple">bold vision forward.</span></h2>
+                    <h2 class="h2-section" style="max-width: 600px;">The team leading our <span
+                            class="accent-purple"></span>
+                        vision forward.</span></h2>
                 </div>
 
-                <div class="leadership-grid">
-                    <div class="leader-card reveal reveal-delay-1">
-                        <div class="leader-card-img">
-                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="Robert A. Michael">
-                            <div class="leader-card-overlay">
-                                <span>View Bio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></span>
-                            </div>
+                <div class="leadership-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <!-- Colm Coffey -->
+                    <div class="leader-card reveal reveal-delay-1" style="cursor: default;">
+                        <div class="leader-card-img" style="height: 520px;">
+                            <img src="founder_colm.png" alt="Colm Coffey">
                         </div>
                         <div class="leader-card-info">
-                            <h4>Robert A. Michael</h4>
-                            <p>Chairman &amp; Chief Executive Officer</p>
+                            <h4>Colm Coffey</h4>
+                            <p style="font-weight: 600; color: var(--blue-brand); margin-bottom: 16px;">Co-founder & CEO
+                            </p>
+                            <p class="body-text" style="font-size: 15px; margin-bottom: 12px;">Originally from Ireland
+                                and now based in Amsterdam, I help companies in regulated industries make the most of
+                                AI—from initial concept and experimentation all the way through to production deployment
+                                on the cloud.</p>
+                            <p class="body-text" style="font-size: 15px; margin-bottom: 12px;">My journey started at the
+                                intersection of biomedical engineering and software, working with industry leaders like
+                                Johnson & Johnson, AbbVie, and Medtronic. I've also contributed to innovative startups
+                                including ClinCapture (San Francisco), smoothOp (Ireland), and Connected Health
+                                (Amsterdam).</p>
+                            <p class="body-text" style="font-size: 15px;">A recurring challenge I observed: 87% of
+                                organizations report they don't have a clear understanding of GDPR and AI Act
+                                requirements. This hesitation compounds when dealing with medical products. It drove me
+                                to build CaraOmics—a platform with compliance baked in.</p>
                         </div>
                     </div>
 
-                    <div class="leader-card reveal reveal-delay-2">
-                        <div class="leader-card-img">
-                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Sarah K. Daniels">
-                            <div class="leader-card-overlay">
-                                <span>View Bio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></span>
-                            </div>
+                    <!-- Edouard Schneiders -->
+                    <div class="leader-card reveal reveal-delay-2" style="cursor: default;">
+                        <div class="leader-card-img" style="height: 520px;">
+                            <img src="edouard_schneiders.jpg" alt="Edouard Schneiders">
                         </div>
                         <div class="leader-card-info">
-                            <h4>Sarah K. Daniels</h4>
-                            <p>Executive Vice President &amp; Chief Financial Officer</p>
-                        </div>
-                    </div>
-
-                    <div class="leader-card reveal reveal-delay-3">
-                        <div class="leader-card-img">
-                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Thomas J. Freyman">
-                            <div class="leader-card-overlay">
-                                <span>View Bio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></span>
-                            </div>
-                        </div>
-                        <div class="leader-card-info">
-                            <h4>Thomas J. Freyman</h4>
-                            <p>Executive Vice President &amp; Chief Scientific Officer</p>
-                        </div>
-                    </div>
-
-                    <div class="leader-card reveal reveal-delay-4">
-                        <div class="leader-card-img">
-                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Jennifer L. Chase">
-                            <div class="leader-card-overlay">
-                                <span>View Bio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></span>
-                            </div>
-                        </div>
-                        <div class="leader-card-info">
-                            <h4>Jennifer L. Chase</h4>
-                            <p>Executive Vice President &amp; Chief Commercial Officer</p>
-                        </div>
-                    </div>
-
-                    <div class="leader-card reveal reveal-delay-5">
-                        <div class="leader-card-img">
-                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="David R. Patterson">
-                            <div class="leader-card-overlay">
-                                <span>View Bio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></span>
-                            </div>
-                        </div>
-                        <div class="leader-card-info">
-                            <h4>David R. Patterson</h4>
-                            <p>Executive Vice President, General Counsel &amp; Secretary</p>
-                        </div>
-                    </div>
-
-                    <div class="leader-card reveal reveal-delay-6">
-                        <div class="leader-card-img">
-                            <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400&q=80" alt="Maria E. Gonzalez">
-                            <div class="leader-card-overlay">
-                                <span>View Bio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></span>
-                            </div>
-                        </div>
-                        <div class="leader-card-info">
-                            <h4>Maria E. Gonzalez</h4>
-                            <p>Executive Vice President &amp; Chief People Officer</p>
+                            <h4>Edouard Schneiders</h4>
+                            <p style="font-weight: 600; color: var(--blue-brand); margin-bottom: 16px;">Co-founder & COO
+                            </p>
+                            <p class="body-text" style="font-size: 15px; margin-bottom: 12px;">I'm Edouard, Co-founder
+                                at CaraOmics. Before embarking on this journey, I founded an AI startup through the
+                                global VC Antler. My experience is rooted in deep tech, having helped define and sell
+                                €100M+ lithography machines at ASML.</p>
+                            <p class="body-text" style="font-size: 15px; margin-bottom: 12px;">Leadership is at my core.
+                                I previously led a team of 37 engineers to victory at SpaceX's Hyperloop
+                                competition—twice. I understand how to translate complex technology into commercial
+                                value and build the high-performing teams necessary to deliver it.</p>
+                            <p class="body-text" style="font-size: 15px;">Though Dutch by nationality, I grew up
+                                globally, which shaped my adaptability and international perspective. I thrive in
+                                challenging environments and am passionate about technology and doing good for society.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -722,61 +731,63 @@
         <section class="section-padding timeline-section">
             <div class="container">
                 <div class="reveal" style="text-align: center; max-width: 600px; margin: 0 auto;">
-                    <span class="eyebrow accent-blue">Our History</span>
-                    <h2 class="h2-section">Milestones that define <span class="accent-purple">our journey.</span></h2>
+                    <span class="eyebrow accent-blue">OUR STORY</span>
+                    <h2 class="h2-section">Our journey so far.</h2>
                 </div>
 
                 <div class="timeline">
                     <div class="timeline-item left reveal">
                         <div class="timeline-content">
-                            <div class="timeline-year">2013</div>
-                            <h3 class="timeline-title">AbbVie is Founded</h3>
-                            <p class="timeline-desc">AbbVie officially separated from Abbott Laboratories to become an independent, publicly-traded biopharmaceutical company, debuting on the New York Stock Exchange on January 2, 2013.</p>
+                            <div class="timeline-year">2018-2025</div>
+                            <h3 class="timeline-title">Identifying the Gap</h3>
+                            <p class="timeline-desc">Working at the intersection of biomedical engineering and software
+                                with industry leaders, our founders observed a recurring pattern: promising AI
+                                initiatives stalling due to regulatory complexity and infrastructure challenges.</p>
                         </div>
                         <div class="timeline-dot"></div>
                     </div>
 
                     <div class="timeline-item right reveal">
                         <div class="timeline-content">
-                            <div class="timeline-year">2015</div>
-                            <h3 class="timeline-title">Pharmacyclics Acquisition</h3>
-                            <p class="timeline-desc">AbbVie completed the acquisition of Pharmacyclics for approximately $21 billion, gaining Imbruvica and significantly strengthening the company's oncology portfolio.</p>
+                            <div class="timeline-year">Late 2025</div>
+                            <h3 class="timeline-title">CaraOmics Founded</h3>
+                            <p class="timeline-desc">Colm Coffey and Edouard Schneiders joined forces in Amsterdam to
+                                build infrastructure that makes compliance a foundation, not an afterthought. The
+                                vision: let researchers focus on science, not on managing cloud engineers and regulatory
+                                consultants.</p>
                         </div>
                         <div class="timeline-dot"></div>
                     </div>
 
                     <div class="timeline-item left reveal">
                         <div class="timeline-content">
-                            <div class="timeline-year">2018</div>
-                            <h3 class="timeline-title">Global Expansion Accelerates</h3>
-                            <p class="timeline-desc">AbbVie expanded its global presence with major regulatory approvals across immunology and oncology, reaching patients in more than 170 countries worldwide.</p>
+                            <div class="timeline-year">2026</div>
+                            <h3 class="timeline-title">Platform Development</h3>
+                            <p class="timeline-desc">Building and testing the core MLOps platform with early design
+                                partners. Focus on creating infrastructure that's both powerful and practical for
+                                real-world DHT development.</p>
                         </div>
                         <div class="timeline-dot"></div>
                     </div>
 
                     <div class="timeline-item right reveal">
                         <div class="timeline-content">
-                            <div class="timeline-year">2020</div>
-                            <h3 class="timeline-title">Allergan Acquisition</h3>
-                            <p class="timeline-desc">AbbVie completed its transformative $63 billion acquisition of Allergan, creating a diversified biopharmaceutical leader with expanded capabilities in aesthetics, neuroscience, and eye care.</p>
+                            <div class="timeline-year">Late 2026 - 2027</div>
+                            <h3 class="timeline-title">Early Adoption</h3>
+                            <p class="timeline-desc">Platform launches with initial customers. Working closely with
+                                academic institutions and pharmaceutical organizations to refine the platform based on
+                                real-world feedback and diverse use cases.</p>
                         </div>
                         <div class="timeline-dot"></div>
                     </div>
 
                     <div class="timeline-item left reveal">
                         <div class="timeline-content">
-                            <div class="timeline-year">2023</div>
-                            <h3 class="timeline-title">Pipeline Milestones</h3>
-                            <p class="timeline-desc">AbbVie achieved significant pipeline milestones with multiple regulatory approvals and Phase 3 readouts, reinforcing its position as a leader in immunology and advancing next-generation therapies.</p>
-                        </div>
-                        <div class="timeline-dot"></div>
-                    </div>
-
-                    <div class="timeline-item right reveal">
-                        <div class="timeline-content">
-                            <div class="timeline-year">2025</div>
-                            <h3 class="timeline-title">Next-Generation Innovation</h3>
-                            <p class="timeline-desc">AbbVie continues to advance its robust pipeline with breakthrough therapies across immunology, oncology, neuroscience, and aesthetics, positioning the company for its next chapter of growth.</p>
+                            <div class="timeline-year">2027+</div>
+                            <h3 class="timeline-title">Expanding Reach</h3>
+                            <p class="timeline-desc">Growing our customer base across EU research consortia and
+                                commercial organizations. Continuing to develop platform capabilities based on evolving
+                                regulatory requirements and customer needs.</p>
                         </div>
                         <div class="timeline-dot"></div>
                     </div>
@@ -790,50 +801,60 @@
         <section class="section-padding">
             <div class="container">
                 <div class="reveal" style="text-align: center; max-width: 600px; margin: 0 auto;">
-                    <span class="eyebrow accent-blue">Our Values</span>
-                    <h2 class="h2-section">The principles that <span class="accent-purple">guide everything we do.</span></h2>
+                    <span class="eyebrow accent-blue">OUR PRINCIPLES</span>
+                    <h2 class="h2-section">What guides our work.</h2>
                 </div>
 
                 <div class="values-grid">
                     <div class="value-card reveal reveal-delay-1">
                         <div class="value-icon">
-                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="16" cy="12" r="4"/>
-                                <path d="M8 28c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
-                                <path d="M21 6l3 3-3 3"/>
-                                <path d="M24 9h-4c-2.2 0-4 1.8-4 4"/>
-                                <path d="M11 6L8 9l3 3"/>
-                                <path d="M8 9h4c2.2 0 4 1.8 4 4"/>
+                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="16" cy="12" r="4" />
+                                <path d="M8 28c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+                                <path d="M21 6l3 3-3 3" />
+                                <path d="M24 9h-4c-2.2 0-4 1.8-4 4" />
+                                <path d="M11 6L8 9l3 3" />
+                                <path d="M8 9h4c2.2 0 4 1.8 4 4" />
                             </svg>
                         </div>
                         <h4>Innovation</h4>
-                        <p>We push the boundaries of science and technology to discover and deliver transformative medicines. Our culture of innovation empowers every team member to think boldly, challenge assumptions, and pursue breakthrough solutions that can change lives.</p>
+                        <p>We believe breakthrough research deserves a clear path to clinical impact. By removing
+                            infrastructure barriers, we enable life sciences teams to focus on scientific breakthroughs
+                            instead of managing cloud infrastructure and compliance frameworks.</p>
                     </div>
 
                     <div class="value-card reveal reveal-delay-2">
                         <div class="value-icon">
-                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M16 4l3 6.5 7 1-5 5 1.2 7L16 20.5 9.8 23.5 11 16.5l-5-5 7-1z"/>
-                                <circle cx="16" cy="16" r="12"/>
+                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 4l3 6.5 7 1-5 5 1.2 7L16 20.5 9.8 23.5 11 16.5l-5-5 7-1z" />
+                                <circle cx="16" cy="16" r="12" />
                             </svg>
                         </div>
-                        <h4>Integrity</h4>
-                        <p>We hold ourselves to the highest ethical standards in every interaction, decision, and outcome. Transparency, accountability, and trust form the foundation of how we work with patients, healthcare providers, partners, and each other.</p>
+                        <h4>Compliance-Focused</h4>
+                        <p>Compliance is built into our platform from day one, not added as an afterthought. We design
+                            with GDPR, MDR, and EU AI Act requirements in mind, providing tools and documentation that
+                            support regulatory workflows.</p>
                     </div>
 
                     <div class="value-card reveal reveal-delay-3">
                         <div class="value-icon">
-                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="10" cy="10" r="4"/>
-                                <circle cx="22" cy="10" r="4"/>
-                                <circle cx="16" cy="22" r="4"/>
-                                <path d="M13 12.5l1.5 6"/>
-                                <path d="M19 12.5l-1.5 6"/>
-                                <path d="M12.5 21h7"/>
+                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="10" cy="10" r="4" />
+                                <circle cx="22" cy="10" r="4" />
+                                <circle cx="16" cy="22" r="4" />
+                                <path d="M13 12.5l1.5 6" />
+                                <path d="M19 12.5l-1.5 6" />
+                                <path d="M12.5 21h7" />
                             </svg>
                         </div>
-                        <h4>Inclusion</h4>
-                        <p>We believe diverse perspectives drive better science and stronger outcomes. By fostering an inclusive environment where everyone belongs, we unlock the full potential of our people to advance health equity and serve patients of all backgrounds.</p>
+                        <h4>Expertise</h4>
+                        <p>Deep experience in biomedical engineering, software architecture, and regulatory frameworks
+                            lets us translate complex technical requirements into practical solutions. We've been on
+                            both sides, building regulated products and supporting the infrastructure that makes them
+                            possible.</p>
                     </div>
                 </div>
             </div>
@@ -846,35 +867,24 @@
             <div class="container">
                 <div class="global-inner">
                     <div class="global-text reveal">
-                        <span class="eyebrow">Global Presence</span>
-                        <div class="global-stat-number">175+</div>
-                        <div class="global-stat-label">Countries Worldwide</div>
-                        <p class="body-text">AbbVie operates in more than 175 countries, bringing innovative medicines and solutions to patients around the world. With approximately 50,000 employees globally, we are committed to addressing the most pressing health challenges across every region, ensuring equitable access to life-changing treatments and supporting communities with the resources they need to thrive.</p>
-                        <a href="#" class="cta-link" style="color: var(--blue-light);">Our Global Operations <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></a>
+                        <span class="eyebrow">Geography</span>
+                        <div class="global-stat-number">EU</div>
+                        <div class="global-stat-label">Headquartered</div>
+                        <p class="body-text">Based in Amsterdam, CaraOmics is strategically positioned at the heart of
+                            European life sciences innovation. We are committed to helping organizations across the EU
+                            navigate the complexities of local regulations like the AI Act while scaling their digital
+                            health twin initiatives.
+                        </p>
+                        <a href="mailto:info@caraomics.com" class="cta-link" style="color: var(--blue-light);">Get in
+                            Touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round">
+                                <polyline points="9 6 15 12 9 18" />
+                            </svg></a>
                     </div>
                     <div class="global-map reveal reveal-delay-2">
-                        <!-- World map simplified SVG -->
-                        <svg viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Simplified world continents -->
-                            <!-- North America -->
-                            <path d="M120 80 L180 60 L220 80 L240 120 L220 160 L200 200 L180 220 L160 200 L140 180 L100 160 L80 140 L90 120 L100 100 Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-                            <!-- South America -->
-                            <path d="M180 240 L210 230 L230 260 L240 300 L230 340 L210 370 L190 380 L170 360 L160 320 L165 280 Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-                            <!-- Europe -->
-                            <path d="M360 70 L400 60 L430 80 L440 100 L430 120 L410 130 L380 120 L360 110 L350 90 Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-                            <!-- Africa -->
-                            <path d="M370 150 L420 140 L450 170 L460 220 L450 280 L430 320 L400 340 L370 320 L360 280 L355 230 L360 180 Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-                            <!-- Asia -->
-                            <path d="M450 60 L520 50 L600 60 L660 80 L680 120 L670 160 L640 180 L600 190 L560 180 L520 160 L490 140 L470 120 L460 100 L450 80 Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-                            <!-- Australia -->
-                            <path d="M620 280 L680 270 L720 290 L730 320 L710 350 L670 360 L640 340 L620 310 Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-                        </svg>
-                        <!-- Pulsing dots for office locations -->
-                        <div class="map-dot" style="top: 35%; left: 22%;"></div>
-                        <div class="map-dot" style="top: 25%; left: 52%;"></div>
-                        <div class="map-dot" style="top: 30%; left: 72%;"></div>
-                        <div class="map-dot" style="top: 60%; left: 55%;"></div>
-                        <div class="map-dot" style="top: 70%; left: 82%;"></div>
+                        <!-- Europe map PNG -->
+                        <img src="europe_map_clean.svg" alt="Map of Europe"
+                            style="width: 100%; max-width: 700px; height: auto; border-radius: var(--radius-card);">
                     </div>
                 </div>
             </div>
@@ -895,22 +905,44 @@
         <div class="container">
             <div class="footer-content">
                 <div>
-                    <a href="index.html" class="footer-logo" aria-label="AbbVie Home">
-                        <img src="logo.png" alt="AbbVie" style="height: 28px; width: auto;">
+                    <a href="index.html" class="footer-logo" aria-label="CaraOmics Home">
+                        <img src="logo.png" alt="CaraOmics" style="height: 28px; width: auto;">
                     </a>
                     <div class="footer-main-links">
                         <a href="who-we-are.html">Who We Are</a>
                         <a href="science.html">Science</a>
-                        <a href="patients.html">Patients</a>
+
                         <a href="join-us.html">Join Us</a>
-                        <a href="sustainability.html">Sustainability</a>
+
                     </div>
                     <div class="social-row">
-                        <a href="#" class="social-circle" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-                        <a href="#" class="social-circle" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
-                        <a href="#" class="social-circle" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
-                        <a href="#" class="social-circle" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-                        <a href="#" class="social-circle" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white"/></svg></a>
+                        <a href="#" class="social-circle" aria-label="Facebook"><svg viewBox="0 0 24 24"
+                                fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg></a>
+                        <a href="#" class="social-circle" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="5" />
+                                <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none" />
+                            </svg></a>
+                        <a href="#" class="social-circle" aria-label="LinkedIn"><svg viewBox="0 0 24 24"
+                                fill="currentColor">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg></a>
+                        <a href="#" class="social-circle" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg></a>
+                        <a href="#" class="social-circle" aria-label="YouTube"><svg viewBox="0 0 24 24"
+                                fill="currentColor">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white" />
+                            </svg></a>
                     </div>
                 </div>
                 <div>
@@ -926,15 +958,15 @@
                 <div>
                     <span class="footer-col-title">External Links</span>
                     <ul class="footer-sub-links">
-                        <li><a href="#">AbbVie Contract Manufacturing</a></li>
-                        <li><a href="#">AbbVie Foundation</a></li>
+                        <li><a href="#">CaraOmics Contract Manufacturing</a></li>
+                        <li><a href="#">CaraOmics Foundation</a></li>
                         <li><a href="#">Allergan Aesthetics</a></li>
-                        <li><a href="#">AbbVie Pro</a></li>
+                        <li><a href="#">CaraOmics Pro</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 AbbVie Inc. North Chicago, Illinois, U.S.A.</p>
+                <p>&copy; 2026 CaraOmics. Rooted in Amsterdam. Built for Europe.</p>
                 <div class="footer-legal-links">
                     <a href="#">Privacy Policy</a>
                     <a href="#">Terms of Use</a>
@@ -947,19 +979,26 @@
     </footer>
 
     <div class="back-to-top" id="backToTop" aria-label="Back to top">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
     </div>
 
     <div class="video-modal" id="videoModal">
         <div class="video-modal-close" id="videoModalClose">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
         </div>
         <div class="video-modal-inner">Video Player Placeholder</div>
     </div>
 
     <div class="cookie-banner" id="cookieBanner">
         <div class="cookie-banner-inner">
-            <p class="cookie-banner-text">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies. <a href="#">Learn more</a></p>
+            <p class="cookie-banner-text">We use cookies to enhance your experience. By continuing to visit this site
+                you agree to our use of cookies. <a href="#">Learn more</a></p>
             <div class="cookie-banner-actions">
                 <button class="cookie-accept" id="cookieAccept">Accept All</button>
                 <button class="cookie-settings" id="cookieSettings">Cookie Settings</button>

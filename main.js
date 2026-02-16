@@ -58,61 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ===== MEGA MENU CLICK BEHAVIOR =====
-    const navItems = document.querySelectorAll('.nav-links > li');
-    let activeMegaMenu = null;
-
-    function closeAllMegaMenus() {
-        document.querySelectorAll('.mega-menu.open').forEach(menu => {
-            menu.classList.remove('open');
-        });
-        navItems.forEach(item => item.classList.remove('mega-active'));
-        if (navBackdrop) navBackdrop.classList.remove('visible');
-        activeMegaMenu = null;
-    }
-
-    navItems.forEach(item => {
-        const megaMenu = item.querySelector('.mega-menu');
-        const navLink = item.querySelector(':scope > a');
-        if (!megaMenu || !navLink) return;
-
-        // Click nav link to toggle mega-menu
-        navLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-
-            if (megaMenu.classList.contains('open')) {
-                closeAllMegaMenus();
-            } else {
-                closeAllMegaMenus();
-                megaMenu.classList.add('open');
-                item.classList.add('mega-active');
-                if (navBackdrop) navBackdrop.classList.add('visible');
-                activeMegaMenu = megaMenu;
-            }
-        });
-
-        // Close button inside mega-menu
-        const closeBtn = megaMenu.querySelector('.mega-menu-close');
-        if (closeBtn) {
-            closeBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                closeAllMegaMenus();
-            });
-        }
-    });
-
-    // Close mega-menu when clicking backdrop
-    if (navBackdrop) {
-        navBackdrop.addEventListener('click', closeAllMegaMenus);
-    }
-
-    // Close mega-menu on outside click
-    document.addEventListener('click', (e) => {
-        if (activeMegaMenu && !e.target.closest('.mega-menu') && !e.target.closest('.nav-links > li > a')) {
-            closeAllMegaMenus();
-        }
-    });
+    // ===== MEGA MENU CLICK BEHAVIOR REMOVED =====
 
     // ===== MORE DROPDOWN =====
     const moreBtn = document.getElementById('moreBtn');
@@ -154,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===== ESCAPE KEY HANDLER =====
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            closeAllMegaMenus();
+            // Mega menus removed
             if (searchOverlay) searchOverlay.classList.remove('open');
             if (moreDropdown) moreDropdown.classList.remove('open');
             if (globalDropdown) globalDropdown.classList.remove('open');
@@ -384,6 +330,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ===== VIDEO HERO (if present) =====
+    const heroVid = document.getElementById('heroVid');
+    if (heroVid) {
+        heroVid.playbackRate = 0.33;
+    }
+
+    const scienceVid = document.getElementById('scienceVid');
+    if (scienceVid) {
+        scienceVid.playbackRate = 0.5;
+    }
+
     if (heroVideo && heroPause) {
         let videoPlaying = true;
 
