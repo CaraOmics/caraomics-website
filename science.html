@@ -804,159 +804,301 @@
                     </div>
                 </div>
 
-                <div class="pipeline-wrapper reveal" style="margin-top: 40px;">
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;">
+                <style>
+                    .tier-card-grid {
+                        display: grid;
+                        grid-template-columns: 120px 1.5fr 2fr;
+                        gap: 32px;
+                        align-items: center;
+                        background: white;
+                        padding: 32px;
+                        border-radius: var(--radius-card);
+                        border: 1px solid var(--border-color);
+                        position: relative;
+                        overflow: hidden;
+                        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+                        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+                    }
 
-                        <!-- Tier 1 -->
-                        <div
-                            style="background: var(--off-white); padding: 32px; border-radius: var(--radius-card); border: 1px solid var(--border-color);">
-                            <div
-                                style="font-size: 14px; font-weight: 700; color: var(--blue-brand); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">
-                                Tier 1</div>
-                            <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 8px; color: var(--navy-dark);">
+                    .tier-card-grid::before {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        top: 0;
+                        bottom: 0;
+                        width: 6px;
+                        background: var(--blue-brand);
+                        opacity: 0.8;
+                    }
+
+                    .tier-card-grid.tier-purple::before {
+                        background: var(--purple-accent);
+                    }
+
+                    .tier-card-grid.tier-advanced {
+                        background: linear-gradient(145deg, #ffffff, #f8faff);
+                        border: 1.5px solid var(--blue-brand);
+                    }
+
+                    .tier-card-grid.tier-advanced::before {
+                        width: 8px;
+                        background: linear-gradient(to bottom, var(--blue-brand), var(--navy-dark));
+                    }
+
+                    .tier-card-grid:hover {
+                        transform: translateY(-4px) scale(1.01);
+                        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                        border-color: rgba(7, 29, 73, 0.2);
+                    }
+
+                    .tier-badge {
+                        display: inline-block;
+                        padding: 6px 12px;
+                        background: rgba(7, 29, 73, 0.05);
+                        color: var(--blue-brand);
+                        font-size: 14px;
+                        font-weight: 800;
+                        border-radius: 100px;
+                        text-transform: uppercase;
+                        letter-spacing: 1px;
+                        text-align: center;
+                    }
+
+                    .tier-purple .tier-badge {
+                        background: rgba(138, 75, 175, 0.08);
+                        color: var(--purple-accent);
+                    }
+
+                    .tier-features-list {
+                        list-style: none;
+                        padding: 0;
+                        margin: 0;
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 20px;
+                    }
+
+                    .feature-item {
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        font-weight: 500;
+                        color: var(--navy-dark);
+                    }
+
+                    .feature-icon-wrapper {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 28px;
+                        height: 28px;
+                        background: rgba(7, 29, 73, 0.06);
+                        border-radius: 50%;
+                        flex-shrink: 0;
+                        transition: transform 0.3s ease;
+                    }
+
+                    .tier-card-grid:hover .feature-icon-wrapper {
+                        transform: scale(1.1);
+                    }
+
+                    .tier-purple .feature-icon-wrapper {
+                        background: rgba(138, 75, 175, 0.08);
+                    }
+
+                    @media (max-width: 900px) {
+                        .tier-card-grid {
+                            grid-template-columns: 1fr;
+                            padding: 24px;
+                            gap: 24px;
+                        }
+
+                        .tier-badge {
+                            width: fit-content;
+                        }
+
+                        .tier-features-list {
+                            grid-template-columns: 1fr;
+                            gap: 12px;
+                        }
+                    }
+                </style>
+
+                <div class="pipeline-wrapper reveal"
+                    style="margin-top: 50px; display: flex; flex-direction: column; gap: 30px;">
+
+                    <!-- Tier 1 -->
+                    <div class="tier-card-grid">
+                        <div class="tier-badge">Tier 1</div>
+                        <div>
+                            <h3
+                                style="font-size: 26px; font-weight: 700; margin-bottom: 6px; color: var(--navy-dark); margin-top: 0;">
                                 Predictive</h3>
                             <p
-                                style="font-size: 15px; font-style: italic; color: var(--gray-600); margin-bottom: 20px;">
+                                style="font-size: 16px; font-style: italic; color: var(--gray-600); margin: 0; opacity: 0.8;">
                                 "What will likely happen?"</p>
-                            <ul style="list-style: none; padding: 0;">
-                                <li style="margin-bottom: 8px; display: flex; align-items: start; gap: 10px;">
-                                    <svg style="width: 18px; height: 18px; color: var(--blue-brand); flex-shrink: 0;"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                    Risk stratification
-                                </li>
-                                <li style="display: flex; align-items: start; gap: 10px;">
-                                    <svg style="width: 18px; height: 18px; color: var(--blue-brand); flex-shrink: 0;"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                    Outcome prediction
-                                </li>
-                            </ul>
                         </div>
+                        <ul class="tier-features-list">
+                            <li class="feature-item">
+                                <span class="feature-icon-wrapper">
+                                    <svg style="width: 16px; height: 16px; color: var(--blue-brand);"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </span>
+                                Risk stratification
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-icon-wrapper">
+                                    <svg style="width: 16px; height: 16px; color: var(--blue-brand);"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </span>
+                                Outcome prediction
+                            </li>
+                        </ul>
+                    </div>
 
-                        <!-- Tier 2 -->
-                        <div
-                            style="background: var(--off-white); padding: 32px; border-radius: var(--radius-card); border: 1px solid var(--border-color);">
-                            <div
-                                style="font-size: 14px; font-weight: 700; color: var(--blue-brand); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">
-                                Tier 2</div>
-                            <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 8px; color: var(--navy-dark);">
+                    <!-- Tier 2 -->
+                    <div class="tier-card-grid">
+                        <div class="tier-badge">Tier 2</div>
+                        <div>
+                            <h3
+                                style="font-size: 26px; font-weight: 700; margin-bottom: 6px; color: var(--navy-dark); margin-top: 0;">
                                 Longitudinal</h3>
                             <p
-                                style="font-size: 15px; font-style: italic; color: var(--gray-600); margin-bottom: 20px;">
+                                style="font-size: 16px; font-style: italic; color: var(--gray-600); margin: 0; opacity: 0.8;">
                                 "How is this evolving?"</p>
-                            <ul style="list-style: none; padding: 0;">
-                                <li style="margin-bottom: 8px; display: flex; align-items: start; gap: 10px;">
-                                    <svg style="width: 18px; height: 18px; color: var(--blue-brand); flex-shrink: 0;"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                    Progression forecasting
-                                </li>
-                                <li style="display: flex; align-items: start; gap: 10px;">
-                                    <svg style="width: 18px; height: 18px; color: var(--blue-brand); flex-shrink: 0;"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                    Time-series modeling
-                                </li>
-                            </ul>
                         </div>
+                        <ul class="tier-features-list">
+                            <li class="feature-item">
+                                <span class="feature-icon-wrapper">
+                                    <svg style="width: 16px; height: 16px; color: var(--blue-brand);"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </span>
+                                Progression forecasting
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-icon-wrapper">
+                                    <svg style="width: 16px; height: 16px; color: var(--blue-brand);"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </span>
+                                Time-series modeling
+                            </li>
+                        </ul>
+                    </div>
 
-                        <!-- Tier 3 -->
-                        <div
-                            style="background: var(--off-white); padding: 32px; border-radius: var(--radius-card); border: 1px solid var(--border-color);">
-                            <div
-                                style="font-size: 14px; font-weight: 700; color: var(--purple-accent); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">
-                                Tier 3</div>
-                            <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 8px; color: var(--navy-dark);">
+                    <!-- Tier 3 -->
+                    <div class="tier-card-grid tier-purple">
+                        <div class="tier-badge">Tier 3</div>
+                        <div>
+                            <h3
+                                style="font-size: 26px; font-weight: 700; margin-bottom: 6px; color: var(--navy-dark); margin-top: 0;">
                                 Counterfactual</h3>
                             <p
-                                style="font-size: 15px; font-style: italic; color: var(--gray-600); margin-bottom: 20px;">
+                                style="font-size: 16px; font-style: italic; color: var(--gray-600); margin: 0; opacity: 0.8;">
                                 "What would happen if...?"</p>
-                            <ul style="list-style: none; padding: 0;">
-                                <li style="margin-bottom: 8px; display: flex; align-items: start; gap: 10px;">
-                                    <svg style="width: 18px; height: 18px; color: var(--purple-accent); flex-shrink: 0;"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                    Treatment comparison
-                                </li>
-                                <li style="display: flex; align-items: start; gap: 10px;">
-                                    <svg style="width: 18px; height: 18px; color: var(--purple-accent); flex-shrink: 0;"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                    Trial synthetic arms
-                                </li>
-                            </ul>
                         </div>
+                        <ul class="tier-features-list">
+                            <li class="feature-item">
+                                <span class="feature-icon-wrapper">
+                                    <svg style="width: 16px; height: 16px; color: var(--purple-accent);"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </span>
+                                Treatment comparison
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-icon-wrapper">
+                                    <svg style="width: 16px; height: 16px; color: var(--purple-accent);"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </span>
+                                Trial synthetic arms
+                            </li>
+                        </ul>
+                    </div>
 
-                        <!-- Tier 4 -->
-                        <div
-                            style="background: var(--off-white); padding: 32px; border-radius: var(--radius-card); border: 1px solid var(--border-color);">
-                            <div
-                                style="font-size: 14px; font-weight: 700; color: var(--purple-accent); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">
-                                Tier 4</div>
-                            <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 8px; color: var(--navy-dark);">
+                    <!-- Tier 4 -->
+                    <div class="tier-card-grid tier-purple">
+                        <div class="tier-badge">Tier 4</div>
+                        <div>
+                            <h3
+                                style="font-size: 26px; font-weight: 700; margin-bottom: 6px; color: var(--navy-dark); margin-top: 0;">
                                 Multi-System</h3>
                             <p
-                                style="font-size: 15px; font-style: italic; color: var(--gray-600); margin-bottom: 20px;">
+                                style="font-size: 16px; font-style: italic; color: var(--gray-600); margin: 0; opacity: 0.8;">
                                 "How do systems interact?"</p>
-                            <ul style="list-style: none; padding: 0;">
-                                <li style="margin-bottom: 8px; display: flex; align-items: start; gap: 10px;">
-                                    <svg style="width: 18px; height: 18px; color: var(--purple-accent); flex-shrink: 0;"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                    Drug-drug interaction
-                                </li>
-                                <li style="display: flex; align-items: start; gap: 10px;">
-                                    <svg style="width: 18px; height: 18px; color: var(--purple-accent); flex-shrink: 0;"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                    Comorbidity analysis
-                                </li>
-                            </ul>
                         </div>
+                        <ul class="tier-features-list">
+                            <li class="feature-item">
+                                <span class="feature-icon-wrapper">
+                                    <svg style="width: 16px; height: 16px; color: var(--purple-accent);"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </span>
+                                Drug-drug interaction
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-icon-wrapper">
+                                    <svg style="width: 16px; height: 16px; color: var(--purple-accent);"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </span>
+                                Comorbidity analysis
+                            </li>
+                        </ul>
+                    </div>
 
-                        <!-- Tier 5 -->
+                    <!-- Tier 5 -->
+                    <div class="tier-card-grid tier-advanced">
                         <div
-                            style="background: rgba(7, 29, 73, 0.03); padding: 32px; border-radius: var(--radius-card); border: 1px solid var(--blue-brand); position: relative; overflow: hidden;">
-                            <div
-                                style="position: absolute; top:0; right:0; background: var(--blue-brand); color: white; padding: 4px 12px; font-size: 10px; font-weight: 700; border-radius: 0 0 0 8px;">
-                                ADVANCED</div>
-                            <div
-                                style="font-size: 14px; font-weight: 700; color: var(--blue-brand); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">
-                                Tier 5</div>
-                            <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 8px; color: var(--navy-dark);">
+                            style="position: absolute; top:0; right:0; background: linear-gradient(to left, var(--blue-brand), var(--navy-dark)); color: white; padding: 6px 16px; font-size: 11px; font-weight: 800; border-radius: 0 0 0 12px; box-shadow: -2px 2px 10px rgba(0,0,0,0.1);">
+                            ADVANCED</div>
+                        <div class="tier-badge" style="background: rgba(7, 29, 73, 0.1); color: var(--navy-dark);">Tier
+                            5</div>
+                        <div>
+                            <h3
+                                style="font-size: 26px; font-weight: 700; margin-bottom: 6px; color: var(--navy-dark); margin-top: 0;">
                                 Virtual Human</h3>
                             <p
-                                style="font-size: 15px; font-style: italic; color: var(--gray-600); margin-bottom: 20px;">
+                                style="font-size: 16px; font-style: italic; color: var(--gray-600); margin: 0; opacity: 0.8;">
                                 "What is the complete health?"</p>
-                            <ul style="list-style: none; padding: 0;">
-                                <li style="margin-bottom: 8px; display: flex; align-items: start; gap: 10px;">
-                                    <svg style="width: 18px; height: 18px; color: var(--blue-brand); flex-shrink: 0;"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                    Digital patient replicas
-                                </li>
-                                <li style="display: flex; align-items: start; gap: 10px;">
-                                    <svg style="width: 18px; height: 18px; color: var(--blue-brand); flex-shrink: 0;"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                    Real-time monitoring
-                                </li>
-                            </ul>
                         </div>
-
+                        <ul class="tier-features-list">
+                            <li class="feature-item">
+                                <span class="feature-icon-wrapper" style="background: rgba(7, 29, 73, 0.1);">
+                                    <svg style="width: 16px; height: 16px; color: var(--navy-dark);" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </span>
+                                Digital patient replicas
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-icon-wrapper" style="background: rgba(7, 29, 73, 0.1);">
+                                    <svg style="width: 16px; height: 16px; color: var(--navy-dark);" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </span>
+                                Real-time monitoring
+                            </li>
+                        </ul>
                     </div>
                 </div>
+
+            </div>
+            </div>
             </div>
         </section>
 
