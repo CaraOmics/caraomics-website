@@ -554,40 +554,7 @@
 <body>
 
     <a href="#mainContent" class="skip-to-content">Skip to Main Content</a>
-    <nav class="main-nav" id="mainNav">
-        <div class="container nav-content">
-            <a href="index.html" class="logo-link" aria-label="CaraOmics Home"><img src="logo.png" alt="CaraOmics"
-                    style="height: 48px; width: auto;"></a>
-            <ul class="nav-links">
-                <li><a href="who-we-are.html">Who We Are</a>
-
-                </li>
-                <li><a href="science.html">Science</a>
-
-                </li>
-
-                <li><a href="join-us.html" class="active">Join Us</a>
-
-                </li>
-
-            </ul>
-            <div class="nav-utilities">
-                <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
-            </div>
-        </div>
-    </nav>
-    <div class="nav-backdrop" id="navBackdrop"></div>
-    <div class="mobile-nav" id="mobileNav"><a href="who-we-are.html">Who We Are</a><a href="science.html">Science</a><a
-            href="join-us.html">Join Us</a></div>
-    <div class="search-overlay" id="searchOverlay">
-        <div class="search-close" id="searchClose"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-            </svg></div>
-        <div class="search-overlay-inner"><input type="text" placeholder="What are you looking for?" id="searchInput"
-                autocomplete="off"></div>
-    </div>
+    <div id="siteNav"></div>
 
     <main id="mainContent">
         <!-- ==========================================
@@ -857,7 +824,7 @@
         <section class="container" style="margin: 100px auto;">
             <div class="cta-banner reveal" style="background: var(--navy-dark); color: white;">
                 <h2 style="color: white;">Ready to build something meaningful?</h2>
-                <a href="mailto:careers@careers.ai" class="cta-btn-outline"
+                <a href="mailto:info@caraomics.ai" class="cta-btn-outline"
                     style="border-color: white; color: white; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Email
                     Us</a>
             </div>
@@ -873,21 +840,7 @@
         </script>
     </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div><a href="index.html" class="footer-logo" aria-label="CaraOmics Home"><img src="logo.png"
-                            alt="CaraOmics" style="height: 28px; width: auto;"></a>
-                    <div class="footer-main-links"><a href="who-we-are.html">Who We Are</a><a
-                            href="science.html">Science</a><a href="join-us.html">Join Us</a></div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 CaraOmics. Rooted in Amsterdam. Built for Europe.</p>
-                <div class="footer-legal-links"><a href="mailto:info@caraomics.ai">Contact Us</a></div>
-            </div>
-        </div>
-    </footer>
+    <div id="siteFooter"></div>
 
     <div class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
@@ -901,14 +854,9 @@
             </svg></div>
         <div class="video-modal-inner">Video Player Placeholder</div>
     </div>
-    <div class="cookie-banner" id="cookieBanner">
-        <div class="cookie-banner-inner">
-            <p class="cookie-banner-text">We use cookies to enhance your experience. By continuing to visit this site
-                you agree to our use of cookies. <a href="#">Learn more</a></p>
-            <div class="cookie-banner-actions"><button class="cookie-accept" id="cookieAccept">Accept
-                    All</button><button class="cookie-settings" id="cookieSettings">Cookie Settings</button></div>
-        </div>
-    </div>
+    <div id="siteCookies"></div>
+
+    <script src="shared.js"></script>
     <script src="main.js"></script>
 </body>
 

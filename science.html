@@ -70,19 +70,19 @@
         }
 
         .therapeutic-card.purple-card {
-            background: linear-gradient(135deg, #6B3FA0 0%, #8B5FC0 100%);
+            background: linear-gradient(135deg, #6B3FA0 0%, #8550BF 100%);
         }
 
         .therapeutic-card.blue-card {
-            background: linear-gradient(135deg, #0052CC 0%, #0077FF 100%);
+            background: linear-gradient(135deg, #0056D2 0%, #2070E8 100%);
         }
 
         .therapeutic-card.navy-card {
-            background: linear-gradient(135deg, #071D49 0%, #0A3070 100%);
+            background: linear-gradient(135deg, #0A2540 0%, #0D2D4F 100%);
         }
 
         .therapeutic-card.teal-card {
-            background: linear-gradient(135deg, #0D7C5F 0%, #2E8540 100%);
+            background: linear-gradient(135deg, #009E92 0%, #00C7B7 100%);
         }
 
         .therapeutic-card-icon {
@@ -631,57 +631,7 @@
 <body>
 
     <a href="#mainContent" class="skip-to-content">Skip to Main Content</a>
-
-    <nav class="main-nav" id="mainNav">
-        <div class="container nav-content">
-            <a href="index.html" class="logo-link" aria-label="CaraOmics Home">
-                <img src="logo.png" alt="CaraOmics" style="height: 48px; width: auto;">
-            </a>
-
-            <ul class="nav-links">
-                <li>
-                    <a href="who-we-are.html">Who We Are</a>
-
-                </li>
-                <li>
-                    <a href="science.html" class="active">Science</a>
-
-                </li>
-
-                <li>
-                    <a href="join-us.html">Join Us</a>
-
-                </li>
-
-            </ul>
-
-            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
-        </div>
-        </div>
-    </nav>
-
-    <div class="nav-backdrop" id="navBackdrop"></div>
-
-    <div class="mobile-nav" id="mobileNav">
-        <a href="who-we-are.html">Who We Are</a>
-        <a href="science.html">Science</a>
-
-        <a href="join-us.html">Join Us</a>
-
-    </div>
-
-    <div class="search-overlay" id="searchOverlay">
-        <div class="search-close" id="searchClose">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-        </div>
-        <div class="search-overlay-inner">
-            <input type="text" placeholder="What are you looking for?" id="searchInput" autocomplete="off">
-        </div>
-    </div>
+    <div id="siteNav"></div>
 
     <main id="mainContent">
         <!-- ==========================================
@@ -730,8 +680,7 @@
                                 </svg>
                             </div>
                             <h3>Treatment Response</h3>
-                            <p>Predict how individual patients will respond to specific therapies before treatment
-                                begins, enabling personalized treatment selection.</p>
+                            <p>A patient with Parkinson's has limited treatment windows. A DHT predicts which therapy works for them specifically, before they start. Fewer failed treatments, faster relief.</p>
                         </div>
                     </div>
                     <!-- Card 2 -->
@@ -744,8 +693,7 @@
                                 </svg>
                             </div>
                             <h3>Disease Progression</h3>
-                            <p>Track and forecast disease trajectories over time, identifying intervention opportunities
-                                before critical events occur.</p>
+                            <p>Chronic conditions don't announce their next move. A longitudinal DHT forecasts where a disease is heading, giving clinicians the window to intervene before it escalates.</p>
                         </div>
                     </div>
                     <!-- Card 3 -->
@@ -760,8 +708,7 @@
                                 </svg>
                             </div>
                             <h3>Trial Optimization</h3>
-                            <p>Generate synthetic control arms and identify optimal patient populations, accelerating
-                                trials while reducing costs.</p>
+                            <p>Rare disease trials struggle to recruit enough patients. Digital twins generate synthetic control arms, so smaller populations can still power rigorous studies.</p>
                         </div>
                     </div>
                     <!-- Card 4 -->
@@ -775,8 +722,7 @@
                                 </svg>
                             </div>
                             <h3>Intervention Testing</h3>
-                            <p>Simulate "what-if" scenarios to test treatment combinations, dosing strategies, and
-                                timing without patient risk.</p>
+                            <p>Which drug combination? What dose? What sequence? A counterfactual DHT runs those scenarios computationally, so the patient only receives what works.</p>
                         </div>
                     </div>
                 </div>
@@ -805,300 +751,227 @@
                 </div>
 
                 <style>
-                    .tier-card-grid {
+                    /* 5-Column Tier Layout */
+                    .tiers-wrapper {
+                        margin-top: 50px;
+                    }
+
+                    .tiers-header-row {
                         display: grid;
-                        grid-template-columns: 120px 1.5fr 2fr;
-                        gap: 32px;
-                        align-items: center;
-                        background: white;
-                        padding: 32px;
-                        border-radius: var(--radius-card);
-                        border: 1px solid var(--border-color);
-                        position: relative;
-                        overflow: hidden;
-                        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-                        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+                        grid-template-columns: repeat(5, 1fr);
+                        gap: 0;
+                        border-top: 4px solid;
+                        border-image: linear-gradient(to right, var(--blue-brand), var(--blue-light), var(--purple-accent), var(--navy-dark), var(--navy-dark)) 1;
                     }
 
-                    .tier-card-grid::before {
-                        content: '';
-                        position: absolute;
-                        left: 0;
-                        top: 0;
-                        bottom: 0;
-                        width: 6px;
-                        background: var(--blue-brand);
-                        opacity: 0.8;
-                    }
-
-                    .tier-card-grid.tier-purple::before {
-                        background: var(--purple-accent);
-                    }
-
-                    .tier-card-grid.tier-advanced {
-                        background: linear-gradient(145deg, #ffffff, #f8faff);
-                        border: 1.5px solid var(--blue-brand);
-                    }
-
-                    .tier-card-grid.tier-advanced::before {
-                        width: 8px;
-                        background: linear-gradient(to bottom, var(--blue-brand), var(--navy-dark));
-                    }
-
-                    .tier-card-grid:hover {
-                        transform: translateY(-4px) scale(1.01);
-                        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-                        border-color: rgba(7, 29, 73, 0.2);
-                    }
-
-                    .tier-badge {
-                        display: inline-block;
-                        padding: 6px 12px;
-                        background: rgba(7, 29, 73, 0.05);
-                        color: var(--blue-brand);
-                        font-size: 14px;
-                        font-weight: 800;
-                        border-radius: 100px;
-                        text-transform: uppercase;
-                        letter-spacing: 1px;
+                    .tier-header {
+                        padding: 20px 16px;
                         text-align: center;
+                        font-size: 13px;
+                        font-weight: 800;
+                        text-transform: uppercase;
+                        letter-spacing: 1.5px;
+                        color: var(--navy-dark);
+                        border-bottom: 1px solid var(--border-color);
+                        border-right: 1px solid var(--border-color);
                     }
 
-                    .tier-purple .tier-badge {
-                        background: rgba(138, 75, 175, 0.08);
-                        color: var(--purple-accent);
+                    .tier-header:last-child {
+                        border-right: none;
                     }
 
-                    .tier-features-list {
+                    .tiers-card-row {
+                        display: grid;
+                        grid-template-columns: repeat(5, 1fr);
+                        gap: 16px;
+                        margin-top: 16px;
+                    }
+
+                    .tier-col-card {
+                        background: var(--off-white);
+                        border-radius: var(--radius-card);
+                        padding: 36px 28px;
+                        min-height: 340px;
+                        display: flex;
+                        flex-direction: column;
+                        border-left: 4px solid var(--blue-brand);
+                        transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+                    }
+
+                    .tier-col-card:hover {
+                        transform: translateY(-4px);
+                        box-shadow: var(--shadow-card);
+                    }
+
+                    .tier-col-card:nth-child(1) { border-left-color: var(--blue-brand); }
+                    .tier-col-card:nth-child(2) { border-left-color: var(--blue-brand); }
+                    .tier-col-card:nth-child(3) { border-left-color: var(--blue-light); }
+                    .tier-col-card:nth-child(4) { border-left-color: var(--purple-accent); }
+                    .tier-col-card:nth-child(5) { border-left-color: var(--navy-dark); }
+
+                    .tier-col-card h3 {
+                        font-size: 22px;
+                        font-weight: 700;
+                        color: var(--navy-dark);
+                        margin: 0 0 8px;
+                    }
+
+                    .tier-col-card .tier-question {
+                        font-size: 14px;
+                        font-weight: 600;
+                        margin-bottom: 16px;
+                        display: block;
+                    }
+
+                    .tier-col-card:nth-child(1) .tier-question,
+                    .tier-col-card:nth-child(2) .tier-question { color: var(--blue-brand); }
+                    .tier-col-card:nth-child(3) .tier-question { color: var(--blue-light); }
+                    .tier-col-card:nth-child(4) .tier-question { color: var(--purple-accent); }
+                    .tier-col-card:nth-child(5) .tier-question { color: var(--navy-dark); }
+
+                    .tier-col-card .tier-desc {
+                        font-size: 14px;
+                        line-height: 1.55;
+                        color: var(--gray-700);
+                        margin-bottom: 20px;
+                    }
+
+                    .tier-col-card .tier-bullets {
                         list-style: none;
                         padding: 0;
                         margin: 0;
-                        display: grid;
-                        grid-template-columns: 1fr 1fr;
-                        gap: 20px;
                     }
 
-                    .feature-item {
-                        display: flex;
-                        align-items: center;
-                        gap: 12px;
+                    .tier-col-card .tier-bullets li {
+                        font-size: 14px;
                         font-weight: 500;
                         color: var(--navy-dark);
+                        padding: 6px 0;
+                        padding-left: 16px;
+                        position: relative;
                     }
 
-                    .feature-icon-wrapper {
+                    .tier-col-card .tier-bullets li::before {
+                        content: '·';
+                        position: absolute;
+                        left: 0;
+                        font-weight: 900;
+                        font-size: 18px;
+                    }
+
+                    .tiers-annotation {
                         display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        width: 28px;
-                        height: 28px;
-                        background: rgba(7, 29, 73, 0.06);
-                        border-radius: 50%;
-                        flex-shrink: 0;
-                        transition: transform 0.3s ease;
+                        justify-content: space-between;
+                        margin-top: 24px;
+                        padding: 0 4px;
+                        font-size: 14px;
+                        font-weight: 600;
+                        color: var(--gray-500);
                     }
 
-                    .tier-card-grid:hover .feature-icon-wrapper {
-                        transform: scale(1.1);
-                    }
-
-                    .tier-purple .feature-icon-wrapper {
-                        background: rgba(138, 75, 175, 0.08);
-                    }
-
-                    @media (max-width: 900px) {
-                        .tier-card-grid {
-                            grid-template-columns: 1fr;
-                            padding: 24px;
-                            gap: 24px;
+                    @media (max-width: 1024px) {
+                        .tiers-header-row,
+                        .tiers-card-row {
+                            grid-template-columns: repeat(3, 1fr);
                         }
-
-                        .tier-badge {
-                            width: fit-content;
+                        .tiers-header-row .tier-header:nth-child(4),
+                        .tiers-header-row .tier-header:nth-child(5),
+                        .tiers-card-row .tier-col-card:nth-child(4),
+                        .tiers-card-row .tier-col-card:nth-child(5) {
+                            grid-column: auto;
                         }
+                    }
 
-                        .tier-features-list {
+                    @media (max-width: 768px) {
+                        .tiers-header-row {
+                            display: none;
+                        }
+                        .tiers-card-row {
                             grid-template-columns: 1fr;
                             gap: 12px;
+                        }
+                        .tier-col-card {
+                            min-height: auto;
+                            padding: 28px 24px;
+                        }
+                        .tiers-annotation {
+                            display: none;
                         }
                     }
                 </style>
 
-                <div class="pipeline-wrapper reveal"
-                    style="margin-top: 50px; display: flex; flex-direction: column; gap: 30px;">
-
-                    <!-- Tier 1 -->
-                    <div class="tier-card-grid">
-                        <div class="tier-badge">Tier 1</div>
-                        <div>
-                            <h3
-                                style="font-size: 26px; font-weight: 700; margin-bottom: 6px; color: var(--navy-dark); margin-top: 0;">
-                                Predictive</h3>
-                            <p
-                                style="font-size: 16px; font-style: italic; color: var(--gray-600); margin: 0; opacity: 0.8;">
-                                "What will likely happen?"</p>
-                        </div>
-                        <ul class="tier-features-list">
-                            <li class="feature-item">
-                                <span class="feature-icon-wrapper">
-                                    <svg style="width: 16px; height: 16px; color: var(--blue-brand);"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                </span>
-                                Risk stratification
-                            </li>
-                            <li class="feature-item">
-                                <span class="feature-icon-wrapper">
-                                    <svg style="width: 16px; height: 16px; color: var(--blue-brand);"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                </span>
-                                Outcome prediction
-                            </li>
-                        </ul>
+                <div class="tiers-wrapper reveal">
+                    <div class="tiers-header-row">
+                        <div class="tier-header">Tier 1</div>
+                        <div class="tier-header">Tier 2</div>
+                        <div class="tier-header">Tier 3</div>
+                        <div class="tier-header">Tier 4</div>
+                        <div class="tier-header">Tier 5</div>
                     </div>
 
-                    <!-- Tier 2 -->
-                    <div class="tier-card-grid">
-                        <div class="tier-badge">Tier 2</div>
-                        <div>
-                            <h3
-                                style="font-size: 26px; font-weight: 700; margin-bottom: 6px; color: var(--navy-dark); margin-top: 0;">
-                                Longitudinal</h3>
-                            <p
-                                style="font-size: 16px; font-style: italic; color: var(--gray-600); margin: 0; opacity: 0.8;">
-                                "How is this evolving?"</p>
+                    <div class="tiers-card-row">
+                        <!-- Tier 1 -->
+                        <div class="tier-col-card">
+                            <h3>Predictive</h3>
+                            <span class="tier-question">"What will likely happen?"</span>
+                            <p class="tier-desc">Point-in-time prediction with scenarios</p>
+                            <ul class="tier-bullets">
+                                <li>Risk stratification</li>
+                                <li>Outcome prediction</li>
+                            </ul>
                         </div>
-                        <ul class="tier-features-list">
-                            <li class="feature-item">
-                                <span class="feature-icon-wrapper">
-                                    <svg style="width: 16px; height: 16px; color: var(--blue-brand);"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                </span>
-                                Progression forecasting
-                            </li>
-                            <li class="feature-item">
-                                <span class="feature-icon-wrapper">
-                                    <svg style="width: 16px; height: 16px; color: var(--blue-brand);"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                </span>
-                                Time-series modeling
-                            </li>
-                        </ul>
+
+                        <!-- Tier 2 -->
+                        <div class="tier-col-card">
+                            <h3>Longitudinal</h3>
+                            <span class="tier-question">"How is this evolving?"</span>
+                            <p class="tier-desc">Trajectory tracking over time</p>
+                            <ul class="tier-bullets">
+                                <li>Progression forecasting</li>
+                                <li>Time-series modeling</li>
+                            </ul>
+                        </div>
+
+                        <!-- Tier 3 -->
+                        <div class="tier-col-card">
+                            <h3>Counterfactual</h3>
+                            <span class="tier-question">"What would happen if...?"</span>
+                            <p class="tier-desc">Causal 'what if' simulations</p>
+                            <ul class="tier-bullets">
+                                <li>Treatment comparison</li>
+                                <li>Trial synthetic arms</li>
+                            </ul>
+                        </div>
+
+                        <!-- Tier 4 -->
+                        <div class="tier-col-card">
+                            <h3>Multi-System</h3>
+                            <span class="tier-question">"How do systems interact?"</span>
+                            <p class="tier-desc">Multi-organ system interactions</p>
+                            <ul class="tier-bullets">
+                                <li>Drug-drug interaction</li>
+                                <li>Comorbidity analysis</li>
+                            </ul>
+                        </div>
+
+                        <!-- Tier 5 -->
+                        <div class="tier-col-card">
+                            <h3>Virtual Human</h3>
+                            <span class="tier-question">"What is the complete health?"</span>
+                            <p class="tier-desc">Real-time whole-body replica</p>
+                            <ul class="tier-bullets">
+                                <li>Digital patient replicas</li>
+                                <li>Real-time monitoring</li>
+                            </ul>
+                        </div>
                     </div>
 
-                    <!-- Tier 3 -->
-                    <div class="tier-card-grid tier-purple">
-                        <div class="tier-badge">Tier 3</div>
-                        <div>
-                            <h3
-                                style="font-size: 26px; font-weight: 700; margin-bottom: 6px; color: var(--navy-dark); margin-top: 0;">
-                                Counterfactual</h3>
-                            <p
-                                style="font-size: 16px; font-style: italic; color: var(--gray-600); margin: 0; opacity: 0.8;">
-                                "What would happen if...?"</p>
-                        </div>
-                        <ul class="tier-features-list">
-                            <li class="feature-item">
-                                <span class="feature-icon-wrapper">
-                                    <svg style="width: 16px; height: 16px; color: var(--purple-accent);"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                </span>
-                                Treatment comparison
-                            </li>
-                            <li class="feature-item">
-                                <span class="feature-icon-wrapper">
-                                    <svg style="width: 16px; height: 16px; color: var(--purple-accent);"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                </span>
-                                Trial synthetic arms
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Tier 4 -->
-                    <div class="tier-card-grid tier-purple">
-                        <div class="tier-badge">Tier 4</div>
-                        <div>
-                            <h3
-                                style="font-size: 26px; font-weight: 700; margin-bottom: 6px; color: var(--navy-dark); margin-top: 0;">
-                                Multi-System</h3>
-                            <p
-                                style="font-size: 16px; font-style: italic; color: var(--gray-600); margin: 0; opacity: 0.8;">
-                                "How do systems interact?"</p>
-                        </div>
-                        <ul class="tier-features-list">
-                            <li class="feature-item">
-                                <span class="feature-icon-wrapper">
-                                    <svg style="width: 16px; height: 16px; color: var(--purple-accent);"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                </span>
-                                Drug-drug interaction
-                            </li>
-                            <li class="feature-item">
-                                <span class="feature-icon-wrapper">
-                                    <svg style="width: 16px; height: 16px; color: var(--purple-accent);"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                </span>
-                                Comorbidity analysis
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Tier 5 -->
-                    <div class="tier-card-grid tier-advanced">
-                        <div
-                            style="position: absolute; top:0; right:0; background: linear-gradient(to left, var(--blue-brand), var(--navy-dark)); color: white; padding: 6px 16px; font-size: 11px; font-weight: 800; border-radius: 0 0 0 12px; box-shadow: -2px 2px 10px rgba(0,0,0,0.1);">
-                            ADVANCED</div>
-                        <div class="tier-badge" style="background: rgba(7, 29, 73, 0.1); color: var(--navy-dark);">Tier
-                            5</div>
-                        <div>
-                            <h3
-                                style="font-size: 26px; font-weight: 700; margin-bottom: 6px; color: var(--navy-dark); margin-top: 0;">
-                                Virtual Human</h3>
-                            <p
-                                style="font-size: 16px; font-style: italic; color: var(--gray-600); margin: 0; opacity: 0.8;">
-                                "What is the complete health?"</p>
-                        </div>
-                        <ul class="tier-features-list">
-                            <li class="feature-item">
-                                <span class="feature-icon-wrapper" style="background: rgba(7, 29, 73, 0.1);">
-                                    <svg style="width: 16px; height: 16px; color: var(--navy-dark);" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="3">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                </span>
-                                Digital patient replicas
-                            </li>
-                            <li class="feature-item">
-                                <span class="feature-icon-wrapper" style="background: rgba(7, 29, 73, 0.1);">
-                                    <svg style="width: 16px; height: 16px; color: var(--navy-dark);" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="3">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                </span>
-                                Real-time monitoring
-                            </li>
-                        </ul>
+                    <div class="tiers-annotation">
+                        <span>&larr; Most pilots start here</span>
+                        <span>Advanced Research &rarr;</span>
                     </div>
                 </div>
 
-            </div>
-            </div>
             </div>
         </section>
 
@@ -1110,20 +983,19 @@
         <section class="section-padding">
             <div class="container">
                 <div class="clinical-trials-card reveal"
-                    style="height: auto; min-height: unset; background: var(--off-white); padding: 60px;">
+                    style="height: auto; min-height: unset; background: var(--navy-dark); padding: 64px;">
                     <div class="card-content" style="max-width: 800px; padding: 0;">
-                        <span class="eyebrow">WHERE TO START</span>
-                        <h2 style="color: var(--navy-dark);">Most organizations begin with Tier 1 or 2.</h2>
-                        <p style="color: var(--gray-700); font-size: 18px;">The majority of clinical applications don't
-                            require the complexity of multi-system modeling or virtual humans. Tier 1 Predictive and
+                        <span class="eyebrow" style="color: rgba(255,255,255,0.6);">WHERE TO START</span>
+                        <h2 style="color: white; font-size: 36px;">Most organizations begin with Tier 1 or 2.</h2>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 18px;">The majority of clinical applications don't
+                            require multi-system modeling or virtual humans. Tier 1 Predictive and
                             Tier 2 Longitudinal DHTs deliver significant clinical value while remaining practical to
                             build, validate, and deploy.</p>
-                        <p style="color: var(--gray-600); margin-bottom: 25px;">Starting at a lower tier doesn't limit
-                            future growth - our platform supports evolution from simple predictions to more
-                            sophisticated
-                            models as your use cases mature.</p>
+                        <p style="color: rgba(255,255,255,0.6); margin-bottom: 25px;">Starting at a lower tier doesn't limit
+                            future growth. Our platform supports evolution from simple predictions to more
+                            sophisticated models as your use cases mature.</p>
                         <div
-                            style="display: flex; gap: 15px; align-items: center; font-weight: 700; color: var(--blue-brand);">
+                            style="display: flex; gap: 15px; align-items: center; font-weight: 700; color: var(--blue-light);">
                             <span>Tier 1 Pilot</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
                                 style="width: 16px;">
@@ -1144,39 +1016,19 @@
 
 
         <!-- ==========================================
-             CTA BANNER
+             CTA BANNER — full-width, navy, single action
              ========================================== -->
-        <section class="container" style="margin-bottom: 120px;">
-            <div class="cta-banner reveal">
-                <h2 style="font-weight: 500; color: var(--navy-dark);">Ready to Start?</h2>
-                <div style="display: flex; gap: 16px;">
-                    <a href="mailto:info@caraomics.ai" class="cta-btn-outline"
-                        style="background: var(--navy-dark); color: white; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">Request
-                        a Demo</a>
-                    <a href="mailto:info@caraomics.ai" class="cta-btn-outline"
-                        style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">Start
-                        Free Pilot</a>
-                </div>
+        <section class="cta-banner-fullwidth">
+            <div class="container" style="display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-top: 80px; padding-bottom: 80px;">
+                <h2 style="color: white; font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1.25; max-width: 560px;">The technology exists. The question is how fast you can build it.</h2>
+                <a href="mailto:info@caraomics.ai" class="cta-btn-outline"
+                    style="border-color: white; color: white; flex-shrink: 0; text-decoration: none; display: inline-block;">Discuss Your Project</a>
             </div>
         </section>
 
     </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div><a href="index.html" class="footer-logo" aria-label="CaraOmics Home"><img src="logo.png"
-                            alt="CaraOmics" style="height: 28px; width: auto;"></a>
-                    <div class="footer-main-links"><a href="who-we-are.html">Who We Are</a><a
-                            href="science.html">Science</a><a href="join-us.html">Join Us</a></div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 CaraOmics. Rooted in Amsterdam. Built for Europe.</p>
-                <div class="footer-legal-links"><a href="mailto:info@caraomics.ai">Contact Us</a></div>
-            </div>
-        </div>
-    </footer>
+    <div id="siteFooter"></div>
 
     <div class="back-to-top" id="backToTop" aria-label="Back to top">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
@@ -1195,17 +1047,9 @@
         <div class="video-modal-inner">Video Player Placeholder</div>
     </div>
 
-    <div class="cookie-banner" id="cookieBanner">
-        <div class="cookie-banner-inner">
-            <p class="cookie-banner-text">We use cookies to enhance your experience. By continuing to visit this site
-                you agree to our use of cookies. <a href="#">Learn more</a></p>
-            <div class="cookie-banner-actions">
-                <button class="cookie-accept" id="cookieAccept">Accept All</button>
-                <button class="cookie-settings" id="cookieSettings">Cookie Settings</button>
-            </div>
-        </div>
-    </div>
+    <div id="siteCookies"></div>
 
+    <script src="shared.js"></script>
     <script src="main.js"></script>
 </body>
 

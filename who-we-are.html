@@ -207,6 +207,18 @@
             color: var(--gray-700);
         }
 
+        /* Present-day timeline item */
+        .timeline-content-present {
+            border: 2px solid var(--blue-brand);
+        }
+
+        .timeline-dot-present {
+            width: 24px !important;
+            height: 24px !important;
+            background: var(--blue-brand) !important;
+            box-shadow: 0 0 0 6px rgba(0, 86, 210, 0.15);
+        }
+
         /* Values Section */
         .values-grid {
             display: grid;
@@ -483,58 +495,7 @@
 <body>
 
     <a href="#mainContent" class="skip-to-content">Skip to Main Content</a>
-
-    <nav class="main-nav" id="mainNav">
-        <div class="container nav-content">
-            <a href="index.html" class="logo-link" aria-label="CaraOmics Home">
-                <img src="logo.png" alt="CaraOmics" style="height: 48px; width: auto;">
-            </a>
-
-            <ul class="nav-links">
-                <li>
-                    <a href="who-we-are.html" class="active">Who We Are</a>
-
-                </li>
-                <li>
-                    <a href="science.html">Science</a>
-
-                </li>
-
-                <li>
-                    <a href="join-us.html">Join Us</a>
-
-                </li>
-
-            </ul>
-
-            <div class="nav-utilities">
-                <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
-            </div>
-        </div>
-    </nav>
-
-    <div class="nav-backdrop" id="navBackdrop"></div>
-
-    <div class="mobile-nav" id="mobileNav">
-        <a href="who-we-are.html">Who We Are</a>
-        <a href="science.html">Science</a>
-
-        <a href="join-us.html">Join Us</a>
-
-    </div>
-
-    <div class="search-overlay" id="searchOverlay">
-        <div class="search-close" id="searchClose">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-        </div>
-        <div class="search-overlay-inner">
-            <input type="text" placeholder="What are you looking for?" id="searchInput" autocomplete="off">
-        </div>
-    </div>
+    <div id="siteNav"></div>
 
     <main id="mainContent">
         <!-- ==========================================
@@ -567,12 +528,7 @@
                             development.</h2>
                     </div>
                     <div class="content-block-body mission-content">
-                        <p class="body-text">CaraOmics provides EU-compliant MLOps infrastructure for academic
-                            researchers and pharmaceutical companies building predictive AI models. Our platform reduces
-                            the time and cost of DHT development - letting you build in months instead of years, without
-                            hiring six specialized teams or spending millions on custom infrastructure.</p>
-                        <p class="body-text" style="margin-top: 20px;">We make regulatory compliance manageable, not a
-                            barrier to innovation.</p>
+                        <p class="body-text">CaraOmics provides EU-compliant MLOps infrastructure for researchers and pharmaceutical companies building Digital Health Twins. We reduce the time, cost, and regulatory complexity of DHT development so more twins reach the clinic, for more diseases, for more patients.</p>
                         <a href="science.html" class="cta-link">Explore Our Science <svg viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
                                 <polyline points="9 6 15 12 9 18" />
@@ -653,134 +609,78 @@
              ========================================== -->
         <section class="section-padding timeline-section">
             <div class="container">
-                <div class="reveal" style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <div class="reveal" style="text-align: center; max-width: 640px; margin: 0 auto;">
                     <span class="eyebrow accent-blue">INDUSTRY MILESTONES</span>
-                    <h2 class="h2-section">The evolution of AI in Life Sciences.</h2>
+                    <h2 class="h2-section">The convergence that made Digital Health Twins possible.</h2>
                 </div>
 
                 <div class="timeline">
                     <div class="timeline-item left reveal">
                         <div class="timeline-content">
-                            <div class="timeline-year">2012</div>
-                            <h3 class="timeline-title">Deep Learning Revolution</h3>
-                            <p class="timeline-desc">The AlexNet breakthrough demonstrated the diverse potential of deep
-                                neural networks, laying the groundwork for complex pattern recognition in biological
-                                data.</p>
+                            <div class="timeline-year">2003</div>
+                            <h3 class="timeline-title">Human Genome Project Completed</h3>
+                            <p class="timeline-desc">After 13 years of international collaboration, the full human genome was sequenced for the first time. The biological blueprint needed to build patient-level computational models became available.</p>
                         </div>
                         <div class="timeline-dot"></div>
                     </div>
 
                     <div class="timeline-item right reveal">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2012</div>
+                            <h3 class="timeline-title">FDA Clears AI Companion Diagnostics</h3>
+                            <p class="timeline-desc">US regulators acknowledged that AI could play a direct role in clinical decision-making, clearing the first wave of AI-assisted companion diagnostics for targeted cancer therapies.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+
+                    <div class="timeline-item left reveal">
                         <div class="timeline-content">
                             <div class="timeline-year">2018</div>
-                            <h3 class="timeline-title">The Transformer Era</h3>
-                            <p class="timeline-desc">Introduction of transformer architectures (BERT, GPT)
-                                revolutionized sequence modeling, enabling new approaches to analyzing genomic sequences
-                                and clinical text.</p>
-                        </div>
-                        <div class="timeline-dot"></div>
-                    </div>
-
-                    <div class="timeline-item left reveal">
-                        <div class="timeline-content">
-                            <div class="timeline-year">2020</div>
-                            <h3 class="timeline-title">Solving Protein Folding</h3>
-                            <p class="timeline-desc">AlphaFold 2 solved the 50-year-old protein folding problem, proving
-                                that AI could understand and predict fundamental biological structures with experimental
-                                accuracy.</p>
+                            <h3 class="timeline-title">GDPR and the First Autonomous AI Diagnostic</h3>
+                            <p class="timeline-desc">The EU's General Data Protection Regulation entered force, establishing the data governance framework health AI would need. That same year, the FDA approved IDx-DR, the first AI system authorised to make a clinical diagnosis without physician oversight.</p>
                         </div>
                         <div class="timeline-dot"></div>
                     </div>
 
                     <div class="timeline-item right reveal">
                         <div class="timeline-content">
-                            <div class="timeline-year">2023</div>
-                            <h3 class="timeline-title">Generative AI in Healthcare</h3>
-                            <p class="timeline-desc">Large Language Models and generative agents began showing
-                                capability in clinical reasoning, summarizing patient data, and simulating biological
-                                scenarios.</p>
+                            <div class="timeline-year">2020</div>
+                            <h3 class="timeline-title">AlphaFold 2 Solves Protein Folding</h3>
+                            <p class="timeline-desc">DeepMind's AlphaFold 2 solved the 50-year-old protein folding problem at CASP14, predicting 3D protein structures with experimental accuracy. AI proved it could understand fundamental biology. The question of whether machines could model human biology stopped being theoretical.</p>
                         </div>
                         <div class="timeline-dot"></div>
                     </div>
 
                     <div class="timeline-item left reveal">
                         <div class="timeline-content">
-                            <div class="timeline-year">2025</div>
-                            <h3 class="timeline-title">Infrastructure for DHTs</h3>
-                            <p class="timeline-desc">CaraOmics enters the market to provide the missing infrastructure
-                                layer, enabling the rapid development and deployment of EU-compliant Digital Health
-                                Twins.</p>
+                            <div class="timeline-year">2023</div>
+                            <h3 class="timeline-title">Regulators Address Digital Twins Directly</h3>
+                            <p class="timeline-desc">The FDA published draft guidance on digital health technologies in clinical investigations, directly addressing digital twins. The EU Parliament approved the AI Act, creating the first comprehensive regulatory framework for AI in healthcare. For the first time, there was an explicit regulatory pathway for this technology.</p>
                         </div>
                         <div class="timeline-dot"></div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- ==========================================
-             VALUES SECTION
-             ========================================== -->
-        <section class="section-padding">
-            <div class="container">
-                <div class="reveal" style="text-align: center; max-width: 600px; margin: 0 auto;">
-                    <span class="eyebrow accent-blue">OUR PRINCIPLES</span>
-                    <h2 class="h2-section">What guides our work.</h2>
-                </div>
-
-                <div class="values-grid">
-                    <div class="value-card reveal reveal-delay-1">
-                        <div class="value-icon">
-                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="16" cy="12" r="4" />
-                                <path d="M8 28c0-4.4 3.6-8 8-8s8 3.6 8 8" />
-                                <path d="M21 6l3 3-3 3" />
-                                <path d="M24 9h-4c-2.2 0-4 1.8-4 4" />
-                                <path d="M11 6L8 9l3 3" />
-                                <path d="M8 9h4c2.2 0 4 1.8 4 4" />
-                            </svg>
+                    <div class="timeline-item right reveal">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2024</div>
+                            <h3 class="timeline-title">The Industry Moves</h3>
+                            <p class="timeline-desc">The EU AI Act entered force. Novartis, Roche, and AstraZeneca expanded digital twin programmes. The FDA accepted digital twin models as replacements for control arms in clinical trials. The industry is no longer asking whether to build Digital Health Twins. It is asking how.</p>
                         </div>
-                        <h4>Innovation</h4>
-                        <p>We believe breakthrough research deserves a clear path to clinical impact. By removing
-                            infrastructure barriers, we enable life sciences teams to focus on scientific breakthroughs
-                            instead of managing cloud infrastructure and compliance frameworks.</p>
+                        <div class="timeline-dot"></div>
                     </div>
 
-                    <div class="value-card reveal reveal-delay-2">
-                        <div class="value-icon">
-                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M16 4l3 6.5 7 1-5 5 1.2 7L16 20.5 9.8 23.5 11 16.5l-5-5 7-1z" />
-                                <circle cx="16" cy="16" r="12" />
-                            </svg>
+                    <div class="timeline-item left reveal">
+                        <div class="timeline-content timeline-content-present">
+                            <div class="timeline-year">2025</div>
+                            <h3 class="timeline-title">CaraOmics Founded</h3>
+                            <p class="timeline-desc">CaraOmics launches in Amsterdam to close the infrastructure gap. An EU-sovereign MLOps platform purpose-built for Digital Health Twin development, with regulatory compliance embedded from day one. The missing layer between research and patient impact.</p>
                         </div>
-                        <h4>Compliance-Focused</h4>
-                        <p>Compliance is built into our platform from day one, not added as an afterthought. We design
-                            with GDPR, MDR, and EU AI Act requirements in mind, providing tools and documentation that
-                            support regulatory workflows.</p>
-                    </div>
-
-                    <div class="value-card reveal reveal-delay-3">
-                        <div class="value-icon">
-                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="10" cy="10" r="4" />
-                                <circle cx="22" cy="10" r="4" />
-                                <circle cx="16" cy="22" r="4" />
-                                <path d="M13 12.5l1.5 6" />
-                                <path d="M19 12.5l-1.5 6" />
-                                <path d="M12.5 21h7" />
-                            </svg>
-                        </div>
-                        <h4>Expertise</h4>
-                        <p>Deep experience in biomedical engineering, software architecture, and regulatory frameworks
-                            lets us translate complex technical requirements into practical solutions. We've been on
-                            both sides, building regulated products and supporting the infrastructure that makes them
-                            possible.</p>
+                        <div class="timeline-dot timeline-dot-present"></div>
                     </div>
                 </div>
             </div>
         </section>
+
 
         <!-- ==========================================
              GLOBAL PRESENCE SECTION
@@ -789,14 +689,11 @@
             <div class="container">
                 <div class="global-inner">
                     <div class="global-text reveal">
-                        <span class="eyebrow">Geography</span>
+                        <span class="eyebrow">Digital Sovereignty</span>
                         <div class="global-stat-number">EU</div>
-                        <div class="global-stat-label">Headquartered</div>
-                        <p class="body-text">Based in Amsterdam, CaraOmics is strategically positioned at the heart of
-                            European life sciences innovation. We are committed to helping organizations across the EU
-                            navigate the complexities of local regulations like the AI Act while scaling their digital
-                            health twin initiatives.
-                        </p>
+                        <div class="global-stat-label">Sovereign Infrastructure</div>
+                        <p class="body-text">Patient data deserves the highest standard of protection. Our infrastructure is EU-sovereign by design, built on European cloud with full GDPR, AI Act, and MDR alignment. Based in Amsterdam, home of the European Medicines Agency, we operate at the regulatory centre of global life sciences.</p>
+                        <p class="body-text" style="margin-top: 16px;">For organisations worldwide, that sovereignty is not a limitation. It is the strongest data governance foundation available for building Digital Health Twins.</p>
                         <a href="mailto:info@caraomics.ai" class="cta-link" style="color: var(--blue-light);">Get in
                             Touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                                 stroke-linecap="round">
@@ -804,7 +701,6 @@
                             </svg></a>
                     </div>
                     <div class="global-map reveal reveal-delay-2">
-                        <!-- Europe map PNG -->
                         <img src="europe_map_clean.svg" alt="Map of Europe"
                             style="width: 100%; max-width: 700px; height: auto; border-radius: var(--radius-card);">
                     </div>
@@ -815,29 +711,20 @@
         <!-- ==========================================
              CTA BANNER
              ========================================== -->
-        <section class="container" style="margin-top: 120px; margin-bottom: 120px;">
-            <div class="cta-banner reveal">
-                <h2>Learn about our science and innovation.</h2>
-                <button class="cta-btn-outline" onclick="window.location.href='science.html'">Explore Science</button>
+        <section class="section-padding" style="padding-bottom: 0;">
+            <div class="container" style="margin-bottom: 120px;">
+                <div class="cta-banner-fullwidth" style="border-radius: var(--radius-card);">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 48px; padding: 64px;">
+                        <h2 style="color: white; font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1.25; max-width: 560px;">Every Digital Twin that reaches the clinic is a patient who benefits sooner.</h2>
+                        <a href="mailto:info@caraomics.ai" class="cta-btn-outline"
+                            style="border-color: white; color: white; flex-shrink: 0; text-decoration: none; display: inline-block;">Discuss Your Project</a>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div><a href="index.html" class="footer-logo" aria-label="CaraOmics Home"><img src="logo.png"
-                            alt="CaraOmics" style="height: 28px; width: auto;"></a>
-                    <div class="footer-main-links"><a href="who-we-are.html">Who We Are</a><a
-                            href="science.html">Science</a><a href="join-us.html">Join Us</a></div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 CaraOmics. Rooted in Amsterdam. Built for Europe.</p>
-                <div class="footer-legal-links"><a href="mailto:info@caraomics.ai">Contact Us</a></div>
-            </div>
-        </div>
-    </footer>
+    <div id="siteFooter"></div>
 
     <div class="back-to-top" id="backToTop" aria-label="Back to top">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
@@ -856,17 +743,9 @@
         <div class="video-modal-inner">Video Player Placeholder</div>
     </div>
 
-    <div class="cookie-banner" id="cookieBanner">
-        <div class="cookie-banner-inner">
-            <p class="cookie-banner-text">We use cookies to enhance your experience. By continuing to visit this site
-                you agree to our use of cookies. <a href="#">Learn more</a></p>
-            <div class="cookie-banner-actions">
-                <button class="cookie-accept" id="cookieAccept">Accept All</button>
-                <button class="cookie-settings" id="cookieSettings">Cookie Settings</button>
-            </div>
-        </div>
-    </div>
+    <div id="siteCookies"></div>
 
+    <script src="shared.js"></script>
     <script src="main.js"></script>
 </body>
 

@@ -407,6 +407,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // ===== HERO PARALLAX =====
+    const heroContent = document.querySelector('.hero-content');
+    const heroOverlay = document.querySelector('.hero-overlay');
+    if (heroContent) {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const scrollY = window.scrollY;
+                    const heroHeight = document.querySelector('.hero')?.offsetHeight || 900;
+                    if (scrollY < heroHeight) {
+                        const ratio = scrollY / heroHeight;
+                        heroContent.style.transform = `translateY(${scrollY * 0.3}px)`;
+                        heroContent.style.opacity = 1 - ratio * 1.2;
+                        if (heroOverlay) {
+                            heroOverlay.style.opacity = 0.6 + ratio * 0.4;
+                        }
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+    }
+
     // ===== PAGE TRANSITIONS =====
     // Only intercept internal page links (not # anchors, not mega-menu sub-links)
     document.querySelectorAll('a[href$=".html"]').forEach(link => {
