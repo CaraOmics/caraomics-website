@@ -26,7 +26,7 @@
         <section class="hero">
             <div class="hero-bg">
                 <video autoplay muted loop playsinline id="homeHeroVideo"
-                    poster="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&q=85">
+                    style="opacity: 0; transition: opacity 0.6s ease;">
                     <source src="vidhome.mp4" type="video/mp4">
                 </video>
                 <div class="hero-overlay"></div>
@@ -321,6 +321,19 @@
 
     <script src="shared.js"></script>
     <script src="main.js"></script>
+    <script>
+        // Fade in hero video once it starts playing to prevent flash
+        var heroVid = document.getElementById('homeHeroVideo');
+        if (heroVid) {
+            heroVid.addEventListener('playing', function () {
+                heroVid.style.opacity = '1';
+            });
+            // Fallback: if video can play through, show it
+            heroVid.addEventListener('canplay', function () {
+                heroVid.style.opacity = '1';
+            });
+        }
+    </script>
 </body>
 
 </html>
