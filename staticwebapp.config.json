@@ -1,0 +1,35 @@
+{
+    "navigationFallback": {
+        "rewrite": "/index.html"
+    },
+    "routes": [
+        {
+            "route": "/index.html",
+            "redirect": "/"
+        }
+    ],
+    "mimeTypes": {
+        ".json": "application/json"
+    },
+    "navigation": {
+        "preserveSearchParameters": true
+    },
+    "networking": {
+        "allowedIpRanges": []
+    },
+    "trailingSlash": "auto",
+    "responseOverrides": {
+        "404": {
+            "rewrite": "/404.html",
+            "statusCode": 404
+        }
+    },
+    "platform": {
+        "apiRuntime": "node:18"
+    },
+    "globalHeaders": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; media-src 'self' https:;"
+    }
+}

@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Science - CaraOmics | From predictive models to virtual humans.</title>
+    <link rel="icon" type="image/png" href="logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -680,7 +681,9 @@
                                 </svg>
                             </div>
                             <h3>Treatment Response</h3>
-                            <p>A patient with Parkinson's has limited treatment windows. A DHT predicts which therapy works for them specifically, before they start. Fewer failed treatments, faster relief.</p>
+                            <p>A patient with Parkinson's has limited treatment windows. A DHT predicts which therapy
+                                works for them specifically, before they start. Fewer failed treatments, faster relief.
+                            </p>
                         </div>
                     </div>
                     <!-- Card 2 -->
@@ -693,7 +696,8 @@
                                 </svg>
                             </div>
                             <h3>Disease Progression</h3>
-                            <p>Chronic conditions don't announce their next move. A longitudinal DHT forecasts where a disease is heading, giving clinicians the window to intervene before it escalates.</p>
+                            <p>Chronic conditions don't announce their next move. A longitudinal DHT forecasts where a
+                                disease is heading, giving clinicians the window to intervene before it escalates.</p>
                         </div>
                     </div>
                     <!-- Card 3 -->
@@ -708,7 +712,8 @@
                                 </svg>
                             </div>
                             <h3>Trial Optimization</h3>
-                            <p>Rare disease trials struggle to recruit enough patients. Digital twins generate synthetic control arms, so smaller populations can still power rigorous studies.</p>
+                            <p>Rare disease trials struggle to recruit enough patients. Digital twins generate synthetic
+                                control arms, so smaller populations can still power rigorous studies.</p>
                         </div>
                     </div>
                     <!-- Card 4 -->
@@ -722,7 +727,8 @@
                                 </svg>
                             </div>
                             <h3>Intervention Testing</h3>
-                            <p>Which drug combination? What dose? What sequence? A counterfactual DHT runs those scenarios computationally, so the patient only receives what works.</p>
+                            <p>Which drug combination? What dose? What sequence? A counterfactual DHT runs those
+                                scenarios computationally, so the patient only receives what works.</p>
                         </div>
                     </div>
                 </div>
@@ -803,11 +809,25 @@
                         box-shadow: var(--shadow-card);
                     }
 
-                    .tier-col-card:nth-child(1) { border-left-color: var(--blue-brand); }
-                    .tier-col-card:nth-child(2) { border-left-color: var(--blue-brand); }
-                    .tier-col-card:nth-child(3) { border-left-color: var(--blue-light); }
-                    .tier-col-card:nth-child(4) { border-left-color: var(--purple-accent); }
-                    .tier-col-card:nth-child(5) { border-left-color: var(--navy-dark); }
+                    .tier-col-card:nth-child(1) {
+                        border-left-color: var(--blue-brand);
+                    }
+
+                    .tier-col-card:nth-child(2) {
+                        border-left-color: var(--blue-brand);
+                    }
+
+                    .tier-col-card:nth-child(3) {
+                        border-left-color: var(--blue-light);
+                    }
+
+                    .tier-col-card:nth-child(4) {
+                        border-left-color: var(--purple-accent);
+                    }
+
+                    .tier-col-card:nth-child(5) {
+                        border-left-color: var(--navy-dark);
+                    }
 
                     .tier-col-card h3 {
                         font-size: 22px;
@@ -824,10 +844,21 @@
                     }
 
                     .tier-col-card:nth-child(1) .tier-question,
-                    .tier-col-card:nth-child(2) .tier-question { color: var(--blue-brand); }
-                    .tier-col-card:nth-child(3) .tier-question { color: var(--blue-light); }
-                    .tier-col-card:nth-child(4) .tier-question { color: var(--purple-accent); }
-                    .tier-col-card:nth-child(5) .tier-question { color: var(--navy-dark); }
+                    .tier-col-card:nth-child(2) .tier-question {
+                        color: var(--blue-brand);
+                    }
+
+                    .tier-col-card:nth-child(3) .tier-question {
+                        color: var(--blue-light);
+                    }
+
+                    .tier-col-card:nth-child(4) .tier-question {
+                        color: var(--purple-accent);
+                    }
+
+                    .tier-col-card:nth-child(5) .tier-question {
+                        color: var(--navy-dark);
+                    }
 
                     .tier-col-card .tier-desc {
                         font-size: 14px;
@@ -870,10 +901,12 @@
                     }
 
                     @media (max-width: 1024px) {
+
                         .tiers-header-row,
                         .tiers-card-row {
                             grid-template-columns: repeat(3, 1fr);
                         }
+
                         .tiers-header-row .tier-header:nth-child(4),
                         .tiers-header-row .tier-header:nth-child(5),
                         .tiers-card-row .tier-col-card:nth-child(4),
@@ -886,14 +919,17 @@
                         .tiers-header-row {
                             display: none;
                         }
+
                         .tiers-card-row {
                             grid-template-columns: 1fr;
                             gap: 12px;
                         }
+
                         .tier-col-card {
                             min-height: auto;
                             padding: 28px 24px;
                         }
+
                         .tiers-annotation {
                             display: none;
                         }
@@ -980,18 +1016,20 @@
         <!-- ==========================================
              CLINICAL TRIALS SECTION
              ========================================== -->
-        <section class="section-padding">
+        <section class="section-padding" style="padding-top: 0;">
             <div class="container">
                 <div class="clinical-trials-card reveal"
                     style="height: auto; min-height: unset; background: var(--navy-dark); padding: 64px;">
                     <div class="card-content" style="max-width: 800px; padding: 0;">
                         <span class="eyebrow" style="color: rgba(255,255,255,0.6);">WHERE TO START</span>
                         <h2 style="color: white; font-size: 36px;">Most organizations begin with Tier 1 or 2.</h2>
-                        <p style="color: rgba(255,255,255,0.8); font-size: 18px;">The majority of clinical applications don't
+                        <p style="color: rgba(255,255,255,0.8); font-size: 18px;">The majority of clinical applications
+                            don't
                             require multi-system modeling or virtual humans. Tier 1 Predictive and
                             Tier 2 Longitudinal DHTs deliver significant clinical value while remaining practical to
                             build, validate, and deploy.</p>
-                        <p style="color: rgba(255,255,255,0.6); margin-bottom: 25px;">Starting at a lower tier doesn't limit
+                        <p style="color: rgba(255,255,255,0.6); margin-bottom: 25px;">Starting at a lower tier doesn't
+                            limit
                             future growth. Our platform supports evolution from simple predictions to more
                             sophisticated models as your use cases mature.</p>
                         <div
@@ -1019,10 +1057,14 @@
              CTA BANNER — full-width, navy, single action
              ========================================== -->
         <section class="cta-banner-fullwidth">
-            <div class="container" style="display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-top: 80px; padding-bottom: 80px;">
-                <h2 style="color: white; font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1.25; max-width: 560px;">The technology exists. The question is how fast you can build it.</h2>
-                <a href="mailto:info@caraomics.ai" class="cta-btn-outline"
-                    style="border-color: white; color: white; flex-shrink: 0; text-decoration: none; display: inline-block;">Discuss Your Project</a>
+            <div class="container"
+                style="display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-top: 80px; padding-bottom: 80px;">
+                <h2
+                    style="color: white; font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1.25; max-width: 560px;">
+                    The technology exists. The question is how fast you can build it.</h2>
+                <button class="cta-btn-outline open-contact-modal"
+                    style="border-color: white; color: white; flex-shrink: 0; text-decoration: none; display: inline-block; background:none; cursor:pointer; font-family:inherit;">Discuss
+                    Your Project</button>
             </div>
         </section>
 
