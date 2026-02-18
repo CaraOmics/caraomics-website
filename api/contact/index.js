@@ -62,7 +62,7 @@ module.exports = async function (context, req) {
         const emailMessage = {
             senderAddress: senderAddress,
             content: {
-                subject: `CaraOmics.ai Contact: ${name}`,
+                subject: `NoReply: Inbound Lead — ${name}`,
                 plainText: `New contact form submission from CaraOmics.ai website\n\n` +
                     `Name: ${name}\n` +
                     `Email: ${email}\n\n` +
@@ -72,7 +72,7 @@ module.exports = async function (context, req) {
             recipients: {
                 to: [{ address: contactEmail }]
             },
-            replyTo: [{ address: email }]
+            replyTo: [{ address: email, displayName: name }]
         };
 
         const poller = await emailClient.beginSend(emailMessage);

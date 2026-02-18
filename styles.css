@@ -2442,7 +2442,7 @@ body.page-loaded {
 }
 
 /* ============================================
-   CONTACT MODAL
+   CONTACT MODAL — Split Panel Design
    ============================================ */
 .contact-modal {
     position: fixed;
@@ -2456,7 +2456,7 @@ body.page-loaded {
     justify-content: center;
     visibility: hidden;
     opacity: 0;
-    transition: all 0.4s var(--ease-smooth);
+    transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
 .contact-modal.active {
@@ -2470,107 +2470,177 @@ body.page-loaded {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(10, 37, 64, 0.85);
-    backdrop-filter: blur(8px);
+    background: rgba(7, 29, 73, 0.75);
+    backdrop-filter: blur(6px);
 }
 
 .contact-modal-container {
     position: relative;
     width: 100%;
-    max-width: 600px;
-    background: var(--white);
+    max-width: 860px;
+    display: flex;
     border-radius: var(--radius-card);
-    box-shadow: var(--shadow-mega);
-    padding: 60px;
-    transform: translateY(40px);
-    transition: transform 0.5s var(--ease-bounce);
+    box-shadow: 0 32px 80px rgba(7, 29, 73, 0.35);
+    overflow: hidden;
     z-index: 1;
+    transform: translateX(40px);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    margin: 20px;
 }
 
 .contact-modal.active .contact-modal-container {
-    transform: translateY(0);
+    transform: translateX(0);
+}
+
+/* Left Panel */
+.contact-modal-left {
+    width: 300px;
+    flex-shrink: 0;
+    background: var(--navy-dark);
+    padding: 52px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.contact-modal-logo {
+    height: 32px;
+    width: auto;
+    filter: brightness(0) invert(1);
+    margin-bottom: 48px;
+}
+
+.contact-modal-brand-text h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: white;
+    line-height: 1.35;
+    margin-bottom: 16px;
+}
+
+.contact-modal-brand-text p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.contact-modal-brand-footer a {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.contact-modal-brand-footer a:hover {
+    color: white;
+}
+
+/* Right Panel */
+.contact-modal-right {
+    flex: 1;
+    background: var(--white);
+    padding: 52px 48px;
+    position: relative;
+}
+
+.contact-modal-right h2 {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--navy-dark);
+    margin-bottom: 28px;
 }
 
 .contact-modal-close {
     position: absolute;
-    top: 24px;
-    right: 24px;
-    font-size: 32px;
+    top: 20px;
+    right: 20px;
+    font-size: 28px;
     line-height: 1;
-    color: var(--navy-dark);
+    color: var(--gray-500);
     cursor: pointer;
     background: none;
     border: none;
     transition: color 0.2s ease;
+    z-index: 2;
 }
 
 .contact-modal-close:hover {
-    color: var(--blue-brand);
+    color: var(--navy-dark);
 }
 
 .contact-modal-form {
     display: grid;
-    gap: 24px;
-    margin-top: 32px;
+    gap: 20px;
 }
 
 .contact-modal-form .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    gap: 16px;
 }
 
 .contact-modal-form .form-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
 }
 
 .contact-modal-form label {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .contact-modal-form input,
 .contact-modal-form textarea {
-    padding: 14px 18px;
+    padding: 13px 16px;
     border: 1.5px solid var(--border-color);
     border-radius: var(--radius-small);
     font-family: inherit;
-    font-size: 16px;
-    transition: border-color 0.2s ease;
+    font-size: 15px;
+    color: var(--navy-dark);
+    background: var(--off-white);
+    transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .contact-modal-form input:focus,
 .contact-modal-form textarea:focus {
     outline: none;
     border-color: var(--blue-brand);
+    background: white;
+}
+
+.contact-modal-form textarea {
+    resize: vertical;
+    min-height: 120px;
 }
 
 .contact-submit-btn {
-    background: var(--blue-brand);
+    width: 100%;
+    background: var(--navy-dark);
     color: white;
-    padding: 16px 32px;
+    padding: 15px 32px;
     border-radius: var(--radius-pill);
     font-weight: 700;
-    font-size: 15px;
-    letter-spacing: 0.5px;
+    font-size: 14px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     transition: all 0.3s ease;
     cursor: pointer;
     border: none;
-    margin-top: 10px;
+    margin-top: 4px;
 }
 
 .contact-submit-btn:hover {
-    background: var(--navy-dark);
+    background: var(--blue-brand);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 86, 210, 0.25);
+    box-shadow: 0 6px 20px rgba(0, 102, 245, 0.3);
 }
 
 .form-status {
-    margin-top: 16px;
+    margin-top: 12px;
     padding: 12px 16px;
     border-radius: var(--radius-small);
     font-size: 14px;
@@ -2585,22 +2655,81 @@ body.page-loaded {
 
 .form-status.success {
     background: rgba(46, 133, 64, 0.1);
-    color: var(--green-accent);
+    color: #2e8540;
 }
 
 .form-status.error {
     background: rgba(207, 69, 28, 0.1);
-    color: var(--orange-accent);
+    color: #cf451c;
 }
 
-/* Response for small screens */
-@media (max-width: 640px) {
+/* Modal responsive */
+@media (max-width: 768px) {
     .contact-modal-container {
-        padding: 40px 24px;
-        margin: 20px;
+        flex-direction: column;
+        max-width: 480px;
     }
 
+    .contact-modal-left {
+        width: 100%;
+        padding: 32px;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .contact-modal-logo {
+        height: 24px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .contact-modal-brand-text h3 {
+        font-size: 16px;
+        margin-bottom: 0;
+    }
+
+    .contact-modal-brand-text p {
+        display: none;
+    }
+
+    .contact-modal-brand-footer {
+        display: none;
+    }
+
+    .contact-modal-right {
+        padding: 32px;
+    }
+}
+
+@media (max-width: 480px) {
     .contact-modal-form .form-row {
         grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   MOBILE LAYOUT FIXES
+   ============================================ */
+@media (max-width: 768px) {
+
+    /* Homepage image cards */
+    .patients-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .patient-card {
+        height: 280px !important;
+    }
+
+    /* Two-column content blocks */
+    .content-block {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+    }
+
+    /* Hero bottom padding */
+    .hero {
+        padding-bottom: 60px !important;
     }
 }

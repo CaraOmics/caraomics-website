@@ -87,16 +87,23 @@
         <div class="contact-modal-overlay"></div>
         <div class="contact-modal-container">
             <button class="contact-modal-close" aria-label="Close">&times;</button>
-            <div class="contact-modal-content">
-                <div class="contact-modal-header">
-                    <h2 class="h2-section">Discuss Your Project</h2>
-                    <p class="body-text">Tell us about your Digital Health Twin project. We'll be in touch within 24 hours.</p>
+            <div class="contact-modal-left">
+                <img src="logo.png" alt="CaraOmics" class="contact-modal-logo">
+                <div class="contact-modal-brand-text">
+                    <h3>Let's build something that matters.</h3>
+                    <p>Tell us about your Digital Health Twin project. We respond within 24 hours.</p>
                 </div>
+                <div class="contact-modal-brand-footer">
+                    <a href="mailto:info@caraomics.ai">info@caraomics.ai</a>
+                </div>
+            </div>
+            <div class="contact-modal-right">
+                <h2>Get in Touch</h2>
                 <form id="contactFormPopup" class="contact-modal-form">
                     <div class="form-row">
                         <div class="form-group">
                             <label for="popup-name">Name</label>
-                            <input type="text" id="popup-name" name="name" required placeholder="Your Name">
+                            <input type="text" id="popup-name" name="name" required placeholder="Your name">
                         </div>
                         <div class="form-group">
                             <label for="popup-email">Email</label>
@@ -105,7 +112,7 @@
                     </div>
                     <div class="form-group">
                         <label for="popup-message">Message</label>
-                        <textarea id="popup-message" name="message" rows="4" required placeholder="How can we help?"></textarea>
+                        <textarea id="popup-message" name="message" rows="5" required placeholder="Tell us about your project..."></textarea>
                     </div>
                     <button type="submit" class="contact-submit-btn" id="popup-submit-btn">Send Message</button>
                     <div id="popup-form-status" class="form-status"></div>
@@ -139,6 +146,7 @@
 
     closeBtn.addEventListener('click', closeModal);
     overlay.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
     // Form Submission Logic
     const form = document.getElementById('contactFormPopup');
