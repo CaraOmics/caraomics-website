@@ -87,32 +87,23 @@
         <div class="contact-modal-overlay"></div>
         <div class="contact-modal-container">
             <button class="contact-modal-close" aria-label="Close">&times;</button>
-            <div class="contact-modal-left">
-                <img src="logo.png" alt="CaraOmics" class="contact-modal-logo">
-                <div class="contact-modal-brand-text">
-                    <h3>Let's build something that matters.</h3>
-                    <p>Tell us about your Digital Health Twin project. We respond within 24 hours.</p>
+            <div class="contact-modal-content">
+                <div class="contact-modal-header">
+                    <h3 class="modal-title">Start a Conversation</h3>
+                    <p class="modal-subtitle">Directly to our leadership team.</p>
                 </div>
-                <div class="contact-modal-brand-footer">
-                    <a href="mailto:info@caraomics.ai">info@caraomics.ai</a>
-                </div>
-            </div>
-            <div class="contact-modal-right">
-                <h2>Get in Touch</h2>
                 <form id="contactFormPopup" class="contact-modal-form">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="popup-name">Name</label>
-                            <input type="text" id="popup-name" name="name" required placeholder="Your name">
-                        </div>
-                        <div class="form-group">
-                            <label for="popup-email">Email</label>
-                            <input type="email" id="popup-email" name="email" required placeholder="your@email.com">
-                        </div>
+                    <div class="form-group">
+                        <label for="popup-name" class="sr-only">Name</label>
+                        <input type="text" id="popup-name" name="name" required placeholder="Name">
                     </div>
                     <div class="form-group">
-                        <label for="popup-message">Message</label>
-                        <textarea id="popup-message" name="message" rows="5" required placeholder="Tell us about your project..."></textarea>
+                        <label for="popup-email" class="sr-only">Email</label>
+                        <input type="email" id="popup-email" name="email" required placeholder="Email">
+                    </div>
+                    <div class="form-group">
+                        <label for="popup-message" class="sr-only">Message</label>
+                        <textarea id="popup-message" name="message" rows="4" required placeholder="How can we help?"></textarea>
                     </div>
                     <button type="submit" class="contact-submit-btn" id="popup-submit-btn">Send Message</button>
                     <div id="popup-form-status" class="form-status"></div>
@@ -218,18 +209,35 @@
         const nudge = document.createElement('div');
         nudge.id = 'contactNudge';
         nudge.innerHTML = `
-            <button class="nudge-close" id="nudgeClose" aria-label="Dismiss">&times;</button>
-            <p class="nudge-heading">Working on a Digital Health Twin?</p>
-            <p class="nudge-body">Tell us about your project. We'll share how our platform can help.</p>
-            <button class="nudge-cta open-contact-modal" style="background:none; border:none; padding:0; font-family:inherit; cursor:pointer;">Get in touch</button>
-        `;
+        <button class="nudge-close" id="nudgeClose" aria-label="Dismiss">&times;</button>
+        <p class="nudge-heading">Working on a Digital Health Twin?</p>
+        <p class="nudge-body">Tell us about your project. We'll share how our platform can help.</p>
+        <button class="open-contact-modal nudge-cta">Get in Touch</button>`;
         document.body.appendChild(nudge);
 
-        setTimeout(() => { nudge.classList.add('visible'); }, 20000);
+        // Make visible after delay
+        setTimeout(() => {
+            const nudgeEl = document.getElementById('contactNudge');
+            if (nudgeEl) nudgeEl.classList.add('visible');
+        }, 15000);
 
-        document.getElementById('nudgeClose').addEventListener('click', () => {
-            nudge.classList.remove('visible');
-            localStorage.setItem('caraomics-nudge-dismissed', 'true');
-        });
+        // Close logic
+        const closeNudgeBtn = document.getElementById('nudgeClose');
+        const openModalBtn = nudge.querySelector('.open-contact-modal');
+
+        if (closeNudgeBtn) {
+            closeNudgeBtn.addEventListener('click', () => {
+                const nudgeEl = document.getElementById('contactNudge');
+                if (nudgeEl) nudgeEl.classList.remove('visible');
+                localStorage.setItem('caraomics-nudge-dismissed', 'true');
+            });
+        }
+
+        if (openModalBtn) {
+            openModalBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal();
+            });
+        }
     }
 })();

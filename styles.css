@@ -2442,7 +2442,8 @@ body.page-loaded {
 }
 
 /* ============================================
-   CONTACT MODAL — Split Panel Design
+/* ============================================
+   CONTACT MODAL — Centered Clean Design
    ============================================ */
 .contact-modal {
     position: fixed;
@@ -2457,6 +2458,7 @@ body.page-loaded {
     visibility: hidden;
     opacity: 0;
     transition: opacity 0.35s ease, visibility 0.35s ease;
+    padding: 20px;
 }
 
 .contact-modal.active {
@@ -2470,241 +2472,163 @@ body.page-loaded {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(7, 29, 73, 0.75);
-    backdrop-filter: blur(6px);
+    background: rgba(7, 29, 73, 0.6);
+    backdrop-filter: blur(8px);
 }
 
 .contact-modal-container {
     position: relative;
     width: 100%;
-    max-width: 860px;
-    display: flex;
+    max-width: 480px;
+    background: var(--white);
     border-radius: var(--radius-card);
-    box-shadow: 0 32px 80px rgba(7, 29, 73, 0.35);
-    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(7, 29, 73, 0.25);
+    padding: 48px 40px 40px;
+    transform: translateY(20px) scale(0.98);
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 1;
-    transform: translateX(40px);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    margin: 20px;
 }
 
 .contact-modal.active .contact-modal-container {
-    transform: translateX(0);
+    transform: translateY(0) scale(1);
 }
 
-/* Left Panel */
-.contact-modal-left {
-    width: 300px;
-    flex-shrink: 0;
-    background: var(--navy-dark);
-    padding: 52px 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+.contact-modal-content {
+    text-align: center;
 }
 
-.contact-modal-logo {
-    height: 32px;
-    width: auto;
-    filter: brightness(0) invert(1);
-    margin-bottom: 48px;
+.contact-modal-header {
+    margin-bottom: 32px;
 }
 
-.contact-modal-brand-text h3 {
-    font-size: 22px;
-    font-weight: 600;
-    color: white;
-    line-height: 1.35;
-    margin-bottom: 16px;
-}
-
-.contact-modal-brand-text p {
-    font-size: 15px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.65);
-}
-
-.contact-modal-brand-footer a {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.5);
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.contact-modal-brand-footer a:hover {
-    color: white;
-}
-
-/* Right Panel */
-.contact-modal-right {
-    flex: 1;
-    background: var(--white);
-    padding: 52px 48px;
-    position: relative;
-}
-
-.contact-modal-right h2 {
+.modal-title {
     font-size: 26px;
     font-weight: 600;
     color: var(--navy-dark);
-    margin-bottom: 28px;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.modal-subtitle {
+    font-size: 15px;
+    color: var(--gray-600);
 }
 
 .contact-modal-close {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    font-size: 28px;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
     line-height: 1;
-    color: var(--gray-500);
+    color: var(--gray-400);
     cursor: pointer;
     background: none;
     border: none;
     transition: color 0.2s ease;
-    z-index: 2;
+    border-radius: var(--radius-circle);
 }
 
 .contact-modal-close:hover {
     color: var(--navy-dark);
+    background: var(--off-white);
 }
 
 .contact-modal-form {
-    display: grid;
-    gap: 20px;
-}
-
-.contact-modal-form .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 16px;
 }
 
 .contact-modal-form .form-group {
     display: flex;
     flex-direction: column;
-    gap: 6px;
 }
 
-.contact-modal-form label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--gray-600);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+/* Hide labels visually but keep for screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
 }
 
 .contact-modal-form input,
 .contact-modal-form textarea {
-    padding: 13px 16px;
-    border: 1.5px solid var(--border-color);
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    background: var(--off-white);
     border-radius: var(--radius-small);
     font-family: inherit;
     font-size: 15px;
     color: var(--navy-dark);
-    background: var(--off-white);
-    transition: border-color 0.2s ease, background 0.2s ease;
+    transition: all 0.2s ease;
 }
 
 .contact-modal-form input:focus,
 .contact-modal-form textarea:focus {
     outline: none;
-    border-color: var(--blue-brand);
     background: white;
+    border-color: var(--blue-brand);
+    box-shadow: 0 0 0 3px rgba(0, 102, 245, 0.1);
 }
 
 .contact-modal-form textarea {
-    resize: vertical;
-    min-height: 120px;
+    resize: none;
+    min-height: 100px;
 }
 
 .contact-submit-btn {
     width: 100%;
     background: var(--navy-dark);
     color: white;
-    padding: 15px 32px;
+    padding: 16px;
     border-radius: var(--radius-pill);
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: 8px;
     cursor: pointer;
     border: none;
-    margin-top: 4px;
+    transition: all 0.2s ease;
 }
 
 .contact-submit-btn:hover {
     background: var(--blue-brand);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 102, 245, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 102, 245, 0.2);
 }
 
 .form-status {
-    margin-top: 12px;
-    padding: 12px 16px;
-    border-radius: var(--radius-small);
+    margin-top: 16px;
     font-size: 14px;
     font-weight: 500;
+    padding: 12px;
+    border-radius: 6px;
     display: none;
+    text-align: left;
 }
 
-.form-status.info {
-    background: var(--off-white);
-    color: var(--navy-dark);
-}
+.form-status.info { background: var(--off-white); color: var(--navy-dark); }
+.form-status.success { background: #eafbf0; color: #2e8540; text-align: center; }
+.form-status.error { background: #fef0ef; color: #cf451c; text-align: center; }
 
-.form-status.success {
-    background: rgba(46, 133, 64, 0.1);
-    color: #2e8540;
-}
-
-.form-status.error {
-    background: rgba(207, 69, 28, 0.1);
-    color: #cf451c;
-}
-
-/* Modal responsive */
-@media (max-width: 768px) {
-    .contact-modal-container {
-        flex-direction: column;
-        max-width: 480px;
-    }
-
-    .contact-modal-left {
-        width: 100%;
-        padding: 32px;
-        flex-direction: row;
-        align-items: center;
-        gap: 20px;
-    }
-
-    .contact-modal-logo {
-        height: 24px;
-        margin-bottom: 0;
-        flex-shrink: 0;
-    }
-
-    .contact-modal-brand-text h3 {
-        font-size: 16px;
-        margin-bottom: 0;
-    }
-
-    .contact-modal-brand-text p {
-        display: none;
-    }
-
-    .contact-modal-brand-footer {
-        display: none;
-    }
-
-    .contact-modal-right {
-        padding: 32px;
-    }
-}
-
+/* Responsive adjustments */
 @media (max-width: 480px) {
-    .contact-modal-form .form-row {
-        grid-template-columns: 1fr;
+    .contact-modal-container {
+        padding: 32px 24px 24px;
+    }
+    
+    .modal-title {
+        font-size: 22px;
     }
 }
 
@@ -2712,7 +2636,6 @@ body.page-loaded {
    MOBILE LAYOUT FIXES
    ============================================ */
 @media (max-width: 768px) {
-
     /* Homepage image cards */
     .patients-grid {
         grid-template-columns: 1fr !important;

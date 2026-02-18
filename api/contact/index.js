@@ -72,7 +72,7 @@ module.exports = async function (context, req) {
             recipients: {
                 to: [{ address: contactEmail }]
             },
-            replyTo: [{ address: email, displayName: name }]
+            replyTo: [{ address: email }]
         };
 
         const poller = await emailClient.beginSend(emailMessage);
