@@ -9,7 +9,7 @@
         },
         {
             "route": "/demo67654",
-            "redirect": "https://digital-twin-full-8founv8iz-colms-projects-7c0f78e3.vercel.app/twin-planner",
+            "redirect": "https://digital-twin-full-8founv8iz-colms-projects-7c0f78e3.vercel.app",
             "statusCode": 302
         }
     ],
