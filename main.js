@@ -58,8 +58,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ===== MEGA MENU CLICK BEHAVIOR REMOVED =====
-
     // ===== MORE DROPDOWN =====
     const moreBtn = document.getElementById('moreBtn');
     const moreDropdown = document.getElementById('moreDropdown');
@@ -100,7 +98,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===== ESCAPE KEY HANDLER =====
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            // Mega menus removed
             if (searchOverlay) searchOverlay.classList.remove('open');
             if (moreDropdown) moreDropdown.classList.remove('open');
             if (globalDropdown) globalDropdown.classList.remove('open');
@@ -433,10 +430,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ===== PAGE TRANSITIONS =====
-    // Only intercept internal page links (not # anchors, not mega-menu sub-links)
+    // Only intercept internal page links (not # anchors)
     document.querySelectorAll('a[href$=".html"]').forEach(link => {
-        // Skip links inside mega-menus and dropdowns for snappier feel
-        if (link.closest('.mega-menu') || link.closest('.more-dropdown') || link.closest('.global-dropdown')) return;
+        if (link.closest('.more-dropdown') || link.closest('.global-dropdown')) return;
 
         link.addEventListener('click', (e) => {
             const href = link.getAttribute('href');
