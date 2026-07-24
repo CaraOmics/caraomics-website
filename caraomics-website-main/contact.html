@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - CaraOmics</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;600;700;800&family=Playfair+Display:ital@1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <a href="#mainContent" class="skip-to-content">Skip to Main Content</a>
+    <div id="siteNav"></div>
+
+    <main id="mainContent">
+        <section class="hero hero-sub" style="min-height: 300px;">
+            <div class="hero-bg">
+                <div class="hero-overlay" style="background: var(--navy-dark);"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="h1-hero">Discuss Your Project</h1>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="container" style="max-width: 900px;">
+                <div class="content-block" style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px;">
+                    <div>
+                        <h2 class="h2-section" style="margin-bottom: 24px;">Discuss Your Project</h2>
+                        <p class="body-text" style="margin-bottom: 32px;">Reach out to discuss how our EU-sovereign
+                            platform can take your Digital Health Twin from prototype to production.</p>
+
+                        <form id="contact-form" style="display: grid; gap: 20px;">
+                            <div style="display: grid; gap: 8px;">
+                                <label for="name"
+                                    style="font-size: 14px; font-weight: 600; color: var(--navy-dark);">Name</label>
+                                <input type="text" id="name" name="name" required placeholder="Your Name"
+                                    style="padding: 12px 16px; border: 1.5px solid var(--border-color); border-radius: var(--radius-small); font-family: var(--font-primary); font-size: 16px;">
+                            </div>
+                            <div style="display: grid; gap: 8px;">
+                                <label for="email"
+                                    style="font-size: 14px; font-weight: 600; color: var(--navy-dark);">Email</label>
+                                <input type="email" id="email" name="email" required placeholder="your@email.com"
+                                    style="padding: 12px 16px; border: 1.5px solid var(--border-color); border-radius: var(--radius-small); font-family: var(--font-primary); font-size: 16px;">
+                            </div>
+                            <div style="display: grid; gap: 8px;">
+                                <label for="message"
+                                    style="font-size: 14px; font-weight: 600; color: var(--navy-dark);">Message</label>
+                                <textarea id="message" name="message" rows="5" required placeholder="How can we help?"
+                                    style="padding: 12px 16px; border: 1.5px solid var(--border-color); border-radius: var(--radius-small); font-family: var(--font-primary); font-size: 16px; resize: vertical;"></textarea>
+                            </div>
+                            <button type="submit" class="cta-btn-outline" id="submitBtn"
+                                style="background: var(--blue-brand); border-color: var(--blue-brand); color: white; cursor: pointer; justify-content: center; width: fit-content; padding-left: 40px; padding-right: 40px;">
+                                Send Message
+                            </button>
+                            <div id="form-status"
+                                style="margin-top: 10px; font-size: 14px; font-weight: 500; display: none;"></div>
+                        </form>
+                    </div>
+                    <div>
+                        <div
+                            style="background: var(--off-white); border-radius: var(--radius-card); padding: 40px; position: sticky; top: 120px;">
+                            <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 24px;">Contact Details</h3>
+
+                            <div style="margin-bottom: 24px;">
+                                <p
+                                    style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-600); margin-bottom: 8px;">
+                                    Email</p>
+                                <a href="mailto:info@caraomics.ai"
+                                    style="font-size: 18px; font-weight: 600; color: var(--blue-brand);">info@caraomics.ai</a>
+                            </div>
+
+                            <div style="margin-bottom: 24px;">
+                                <p
+                                    style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-600); margin-bottom: 8px;">
+                                    Phone</p>
+                                <a href="tel:+31681922398"
+                                    style="font-size: 18px; font-weight: 600; color: var(--navy-dark);">+31 68 192
+                                    2398</a>
+                            </div>
+
+                            <div style="margin-bottom: 24px;">
+                                <p
+                                    style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-600); margin-bottom: 8px;">
+                                    Location</p>
+                                <p style="font-size: 16px; color: var(--navy-dark);">Amsterdam, The Netherlands</p>
+                            </div>
+
+                            <div>
+                                <p
+                                    style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-600); margin-bottom: 8px;">
+                                    LinkedIn</p>
+                                <a href="https://www.linkedin.com/company/caraomics-ai/" target="_blank" rel="noopener"
+                                    style="font-size: 16px; font-weight: 500; color: var(--blue-brand);">CaraOmics.ai</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <div class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </div>
+
+    <div id="siteCookies"></div>
+
+    <script src="shared.js"></script>
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('contact-form');
+            const submitBtn = document.getElementById('submitBtn');
+            const statusDiv = document.getElementById('form-status');
+
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    // Show sending status
+                    statusDiv.style.display = 'block';
+                    statusDiv.style.color = 'var(--navy-dark)';
+                    statusDiv.innerHTML = 'Sending your message...';
+                    submitBtn.disabled = true;
+                    submitBtn.style.opacity = '0.7';
+
+                    // Get form data
+                    const formData = new FormData(form);
+                    const data = {};
+                    formData.forEach((value, key) => {
+                        data[key] = value;
+                    });
+
+                    // AWS API Gateway endpoint URL
+                    const apiUrl = 'https://6p0qer7ani.execute-api.eu-central-1.amazonaws.com/prod/contact';
+
+                    // Send the form data to API Gateway
+                    fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(data)
+                    })
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            // Success
+                            statusDiv.innerHTML = 'Thank you! Your message has been sent successfully.';
+                            statusDiv.style.color = 'var(--green-accent)';
+                            form.reset();
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            statusDiv.innerHTML = 'Sorry, there was a problem sending your message. Please try again later or email us directly.';
+                            statusDiv.style.color = 'var(--orange-accent)';
+                        })
+                        .finally(() => {
+                            submitBtn.disabled = false;
+                            submitBtn.style.opacity = '1';
+                        });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

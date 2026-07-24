@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science - CaraOmics | From predictive models to virtual humans.</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;600;700;800&family=Playfair+Display:ital@1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ============================================
+           SCIENCE PAGE - SPECIFIC STYLES
+           ============================================ */
+
+        /* Therapeutic Areas Grid */
+        .therapeutic-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .therapeutic-card {
+            border-radius: var(--radius-card);
+            padding: 48px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+        }
+
+        .therapeutic-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .therapeutic-card::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 200px;
+            height: 200px;
+            border-radius: var(--radius-circle);
+            background: rgba(255, 255, 255, 0.06);
+            transition: transform 0.6s var(--ease-smooth);
+        }
+
+        .therapeutic-card:hover::before {
+            transform: scale(1.3);
+        }
+
+        .therapeutic-card::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: -40px;
+            width: 140px;
+            height: 140px;
+            border-radius: var(--radius-circle);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .therapeutic-card.purple-card {
+            background: linear-gradient(135deg, #6B3FA0 0%, #8550BF 100%);
+        }
+
+        .therapeutic-card.blue-card {
+            background: linear-gradient(135deg, #0056D2 0%, #2070E8 100%);
+        }
+
+        .therapeutic-card.navy-card {
+            background: linear-gradient(135deg, #0A2540 0%, #0D2D4F 100%);
+        }
+
+        .therapeutic-card.teal-card {
+            background: linear-gradient(135deg, #009E92 0%, #00C7B7 100%);
+        }
+
+        .therapeutic-card-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .therapeutic-card-icon svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+        .therapeutic-card h3 {
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .therapeutic-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.85);
+            position: relative;
+            z-index: 1;
+        }
+
+        .therapeutic-card .card-cta {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--white);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap var(--transition-fast);
+            position: relative;
+            z-index: 1;
+        }
+
+        .therapeutic-card .card-cta svg {
+            width: 16px;
+            height: 16px;
+            transition: transform var(--transition-fast);
+        }
+
+        .therapeutic-card:hover .card-cta svg {
+            transform: translateX(4px);
+        }
+
+        .therapeutic-card:hover .card-cta {
+            gap: 12px;
+        }
+
+        /* Pipeline Section */
+        .pipeline-wrapper {
+            margin-top: 60px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .pipeline-table {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            min-width: 900px;
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .tier-question {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--blue-light);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+
+
+        .tier-annotation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-500);
+            padding: 0 10px;
+        }
+
+        .stat-card-approach {
+            background: var(--navy-dark);
+            color: white;
+            padding: 30px;
+            border-radius: var(--radius-card);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .stat-card-approach .stat-val {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--blue-light);
+        }
+
+        .stat-card-approach .stat-desc {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        /* Responsive adjustments for 5 columns */
+        @media (max-width: 1024px) {
+            .pipeline-table {
+                min-width: 1000px;
+            }
+        }
+
+        .pipeline-col {
+            border-right: 1px solid var(--border-color);
+        }
+
+        .pipeline-col:last-child {
+            border-right: none;
+        }
+
+        .pipeline-header {
+            padding: 20px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            border-bottom: 3px solid var(--blue-brand);
+        }
+
+        .pipeline-col:nth-child(1) .pipeline-header {
+            background: rgba(0, 102, 245, 0.06);
+            border-bottom-color: var(--blue-light);
+        }
+
+        .pipeline-col:nth-child(2) .pipeline-header {
+            background: rgba(0, 102, 245, 0.08);
+            border-bottom-color: var(--blue-brand);
+        }
+
+        .pipeline-col:nth-child(3) .pipeline-header {
+            background: rgba(107, 63, 160, 0.08);
+            border-bottom-color: var(--purple-accent);
+        }
+
+        .pipeline-col:nth-child(4) .pipeline-header {
+            background: rgba(46, 133, 64, 0.08);
+            border-bottom-color: var(--green-accent);
+        }
+
+        .pipeline-items {
+            padding: 16px;
+        }
+
+        .pipeline-item {
+            background: var(--off-white);
+            border-radius: var(--radius-small);
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            transition: all var(--transition-fast);
+            cursor: default;
+        }
+
+        .pipeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .pipeline-item:hover {
+            background: var(--gray-200);
+            transform: translateX(4px);
+        }
+
+        .pipeline-item-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 4px;
+        }
+
+        .pipeline-item-indication {
+            font-size: 12px;
+            color: var(--gray-600);
+            line-height: 1.4;
+        }
+
+        .pipeline-item-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-top: 6px;
+        }
+
+        .tag-immunology {
+            background: rgba(107, 63, 160, 0.12);
+            color: var(--purple-accent);
+        }
+
+        .tag-oncology {
+            background: rgba(0, 102, 245, 0.12);
+            color: var(--blue-brand);
+        }
+
+        .tag-neuro {
+            background: rgba(7, 29, 73, 0.1);
+            color: var(--navy-dark);
+        }
+
+        .tag-eye {
+            background: rgba(46, 133, 64, 0.12);
+            color: var(--green-accent);
+        }
+
+        /* Research Approach Section */
+        .research-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .research-text .eyebrow {
+            color: var(--purple-accent);
+        }
+
+        .research-text h2 {
+            font-size: clamp(28px, 3vw, 42px);
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .research-text p {
+            font-size: 17px;
+            line-height: 1.75;
+            color: var(--gray-700);
+            margin-bottom: 16px;
+        }
+
+        .research-text p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .research-image {
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            height: 520px;
+            position: relative;
+        }
+
+        .research-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-smooth);
+        }
+
+        .research-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .research-image .floating-stat {
+            position: absolute;
+            bottom: 32px;
+            left: 32px;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px 28px;
+            box-shadow: 0 8px 32px rgba(7, 29, 73, 0.15);
+        }
+
+        .floating-stat .stat-num {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--blue-brand);
+            line-height: 1;
+        }
+
+        .floating-stat .stat-txt {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-top: 4px;
+        }
+
+        /* Clinical Trials Section */
+        .clinical-trials-card {
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            position: relative;
+            height: 440px;
+            display: flex;
+            align-items: center;
+        }
+
+        .clinical-trials-card .card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .clinical-trials-card .card-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-smooth);
+        }
+
+        .clinical-trials-card:hover .card-bg img {
+            transform: scale(1.03);
+        }
+
+        .clinical-trials-card .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg,
+                    rgba(7, 29, 73, 0.92) 0%,
+                    rgba(7, 29, 73, 0.7) 50%,
+                    rgba(7, 29, 73, 0.5) 100%);
+            z-index: 1;
+        }
+
+        .clinical-trials-card .card-content {
+            position: relative;
+            z-index: 2;
+            padding: 64px;
+            max-width: 560px;
+        }
+
+        .clinical-trials-card .card-content .eyebrow {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .clinical-trials-card .card-content h2 {
+            color: var(--white);
+            font-size: 36px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .clinical-trials-card .card-content p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 32px;
+        }
+
+        .btn-white-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 14px 28px;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-white-outline:hover {
+            background: white;
+            color: var(--navy-dark);
+            border-color: white;
+        }
+
+        .btn-white-outline svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Publications Section */
+        .publications-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 60px;
+        }
+
+        .publication-card {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-card);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 320px;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth);
+        }
+
+        .publication-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card);
+            border-color: transparent;
+        }
+
+        .publication-date {
+            font-size: 13px;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+
+        .publication-journal {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--purple-accent);
+            margin-bottom: 16px;
+        }
+
+        .publication-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.45;
+            color: var(--navy-dark);
+            margin-bottom: 20px;
+        }
+
+        .publication-card .cta-link {
+            margin-top: auto;
+        }
+
+        /* ============================================
+           SCIENCE PAGE - RESPONSIVE
+           ============================================ */
+        @media (max-width: 1200px) {
+            .research-split {
+                gap: 48px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .therapeutic-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .therapeutic-card {
+                height: auto;
+                min-height: 260px;
+            }
+
+            .research-split {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .research-image {
+                height: 380px;
+            }
+
+            .publications-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .clinical-trials-card {
+                height: 380px;
+            }
+
+            .clinical-trials-card .card-content {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .therapeutic-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .therapeutic-card {
+                padding: 36px;
+                min-height: 220px;
+            }
+
+            .pipeline-table {
+                min-width: 600px;
+            }
+
+            .research-split {
+                grid-template-columns: 1fr;
+            }
+
+            .research-image {
+                height: 300px;
+            }
+
+            .clinical-trials-card {
+                height: auto;
+                min-height: 360px;
+            }
+
+            .clinical-trials-card .card-content {
+                padding: 32px;
+            }
+
+            .clinical-trials-card .card-content h2 {
+                font-size: 28px;
+            }
+
+            .publications-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .publication-card {
+                min-height: auto;
+                padding: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#mainContent" class="skip-to-content">Skip to Main Content</a>
+    <div id="siteNav"></div>
+
+    <main id="mainContent">
+        <!-- ==========================================
+             SUBPAGE HERO
+             ========================================== -->
+        <section class="hero hero-sub">
+            <div class="hero-bg">
+                <video id="scienceVid" autoplay muted loop playsinline>
+                    <source src="science.mp4" type="video/mp4">
+                </video>
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <span class="eyebrow">Science</span>
+                    <h1 class="h1-hero">From predictive models to virtual humans.</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             THERAPEUTIC AREAS SECTION
+             ========================================== -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow">DHT Applications</span>
+                        <h2 class="h2-section">Transforming clinical decision-making across <span
+                                class="accent-purple">disease areas.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">Digital Health Twins enable precision medicine by creating AI-powered
+                            models that predict individual patient responses. Our platform supports DHT development
+                            across multiple therapeutic applications.</p>
+                    </div>
+                </div>
+
+                <div class="therapeutic-grid">
+                    <!-- Card 1 -->
+                    <div class="therapeutic-card purple-card reveal reveal-delay-1">
+                        <div>
+                            <div class="therapeutic-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                </svg>
+                            </div>
+                            <h3>Treatment Response</h3>
+                            <p>A patient with Parkinson's has limited treatment windows. A DHT predicts which therapy
+                                works for them specifically, before they start. Fewer failed treatments, faster relief.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="therapeutic-card blue-card reveal reveal-delay-2">
+                        <div>
+                            <div class="therapeutic-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2v20M2 12h20" />
+                                    <path d="m18 8 4 4-4 4M6 8l-4 4 4 4" />
+                                </svg>
+                            </div>
+                            <h3>Disease Progression</h3>
+                            <p>Chronic conditions don't announce their next move. A longitudinal DHT forecasts where a
+                                disease is heading, giving clinicians the window to intervene before it escalates.</p>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="therapeutic-card navy-card reveal reveal-delay-3">
+                        <div>
+                            <div class="therapeutic-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                            </div>
+                            <h3>Trial Optimization</h3>
+                            <p>Rare disease trials struggle to recruit enough patients. Digital twins generate synthetic
+                                control arms, so smaller populations can still power rigorous studies.</p>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="therapeutic-card teal-card reveal reveal-delay-4">
+                        <div>
+                            <div class="therapeutic-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-10.3" />
+                                    <polyline points="16 12 12 8 8 12" />
+                                    <line x1="12" y1="16" x2="12" y2="8" />
+                                </svg>
+                            </div>
+                            <h3>Intervention Testing</h3>
+                            <p>Which drug combination? What dose? What sequence? A counterfactual DHT runs those
+                                scenarios computationally, so the patient only receives what works.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             PIPELINE SECTION
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow">DHT SOPHISTICATION</span>
+                        <h2 class="h2-section">Five tiers of <span class="accent-blue">Digital Health Twins.</span></h2>
+                        <h3 style="font-size: 24px; color: var(--navy-medium); margin-top: 10px;">Which question are you
+                            answering?</h3>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">Not all Digital Health Twins are created equal. The sophistication level
+                            depends on the clinical question you're trying to answer - from simple predictions to
+                            complete
+                            virtual humans. Most commercial applications start with Tiers 1-2, while advanced research
+                            explores the frontier of multi-system modeling.</p>
+                    </div>
+                </div>
+
+                <style>
+                    /* 5-Column Tier Layout */
+                    .tiers-wrapper {
+                        margin-top: 50px;
+                    }
+
+                    .tiers-header-row {
+                        display: grid;
+                        grid-template-columns: repeat(5, 1fr);
+                        gap: 0;
+                        border-top: 4px solid;
+                        border-image: linear-gradient(to right, var(--blue-brand), var(--blue-light), var(--purple-accent), var(--navy-dark), var(--navy-dark)) 1;
+                    }
+
+                    .tier-header {
+                        padding: 20px 16px;
+                        text-align: center;
+                        font-size: 13px;
+                        font-weight: 800;
+                        text-transform: uppercase;
+                        letter-spacing: 1.5px;
+                        color: var(--navy-dark);
+                        border-bottom: 1px solid var(--border-color);
+                        border-right: 1px solid var(--border-color);
+                    }
+
+                    .tier-header:last-child {
+                        border-right: none;
+                    }
+
+                    .tiers-card-row {
+                        display: grid;
+                        grid-template-columns: repeat(5, 1fr);
+                        gap: 16px;
+                        margin-top: 16px;
+                    }
+
+                    .tier-col-card {
+                        background: var(--off-white);
+                        border-radius: var(--radius-card);
+                        padding: 36px 28px;
+                        min-height: 340px;
+                        display: flex;
+                        flex-direction: column;
+                        border-left: 4px solid var(--blue-brand);
+                        transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+                    }
+
+                    .tier-col-card:hover {
+                        transform: translateY(-4px);
+                        box-shadow: var(--shadow-card);
+                    }
+
+                    .tier-col-card:nth-child(1) {
+                        border-left-color: var(--blue-brand);
+                    }
+
+                    .tier-col-card:nth-child(2) {
+                        border-left-color: var(--blue-brand);
+                    }
+
+                    .tier-col-card:nth-child(3) {
+                        border-left-color: var(--blue-light);
+                    }
+
+                    .tier-col-card:nth-child(4) {
+                        border-left-color: var(--purple-accent);
+                    }
+
+                    .tier-col-card:nth-child(5) {
+                        border-left-color: var(--navy-dark);
+                    }
+
+                    .tier-col-card h3 {
+                        font-size: 22px;
+                        font-weight: 700;
+                        color: var(--navy-dark);
+                        margin: 0 0 8px;
+                    }
+
+                    .tier-col-card .tier-question {
+                        font-size: 14px;
+                        font-weight: 600;
+                        margin-bottom: 16px;
+                        display: block;
+                    }
+
+                    .tier-col-card:nth-child(1) .tier-question,
+                    .tier-col-card:nth-child(2) .tier-question {
+                        color: var(--blue-brand);
+                    }
+
+                    .tier-col-card:nth-child(3) .tier-question {
+                        color: var(--blue-light);
+                    }
+
+                    .tier-col-card:nth-child(4) .tier-question {
+                        color: var(--purple-accent);
+                    }
+
+                    .tier-col-card:nth-child(5) .tier-question {
+                        color: var(--navy-dark);
+                    }
+
+                    .tier-col-card .tier-desc {
+                        font-size: 14px;
+                        line-height: 1.55;
+                        color: var(--gray-700);
+                        margin-bottom: 20px;
+                    }
+
+                    .tier-col-card .tier-bullets {
+                        list-style: none;
+                        padding: 0;
+                        margin: 0;
+                    }
+
+                    .tier-col-card .tier-bullets li {
+                        font-size: 14px;
+                        font-weight: 500;
+                        color: var(--navy-dark);
+                        padding: 6px 0;
+                        padding-left: 16px;
+                        position: relative;
+                    }
+
+                    .tier-col-card .tier-bullets li::before {
+                        content: '·';
+                        position: absolute;
+                        left: 0;
+                        font-weight: 900;
+                        font-size: 18px;
+                    }
+
+                    .tiers-annotation {
+                        display: flex;
+                        justify-content: space-between;
+                        margin-top: 24px;
+                        padding: 0 4px;
+                        font-size: 14px;
+                        font-weight: 600;
+                        color: var(--gray-500);
+                    }
+
+                    @media (max-width: 1024px) {
+
+                        .tiers-header-row,
+                        .tiers-card-row {
+                            grid-template-columns: repeat(3, 1fr);
+                        }
+
+                        .tiers-header-row .tier-header:nth-child(4),
+                        .tiers-header-row .tier-header:nth-child(5),
+                        .tiers-card-row .tier-col-card:nth-child(4),
+                        .tiers-card-row .tier-col-card:nth-child(5) {
+                            grid-column: auto;
+                        }
+                    }
+
+                    @media (max-width: 768px) {
+                        .tiers-header-row {
+                            display: none;
+                        }
+
+                        .tiers-card-row {
+                            grid-template-columns: 1fr;
+                            gap: 12px;
+                        }
+
+                        .tier-col-card {
+                            min-height: auto;
+                            padding: 28px 24px;
+                        }
+
+                        .tiers-annotation {
+                            display: none;
+                        }
+                    }
+                </style>
+
+                <div class="tiers-wrapper reveal">
+                    <div class="tiers-header-row">
+                        <div class="tier-header">Tier 1</div>
+                        <div class="tier-header">Tier 2</div>
+                        <div class="tier-header">Tier 3</div>
+                        <div class="tier-header">Tier 4</div>
+                        <div class="tier-header">Tier 5</div>
+                    </div>
+
+                    <div class="tiers-card-row">
+                        <!-- Tier 1 -->
+                        <div class="tier-col-card">
+                            <h3>Predictive</h3>
+                            <span class="tier-question">"What will likely happen?"</span>
+                            <p class="tier-desc">Point-in-time prediction with scenarios</p>
+                            <ul class="tier-bullets">
+                                <li>Risk stratification</li>
+                                <li>Outcome prediction</li>
+                            </ul>
+                        </div>
+
+                        <!-- Tier 2 -->
+                        <div class="tier-col-card">
+                            <h3>Longitudinal</h3>
+                            <span class="tier-question">"How is this evolving?"</span>
+                            <p class="tier-desc">Trajectory tracking over time</p>
+                            <ul class="tier-bullets">
+                                <li>Progression forecasting</li>
+                                <li>Time-series modeling</li>
+                            </ul>
+                        </div>
+
+                        <!-- Tier 3 -->
+                        <div class="tier-col-card">
+                            <h3>Counterfactual</h3>
+                            <span class="tier-question">"What would happen if...?"</span>
+                            <p class="tier-desc">Causal 'what if' simulations</p>
+                            <ul class="tier-bullets">
+                                <li>Treatment comparison</li>
+                                <li>Trial synthetic arms</li>
+                            </ul>
+                        </div>
+
+                        <!-- Tier 4 -->
+                        <div class="tier-col-card">
+                            <h3>Multi-System</h3>
+                            <span class="tier-question">"How do systems interact?"</span>
+                            <p class="tier-desc">Multi-organ system interactions</p>
+                            <ul class="tier-bullets">
+                                <li>Drug-drug interaction</li>
+                                <li>Comorbidity analysis</li>
+                            </ul>
+                        </div>
+
+                        <!-- Tier 5 -->
+                        <div class="tier-col-card">
+                            <h3>Virtual Human</h3>
+                            <span class="tier-question">"What is the complete health?"</span>
+                            <p class="tier-desc">Real-time whole-body replica</p>
+                            <ul class="tier-bullets">
+                                <li>Digital patient replicas</li>
+                                <li>Real-time monitoring</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tiers-annotation">
+                        <span>&larr; Most pilots start here</span>
+                        <span>Advanced Research &rarr;</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+
+        <!-- ==========================================
+             CLINICAL TRIALS SECTION
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="clinical-trials-card reveal"
+                    style="height: auto; min-height: unset; background: var(--navy-dark); padding: 64px;">
+                    <div class="card-content" style="max-width: 800px; padding: 0;">
+                        <span class="eyebrow" style="color: rgba(255,255,255,0.6);">WHERE TO START</span>
+                        <h2 style="color: white; font-size: 36px;">Most organizations begin with Tier 1 or 2.</h2>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 18px;">The majority of clinical applications
+                            don't
+                            require multi-system modeling or virtual humans. Tier 1 Predictive and
+                            Tier 2 Longitudinal DHTs deliver significant clinical value while remaining practical to
+                            build, validate, and deploy.</p>
+                        <p style="color: rgba(255,255,255,0.6); margin-bottom: 25px;">Starting at a lower tier doesn't
+                            limit
+                            future growth. Our platform supports evolution from simple predictions to more
+                            sophisticated models as your use cases mature.</p>
+                        <div
+                            style="display: flex; gap: 15px; align-items: center; font-weight: 700; color: var(--blue-light);">
+                            <span>Tier 1 Pilot</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                style="width: 16px;">
+                                <polyline points="9 6 15 12 9 18" />
+                            </svg>
+                            <span>Tier 2 Validation</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                style="width: 16px;">
+                                <polyline points="9 6 15 12 9 18" />
+                            </svg>
+                            <span>Tier 3 Advanced</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- ==========================================
+             CTA BANNER — full-width, navy, single action
+             ========================================== -->
+        <section class="cta-banner-fullwidth">
+            <div class="container"
+                style="display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-top: 80px; padding-bottom: 80px;">
+                <h2
+                    style="color: white; font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1.25; max-width: 560px;">
+                    The technology exists. The question is how fast you can build it.</h2>
+                <button class="cta-btn-outline open-contact-modal"
+                    style="border-color: white; color: white; flex-shrink: 0; text-decoration: none; display: inline-block; background:none; cursor:pointer; font-family:inherit;">Discuss
+                    Your Project</button>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <div class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </div>
+
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-close" id="videoModalClose">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </div>
+        <div class="video-modal-inner">Video Player Placeholder</div>
+    </div>
+
+    <div id="siteCookies"></div>
+
+    <script src="shared.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
