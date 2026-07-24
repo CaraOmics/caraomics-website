@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbbVie Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --navy-dark: #071D49;
+            --blue-link: #0066F5;
+            --blue-light: #479FF8;
+            --purple-accent: #6B3FA0;
+            --green-accent: #2E7D32;
+            --white: #FFFFFF;
+            --off-white: #F1F3FF;
+            --lavender-cta: #C7CBF0;
+            --orange-accent: #CF451C;
+            --border-color: #E0E0E0;
+
+            --font-heading: 'DM Sans', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+
+            --container-width: 1330px;
+            --nav-height: 80px;
+            /* Looks slightly taller in modern designs, adjusted from 64px based on feel */
+
+            --spacing-unit: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--navy-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            color: var(--navy-dark);
+        }
+
+        .h1-hero {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--white);
+            margin-bottom: 24px;
+        }
+
+        .h2-section {
+            font-size: 48px;
+            font-weight: 500;
+            /* Medium per spec */
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.84px;
+            color: var(--navy-dark);
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .body-text {
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--navy-dark);
+        }
+
+        .cta-link {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--blue-link);
+            display: inline-flex;
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .cta-link::after {
+            content: '>';
+            margin-left: 6px;
+            transition: transform 0.2s ease;
+        }
+
+        .cta-link:hover::after {
+            transform: translateX(4px);
+        }
+
+        /* Accent Spans */
+        .accent-purple {
+            color: var(--purple-accent);
+        }
+
+        .accent-green {
+            color: var(--green-accent);
+        }
+
+        .accent-blue {
+            color: var(--blue-link);
+        }
+
+        /* Navigation */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: var(--white);
+            z-index: 1000;
+            transition: box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .main-nav.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--navy-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            margin-left: 60px;
+        }
+
+        .nav-links li a {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--navy-dark);
+        }
+
+        .nav-links li a:hover {
+            color: var(--blue-link);
+        }
+
+        .nav-utilities {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .utility-link {
+            font-size: 13px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .search-icon {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 810px;
+            width: 100%;
+            position: relative;
+            /* Dark gradient placeholder for video/image */
+            background: linear-gradient(135deg, #1a2a4a 0%, #2d3a5a 50%, #0d1626 100%);
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 80px;
+            /* Space for content above bottom edge */
+            margin-top: var(--nav-height);
+            /* Offset fixed header */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 650px;
+            /* Restrict width of text */
+        }
+
+        .hero-controls {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* News Floating Card - Overlap Logic */
+        .news-overlap-container {
+            margin-top: -276px;
+            /* Negative margin to pull it up over hero */
+            position: relative;
+            z-index: 10;
+            margin-bottom: 80px;
+        }
+
+        .news-card {
+            background: var(--white);
+            border-radius: var(--radius-card);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            /* Soft large shadow */
+            padding: 0;
+            display: flex;
+            overflow: hidden;
+            min-height: 380px;
+            /* Approximate height */
+        }
+
+        .news-col {
+            padding: 40px 50px;
+            flex: 1;
+        }
+
+        .news-col.left-col {
+            border-right: 1px solid var(--border-color);
+        }
+
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .news-title {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .news-nav-arrows {
+            display: flex;
+            gap: 10px;
+        }
+
+        .arrow-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .arrow-btn:hover {
+            border-color: var(--blue-link);
+            color: var(--blue-link);
+        }
+
+        /* Generic Section Styles */
+        .section-padding {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* Content Block Pattern (Label -> Heading -> Body) */
+        .content-block {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            /* 55% / 45% approx */
+            gap: 60px;
+            align-items: start;
+        }
+
+        .content-block-header {
+            max-width: 600px;
+        }
+
+        /* Video Feature Card */
+        .feature-video-card {
+            background-color: var(--white);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 60px;
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+            /* Placeholder for video bg */
+            background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)), linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+        }
+
+        .video-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid white;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .video-btn:hover {
+            background: white;
+            color: var(--navy-dark);
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .stat-card {
+            border-radius: var(--radius-card);
+            padding: 40px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card.blue-bg {
+            background-color: var(--off-white);
+        }
+
+        .stat-card.navy-bg {
+            background-color: var(--navy-dark);
+            color: white;
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 56px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .stat-card.blue-bg .stat-number {
+            color: var(--blue-link);
+        }
+
+        .stat-card.navy-bg .stat-number {
+            color: white;
+        }
+
+        /* Three Col Grid */
+        .three-col-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .grid-item-img {
+            height: 240px;
+            background-color: #eee;
+            border-radius: var(--radius-card);
+            margin-bottom: 24px;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background-color: var(--lavender-cta);
+            border-radius: var(--radius-card);
+            padding: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 100px;
+        }
+
+        .cta-banner h2 {
+            font-size: 36px;
+            font-weight: 500;
+            margin-bottom: 0;
+            max-width: 500px;
+        }
+
+        .cta-btn-outline {
+            border: 2px solid var(--navy-dark);
+            color: var(--navy-dark);
+            background: transparent;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cta-btn-outline:hover {
+            background: var(--navy-dark);
+            color: white;
+        }
+
+        /* Investor Section */
+        .investor-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .investor-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            /* Slightly smaller radius approx */
+            padding: 40px;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .investor-card:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .link-list {
+            margin-top: 20px;
+        }
+
+        .link-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .link-list li:last-child {
+            border-bottom: none;
+        }
+
+        .link-list a {
+            font-weight: 500;
+            display: block;
+        }
+
+        .link-list a:hover {
+            color: var(--blue-link);
+        }
+
+        /* ESG Section */
+        .esg-cards-wrapper {
+            margin-top: 60px;
+            position: relative;
+            padding: 40px;
+            border-radius: var(--radius-card);
+            /* Nature gradient placeholder */
+            background: linear-gradient(180deg, rgba(46, 125, 50, 0.8) 0%, rgba(27, 94, 32, 0.9) 100%), linear-gradient(0deg, #ccc, #ccc);
+            color: white;
+        }
+
+        .esg-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .esg-card {
+            background: white;
+            color: var(--navy-dark);
+            padding: 30px;
+            border-radius: 8px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--white);
+            padding: 80px 0 40px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .footer-main-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-main-links a {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--navy-dark);
+        }
+
+        .footer-col-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-sub-links {
+            list-style: none;
+        }
+
+        .footer-sub-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-sub-links a {
+            font-size: 14px;
+            color: var(--navy-dark);
+        }
+
+        .footer-sub-links a:hover {
+            color: var(--blue-link);
+        }
+
+        .social-row {
+            display: flex;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .social-circle {
+            width: 32px;
+            height: 32px;
+            background-color: var(--navy-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .social-circle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--navy-dark);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sticky Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="container nav-content">
+            <a href="#" class="logo">abbvie</a>
+
+            <ul class="nav-links">
+                <li><a href="#">Who We Are</a></li>
+                <li><a href="#">Science</a></li>
+                <li><a href="#">Patients</a></li>
+                <li><a href="#">Join Us</a></li>
+                <li><a href="#">Sustainability</a></li>
+            </ul>
+
+            <div class="nav-utilities">
+                <a href="#" class="utility-link"><span>&#8853;</span> MORE</a> <!-- Plus in circle approx -->
+                <a href="#" class="utility-link"><span>&#127760;</span> GLOBAL</a> <!-- Globe approx -->
+                <div class="search-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="h1-hero">
+                        Making an impact that<br>
+                        lasts for patients.
+                    </h1>
+                </div>
+            </div>
+            <div class="hero-controls">
+                <!-- Pause icon SVG placeholder -->
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Floating News Card Section -->
+        <div class="container news-overlap-container">
+            <div class="news-card">
+                <div class="news-col left-col">
+                    <div class="news-header">
+                        <span class="eyebrow">PRESS RELEASES</span>
+                        <div class="news-nav-arrows">
+                            <div class="arrow-btn" id="prevBtn">&larr;</div>
+                            <div class="arrow-btn" id="nextBtn">&rarr;</div>
+                        </div>
+                    </div>
+                    <div>
+                        <span id="newsDate"
+                            style="font-size: 14px; color: #666; display: block; margin-bottom: 8px;">Feb 14,
+                            2026</span>
+                        <h3 id="newsTitle"
+                            style="font-size: 20px; font-weight: 500; line-height: 1.4; margin-bottom: 20px;">AbbVie
+                            Reports Full-Year 2025 Financial Results</h3>
+                        <a href="#" class="cta-link">READ MORE</a>
+                    </div>
+                </div>
+                <div class="news-col right-col">
+                    <div class="news-header">
+                        <span class="eyebrow">FEATURED</span>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 20px; font-weight: 500; line-height: 1.4; margin-bottom: 20px;">Advancing
+                            Immunology: A New Era of Treatment</h3>
+                        <p class="body-text" style="font-size: 16px; margin-bottom: 20px;">Discover how our scientists
+                            are redefining standards in immunology care.</p>
+                        <a href="#" class="cta-link">LEARN MORE</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Patients Section -->
+        <section class="section-padding container">
+            <div class="content-block">
+                <div class="content-block-header">
+                    <span class="eyebrow">PATIENTS</span>
+                    <h2 class="h2-section">Patients are at the heart of <span class="accent-purple">everything we
+                            do.</span></h2>
+                </div>
+                <div>
+                    <p class="body-text">We go above and beyond to support patients with resources and programs that
+                        help them navigate their journey.</p>
+                    <a href="#" class="cta-link">LEARN MORE</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Feature Section -->
+        <section class="container" style="margin-bottom: 100px;">
+            <div class="feature-video-card">
+                <div style="position: relative; z-index: 2;">
+                    <span class="eyebrow" style="color: var(--navy-dark);">SCIENCE</span>
+                    <h2 class="h2-section" style="max-width: 500px; margin-bottom: 24px;">Advancing Parkinson's Research
+                    </h2>
+                    <button class="video-btn">WATCH VIDEO</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Challenges & Stats Section -->
+        <section class="section-padding container">
+            <div class="content-block">
+                <div class="content-block-header">
+                    <span class="eyebrow">WHO WE ARE</span>
+                    <h2 class="h2-section">We solve the <span class="accent-purple">tough challenges.</span></h2>
+                </div>
+                <div>
+                    <p class="body-text">Our ~50,000 employees are working to create a significant impact on people's
+                        lives.</p>
+                    <a href="#" class="cta-link">SEE HOW</a>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="stats-row">
+                <!-- Card 1: Image Split -->
+                <div class="stat-card"
+                    style="padding: 0; background: #eee; flex-direction: row; overflow: hidden; position: relative;">
+                    <!-- Simulating the scientist image on the left -->
+                    <div style="flex: 1; background: linear-gradient(135deg, #ddd 0%, #bbb 100%);"></div>
+                    <div style="flex: 1; padding: 40px; background: white; display:flex; align-items:center;">
+                        <p class="body-text" style="font-weight: 500;">Our scientists are relentless in their pursuit of
+                            answers.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Blue -->
+                <div class="stat-card blue-bg">
+                    <div>
+                        <span class="stat-number">75+</span>
+                        <p class="body-text" style="font-weight: 500;">Conditions treated</p>
+                    </div>
+                    <a href="#" class="cta-link">OUR MEDICINES</a>
+                </div>
+
+                <!-- Card 3: Navy -->
+                <div class="stat-card navy-bg">
+                    <div>
+                        <span class="stat-number">~56k</span>
+                        <p class="body-text" style="color: rgba(255,255,255,0.8);">Employees turning possibilities into
+                            reality</p>
+                    </div>
+                    <a href="#" class="cta-link" style="color: white;">CAREERS</a>
+                </div>
+            </div>
+        </section>
+        <!-- Answers Together Section -->
+        <section class="section-padding container">
+            <div class="content-block">
+                <div class="content-block-header">
+                    <span class="eyebrow">WHO WE ARE</span>
+                    <h2 class="h2-section">We find the <span class="accent-blue">answers together.</span></h2>
+                </div>
+                <div>
+                    <p class="body-text">We work alongside scientists, clinicians, peers and patients to discover and
+                        develop new medicines.</p>
+                </div>
+            </div>
+
+            <div class="three-col-grid">
+                <!-- Item 1 -->
+                <div>
+                    <div class="grid-item-img" style="background: linear-gradient(135deg, #e6e6e6 0%, #dcdcdc 100%);">
+                    </div>
+                    <h4 style="font-size: 24px; margin-bottom: 12px; font-weight: 500;">Partnering</h4>
+                    <p class="body-text" style="font-size: 16px; margin-bottom: 16px;">We build heavy partnerships to
+                        accelerate the pace of innovation.</p>
+                    <a href="#" class="cta-link">PARTNER WITH US</a>
+                </div>
+                <!-- Item 2 -->
+                <div>
+                    <div class="grid-item-img" style="background: linear-gradient(135deg, #dcdcdc 0%, #d2d2d2 100%);">
+                    </div>
+                    <h4 style="font-size: 24px; margin-bottom: 12px; font-weight: 500;">Manufacturing</h4>
+                    <p class="body-text" style="font-size: 16px; margin-bottom: 16px;">We deliver a consistent supply of
+                        high-quality medicines.</p>
+                    <a href="#" class="cta-link">LEARN MORE</a>
+                </div>
+                <!-- Item 3 -->
+                <div>
+                    <div class="grid-item-img" style="background: linear-gradient(135deg, #d2d2d2 0%, #c8c8c8 100%);">
+                    </div>
+                    <h4 style="font-size: 24px; margin-bottom: 12px; font-weight: 500;">Responsibility</h4>
+                    <p class="body-text" style="font-size: 16px; margin-bottom: 16px;">We act with integrity and
+                        transparency in all we do.</p>
+                    <a href="#" class="cta-link">OUR APPROACH</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Banner -->
+        <section class="container margin-bottom: 100px;">
+            <div class="cta-banner">
+                <h2>Explore opportunities to join our team.</h2>
+                <button class="cta-btn-outline">BROWSE JOBS</button>
+            </div>
+        </section>
+
+        <!-- Investor Section -->
+        <section class="section-padding container">
+            <div class="content-block">
+                <div class="content-block-header">
+                    <span class="eyebrow">INVESTORS</span>
+                    <h2 class="h2-section">We invest in creating <span class="accent-blue">better futures.</span></h2>
+                </div>
+                <div>
+                    <p class="body-text">We are committed to driving long-term growth and delivering value to our
+                        shareholders.</p>
+                    <a href="#" class="cta-link">INVESTORS OVERVIEW</a>
+                </div>
+            </div>
+
+            <div class="investor-grid">
+                <!-- Earnings Card -->
+                <div class="investor-card" style="border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                    <div>
+                        <span class="eyebrow">LATEST EARNINGS</span>
+                        <h3 style="font-size: 32px; font-weight: 500; margin: 16px 0;">Q4 2025 Earnings</h3>
+                        <p class="body-text" style="font-size: 16px;">Access our latest financial results and earnings
+                            presentation.</p>
+                    </div>
+                    <a href="#" class="cta-link">VIEW RESULTS</a>
+                </div>
+
+                <!-- Resources Card -->
+                <div class="investor-card">
+                    <span class="eyebrow">INVESTOR RESOURCES</span>
+                    <ul class="link-list">
+                        <li><a href="#">Stock Information</a></li>
+                        <li><a href="#">Events & Presentations</a></li>
+                        <li><a href="#">Financial Reports</a></li>
+                        <li><a href="#">SEC Filings</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!-- ESG Section -->
+        <section class="section-padding container">
+            <div class="content-block">
+                <div class="content-block-header">
+                    <span class="eyebrow">SUSTAINABILITY</span>
+                    <h2 class="h2-section">We make an <span class="accent-green">impact that lasts.</span></h2>
+                </div>
+                <div>
+                    <p class="body-text">We are committed to operating responsibly and contributing to the communities
+                        where we live and work.</p>
+                    <a href="#" class="cta-link">READ OUR ESG REPORT</a>
+                </div>
+            </div>
+
+            <div class="esg-cards-wrapper">
+                <div class="esg-cards-grid">
+                    <!-- Card 1 -->
+                    <div class="esg-card">
+                        <h4 style="font-size: 20px; font-weight: 500;">Environmental Stewardship</h4>
+                        <a href="#" class="cta-link">LEARN MORE</a>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="esg-card">
+                        <h4 style="font-size: 20px; font-weight: 500;">Social Impact</h4>
+                        <a href="#" class="cta-link">LEARN MORE</a>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="esg-card">
+                        <h4 style="font-size: 20px; font-weight: 500;">Governance & Ethics</h4>
+                        <a href="#" class="cta-link">LEARN MORE</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <!-- Left Col -->
+            <div>
+                <a href="#" class="footer-logo">abbvie</a>
+                <div class="footer-main-links">
+                    <a href="#">Who We Are</a>
+                    <a href="#">Science</a>
+                    <a href="#">Patients</a>
+                    <a href="#">Join Us</a>
+                    <a href="#">Sustainability</a>
+                </div>
+
+                <div class="social-row">
+                    <!-- Placeholders for socials -->
+                    <div class="social-circle">FB</div>
+                    <div class="social-circle">IG</div>
+                    <div class="social-circle">LI</div>
+                    <div class="social-circle">X</div>
+                    <div class="social-circle">YT</div>
+                </div>
+
+                <p style="margin-top: 40px; font-size: 12px; color: #666;">
+                    © 2026 AbbVie Inc. All rights reserved.<br>
+                    North Chicago, Illinois, U.S.A.
+                </p>
+            </div>
+
+            <!-- Mid Col -->
+            <div>
+                <span class="footer-col-title">POPULAR PAGES</span>
+                <ul class="footer-sub-links">
+                    <li><a href="#">Press Releases</a></li>
+                    <li><a href="#">Our Products</a></li>
+                    <li><a href="#">Clinical Trials</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Investors</a></li>
+                </ul>
+            </div>
+
+            <!-- Right Col -->
+            <div>
+                <span class="footer-col-title">EXTERNAL LINKS</span>
+                <ul class="footer-sub-links">
+                    <li><a href="#">AbbVie Contract Manufacturing</a></li>
+                    <li><a href="#">AbbVie Foundation</a></li>
+                    <li><a href="#">AbbVie Pro</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </div>
+
+    <script>
+        // Sticky Nav Logic
+        const nav = document.getElementById('mainNav');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Scroll Reveal Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Add reveal class to sections
+        document.querySelectorAll('section, .news-card').forEach(section => {
+            section.classList.add('reveal');
+            observer.observe(section);
+        });
+
+        // Carousel Logic
+        const newsData = [
+            {
+                date: "Feb 14, 2026",
+                title: "AbbVie Reports Full-Year 2025 Financial Results",
+                link: "READ MORE"
+            },
+            {
+                date: "Feb 10, 2026",
+                title: "AbbVie Submits Regulatory Applications for New Immunology Therapy",
+                link: "READ MORE"
+            },
+            {
+                date: "Feb 02, 2026",
+                title: "AbbVie to Present at Upcoming Healthcare Conference",
+                link: "READ MORE"
+            }
+        ];
+
+        let currentIndex = 0;
+        const dateEl = document.getElementById('newsDate');
+        const titleEl = document.getElementById('newsTitle');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function updateNews() {
+            // Simple fade out/in effect manually or just swap content
+            const item = newsData[currentIndex];
+            // Add ID hooks if not present, but wait, I didn't add IDs to HTML yet! 
+            // I need to update the HTML to include IDs for the carousel elements.
+            // Let's assume I will fix that in the next step or do it here if possible.
+            if (dateEl && titleEl) {
+                dateEl.textContent = item.date;
+                titleEl.textContent = item.title;
+            }
+        }
+
+        if (prevBtn && nextBtn) {
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex === 0) ? newsData.length - 1 : currentIndex - 1;
+                updateNews();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex === newsData.length - 1) ? 0 : currentIndex + 1;
+                updateNews();
+            });
+        }
+    </script>
+</body>
+
+</html>

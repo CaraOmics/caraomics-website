@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>CaraOmics - Sustainability | Creating a Lasting, Positive Impact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;600;700;800&family=Playfair+Display:ital@1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ============================================
+           SUSTAINABILITY PAGE-SPECIFIC STYLES
+           ============================================ */
+
+        /* Green hero overlay override */
+        .hero.hero-sub .hero-overlay {
+            background: linear-gradient(135deg,
+                    rgba(14, 60, 20, 0.88) 0%,
+                    rgba(14, 60, 20, 0.65) 40%,
+                    rgba(14, 60, 20, 0.35) 100%);
+        }
+
+        /* ESG Stat Cards */
+        .esg-stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 60px;
+        }
+
+        .esg-stat-card {
+            background: var(--off-white);
+            border-radius: var(--radius-card);
+            padding: 48px 40px;
+            text-align: center;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+        }
+
+        .esg-stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .esg-stat-number {
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--green-accent);
+            line-height: 1;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .esg-stat-desc {
+            font-size: 17px;
+            font-weight: 500;
+            line-height: 1.5;
+            color: var(--gray-700);
+        }
+
+        /* Three Pillars Section */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 60px;
+        }
+
+        .pillar-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-card);
+            padding: 40px 36px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+            border-top: 4px solid transparent;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .pillar-card.green-accent {
+            border-top-color: var(--green-accent);
+        }
+
+        .pillar-card.blue-accent {
+            border-top-color: var(--blue-brand);
+        }
+
+        .pillar-card.navy-accent {
+            border-top-color: var(--navy-dark);
+        }
+
+        .pillar-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-small);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .pillar-icon.green-bg {
+            background: rgba(46, 133, 64, 0.1);
+            color: var(--green-accent);
+        }
+
+        .pillar-icon.blue-bg {
+            background: rgba(0, 102, 245, 0.1);
+            color: var(--blue-brand);
+        }
+
+        .pillar-icon.navy-bg {
+            background: rgba(7, 29, 73, 0.1);
+            color: var(--navy-dark);
+        }
+
+        .pillar-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .pillar-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .pillar-card .pillar-list {
+            list-style: none;
+            margin: 0 0 auto;
+            padding: 0;
+        }
+
+        .pillar-card .pillar-list li {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--gray-700);
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .pillar-card .pillar-list li:last-child {
+            border-bottom: none;
+        }
+
+        .pillar-card .pillar-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 16px;
+            width: 6px;
+            height: 6px;
+            border-radius: var(--radius-circle);
+        }
+
+        .pillar-card.green-accent .pillar-list li::before {
+            background: var(--green-accent);
+        }
+
+        .pillar-card.blue-accent .pillar-list li::before {
+            background: var(--blue-brand);
+        }
+
+        .pillar-card.navy-accent .pillar-list li::before {
+            background: var(--navy-dark);
+        }
+
+        .pillar-card .cta-link {
+            margin-top: 24px;
+        }
+
+        /* Environmental Commitments Section */
+        .env-section {
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+
+        .env-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .env-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .env-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg,
+                    rgba(14, 60, 20, 0.92) 0%,
+                    rgba(14, 60, 20, 0.85) 50%,
+                    rgba(46, 133, 64, 0.8) 100%);
+        }
+
+        .env-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .env-content h2 {
+            color: var(--white);
+            margin-bottom: 60px;
+        }
+
+        .progress-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .progress-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-small);
+            padding: 28px 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .progress-label {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .progress-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #4ADE80, #22C55E);
+            width: 0;
+            transition: width 1.5s var(--ease-smooth);
+        }
+
+        .progress-target {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Community Impact Section */
+        .community-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .community-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .community-stat-item {
+            border-left: 4px solid var(--green-accent);
+            padding-left: 28px;
+        }
+
+        .community-stat-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: var(--green-accent);
+            line-height: 1;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .community-stat-label {
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--gray-700);
+            line-height: 1.4;
+        }
+
+        .community-right {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .community-right .body-text {
+            color: var(--gray-700);
+        }
+
+        .community-img {
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            height: 320px;
+        }
+
+        .community-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-smooth);
+        }
+
+        .community-img:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Reports & Downloads Section */
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .report-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-card);
+            padding: 36px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+            min-height: 280px;
+        }
+
+        .report-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .report-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--off-white);
+            border-radius: var(--radius-small);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: var(--green-accent);
+        }
+
+        .report-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .report-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .report-card .report-year {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-bottom: auto;
+        }
+
+        .report-card .download-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--green-accent);
+            margin-top: 24px;
+            padding: 10px 24px;
+            border: 2px solid var(--green-accent);
+            border-radius: var(--radius-pill);
+            transition: all 0.3s ease;
+        }
+
+        .report-card .download-cta:hover {
+            background: var(--green-accent);
+            color: var(--white);
+        }
+
+        .report-card .download-cta svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Recognition Section */
+        .recognition-row {
+            display: flex;
+            gap: 24px;
+            margin-top: 48px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .recognition-badge {
+            background: var(--off-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-card);
+            padding: 32px 36px;
+            text-align: center;
+            flex: 1;
+            min-width: 240px;
+            max-width: 320px;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+        }
+
+        .recognition-badge:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .badge-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--navy-dark);
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            color: white;
+        }
+
+        .badge-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .recognition-badge h4 {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--navy-dark);
+        }
+
+        .recognition-badge .badge-year {
+            font-size: 13px;
+            color: var(--gray-600);
+            margin-top: 4px;
+            display: block;
+        }
+
+        /* Responsive overrides for sustainability-specific elements */
+        @media (max-width: 1200px) {
+            .reports-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .esg-stats-row {
+                grid-template-columns: 1fr;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .community-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .reports-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .esg-stats-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .esg-stat-number {
+                font-size: 48px;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pillar-card {
+                min-height: auto;
+            }
+
+            .env-section {
+                padding: 60px 0;
+            }
+
+            .community-stat-number {
+                font-size: 40px;
+            }
+
+            .reports-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .report-card {
+                min-height: auto;
+            }
+
+            .recognition-row {
+                flex-direction: column;
+            }
+
+            .recognition-badge {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#mainContent" class="skip-to-content">Skip to Main Content</a>
+    <nav class="main-nav" id="mainNav">
+        <div class="container nav-content">
+            <a href="index.html" class="logo-link" aria-label="CaraOmics Home"><img src="logo.png" alt="CaraOmics"
+                    style="height: 48px; width: auto;"></a>
+            <ul class="nav-links">
+                <li><a href="who-we-are.html">Who We Are</a>
+                    <div class="mega-menu" data-menu="who-we-are">
+                        <div class="mega-menu-inner">
+                            <div class="mega-menu-links"><a href="who-we-are.html">Overview</a><a
+                                    href="who-we-are.html#leaders">Our Leaders</a><a
+                                    href="who-we-are.html#principles">Our Principles</a><a
+                                    href="who-we-are.html#stories">Our Stories</a><a
+                                    href="who-we-are.html#positions">Positions &amp; Views</a></div><button
+                                class="mega-menu-close" aria-label="Close menu">CLOSE <svg viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                    <line x1="18" y1="6" x2="6" y2="18" />
+                                    <line x1="6" y1="6" x2="18" y2="18" />
+                                </svg></button>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="science.html">Science</a>
+                    <div class="mega-menu" data-menu="science">
+                        <div class="mega-menu-inner">
+                            <div class="mega-menu-links"><a href="science.html">Overview</a><a
+                                    href="science.html#areas">Areas of Focus</a><a
+                                    href="science.html#pipeline">Pipeline</a><a href="science.html#trials">Clinical
+                                    Trials</a><a href="science.html#people">Our People</a><a
+                                    href="science.html#partner">Partner with Us</a></div><button class="mega-menu-close"
+                                aria-label="Close menu">CLOSE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round">
+                                    <line x1="18" y1="6" x2="6" y2="18" />
+                                    <line x1="6" y1="6" x2="18" y2="18" />
+                                </svg></button>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="patients.html">Patients</a>
+                    <div class="mega-menu" data-menu="patients">
+                        <div class="mega-menu-inner">
+                            <div class="mega-menu-links"><a href="patients.html">Overview</a><a
+                                    href="patients.html#support">Patient Support</a><a
+                                    href="patients.html#assistance">Patient Assistance</a><a
+                                    href="patients.html#access">Patient Access &amp; Affordability</a></div><button
+                                class="mega-menu-close" aria-label="Close menu">CLOSE <svg viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                    <line x1="18" y1="6" x2="6" y2="18" />
+                                    <line x1="6" y1="6" x2="18" y2="18" />
+                                </svg></button>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="join-us.html">Join Us</a>
+                    <div class="mega-menu" data-menu="join-us">
+                        <div class="mega-menu-inner">
+                            <div class="mega-menu-links"><a href="join-us.html">Overview</a><a
+                                    href="join-us.html#life">Life at CaraOmics</a><a
+                                    href="join-us.html#accommodations">Reasonable Accommodations</a></div><button
+                                class="mega-menu-close" aria-label="Close menu">CLOSE <svg viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                    <line x1="18" y1="6" x2="6" y2="18" />
+                                    <line x1="6" y1="6" x2="18" y2="18" />
+                                </svg></button>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="sustainability.html" class="active">Sustainability</a>
+                    <div class="mega-menu" data-menu="sustainability">
+                        <div class="mega-menu-inner">
+                            <div class="mega-menu-links"><a href="sustainability.html">Overview</a><a
+                                    href="sustainability.html#foundation">CaraOmics Foundation</a><a
+                                    href="sustainability.html#esg">ESG Reports</a></div><button class="mega-menu-close"
+                                aria-label="Close menu">CLOSE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round">
+                                    <line x1="18" y1="6" x2="6" y2="18" />
+                                    <line x1="6" y1="6" x2="18" y2="18" />
+                                </svg></button>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <div class="nav-utilities">
+                <div class="utility-wrapper" style="position:relative;"><button class="utility-link" id="moreBtn"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg></button>
+                    <div class="more-dropdown" id="moreDropdown"><a href="#"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <path
+                                    d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2z" />
+                            </svg> News Center</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg> Investors</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                <path d="M16 3l-4 4-4-4" />
+                            </svg> Contract Manufacturing</a><a href="#"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg> Medical Information</a></div>
+                </div>
+                <div class="utility-wrapper" style="position:relative;"><button class="utility-link" id="globalBtn"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg></button>
+                    <div class="global-dropdown" id="globalDropdown">
+                        <div class="global-dropdown-title">Select a Region</div>
+                        <div class="global-regions"><a href="#">United States <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></a><a href="#">Europe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></a><a href="#">Asia Pacific <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></a><a href="#">Latin America <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></a><a href="#">Middle East &amp; Africa <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></a><a href="#">Canada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></a></div>
+                    </div>
+                </div>
+                <button class="search-btn" id="searchOpen" aria-label="Search"><svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg></button>
+                <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+    <div class="nav-backdrop" id="navBackdrop"></div>
+    <div class="mobile-nav" id="mobileNav"><a href="who-we-are.html">Who We Are</a><a href="science.html">Science</a><a
+            href="patients.html">Patients</a><a href="join-us.html">Join Us</a><a
+            href="sustainability.html">Sustainability</a></div>
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-close" id="searchClose"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg></div>
+        <div class="search-overlay-inner"><input type="text" placeholder="What are you looking for?" id="searchInput"
+                autocomplete="off"></div>
+    </div>
+
+    <main id="mainContent">
+        <!-- ==========================================
+             SUBPAGE HERO
+             ========================================== -->
+        <section class="hero hero-sub">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&q=85"
+                    alt="Lush forest canopy">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <span class="eyebrow">Sustainability</span>
+                    <h1 class="h1-hero">Creating a lasting, positive impact.</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             ESG OVERVIEW SECTION
+             ========================================== -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow accent-green">ESG Strategy</span>
+                        <h2 class="h2-section">Our approach to <span class="accent-green">ESG</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">At CaraOmics, we are committed to operating responsibly and sustainably.
+                            Our Environmental, Social, and Governance strategy is embedded in everything we do -- from
+                            how we develop and manufacture medicines to how we engage with communities and govern our
+                            business. We believe that creating long-term value requires a holistic approach to the
+                            challenges facing our world.</p>
+                    </div>
+                </div>
+
+                <div class="esg-stats-row">
+                    <div class="esg-stat-card reveal reveal-delay-1">
+                        <span class="esg-stat-number" data-count-target="50" data-suffix="%">0%</span>
+                        <p class="esg-stat-desc">Reduction in greenhouse gas emissions by 2035</p>
+                    </div>
+                    <div class="esg-stat-card reveal reveal-delay-2">
+                        <span class="esg-stat-number" data-count-target="350" data-prefix="$"
+                            data-suffix="M+">$0M+</span>
+                        <p class="esg-stat-desc">Community investment since 2013</p>
+                    </div>
+                    <div class="esg-stat-card reveal reveal-delay-3">
+                        <span class="esg-stat-number" data-count-target="100" data-suffix="%">0%</span>
+                        <p class="esg-stat-desc">Renewable electricity target by 2035</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             THREE PILLARS SECTION
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow accent-green">Our Pillars</span>
+                        <h2 class="h2-section">Three pillars of <span class="accent-green">sustainable impact</span>
+                        </h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">Our sustainability strategy is built on three interconnected pillars that
+                            guide our actions and investments as we work to create a healthier, more equitable, and more
+                            sustainable world.</p>
+                    </div>
+                </div>
+
+                <div class="pillars-grid">
+                    <!-- Environmental Stewardship -->
+                    <div class="pillar-card green-accent reveal reveal-delay-1">
+                        <div class="pillar-icon green-bg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66L7 18" />
+                                <path d="M17 8c2 3 1 7-2 10" />
+                                <path d="M17 8c-4 1-7 5-7 9" />
+                                <path d="M2 2l20 20" />
+                            </svg>
+                        </div>
+                        <h3>Environmental Stewardship</h3>
+                        <ul class="pillar-list">
+                            <li>Climate action and science-based emissions targets aligned with Paris Agreement goals
+                            </li>
+                            <li>Water stewardship programs across all manufacturing facilities worldwide</li>
+                            <li>Waste reduction and circular economy initiatives to minimize landfill impact</li>
+                            <li>Sustainable packaging and supply chain decarbonization</li>
+                        </ul>
+                        <a href="#" class="cta-link">Explore Initiatives <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                <polyline points="9 6 15 12 9 18" />
+                            </svg></a>
+                    </div>
+
+                    <!-- Social Impact -->
+                    <div class="pillar-card blue-accent reveal reveal-delay-2">
+                        <div class="pillar-icon blue-bg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </div>
+                        <h3>Social Impact</h3>
+                        <ul class="pillar-list">
+                            <li>Community health programs improving access to care in underserved populations</li>
+                            <li>Employee wellbeing initiatives including mental health support and flexible work</li>
+                            <li>Diversity, equity, and inclusion commitments at every level of the organization</li>
+                            <li>STEM education investments and workforce development partnerships</li>
+                        </ul>
+                        <a href="#" class="cta-link">See Our Impact <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                <polyline points="9 6 15 12 9 18" />
+                            </svg></a>
+                    </div>
+
+                    <!-- Governance & Ethics -->
+                    <div class="pillar-card navy-accent reveal reveal-delay-3">
+                        <div class="pillar-icon navy-bg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <h3>Governance &amp; Ethics</h3>
+                        <ul class="pillar-list">
+                            <li>Business ethics and compliance programs exceeding industry standards</li>
+                            <li>Supply chain responsibility with rigorous supplier assessment criteria</li>
+                            <li>Data privacy and cybersecurity protections for patients and stakeholders</li>
+                            <li>Board diversity and transparent corporate governance practices</li>
+                        </ul>
+                        <a href="#" class="cta-link">Our Standards <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                <polyline points="9 6 15 12 9 18" />
+                            </svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             ENVIRONMENTAL COMMITMENTS SECTION
+             ========================================== -->
+        <section class="env-section">
+            <div class="env-bg">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200&q=80"
+                    alt="Nature landscape">
+                <div class="env-bg-overlay"></div>
+            </div>
+            <div class="container env-content">
+                <h2 class="h2-section reveal" style="color: white;">Environmental Commitments</h2>
+
+                <div class="progress-bars">
+                    <div class="progress-item reveal reveal-delay-1">
+                        <div class="progress-header">
+                            <span class="progress-label">Greenhouse Gas Emissions Reduction</span>
+                            <span class="progress-value">68% of Target</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" data-width="68"></div>
+                        </div>
+                        <div class="progress-target">
+                            <span>Baseline 2015</span>
+                            <span>Target: 50% reduction by 2035</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-item reveal reveal-delay-2">
+                        <div class="progress-header">
+                            <span class="progress-label">Renewable Electricity Procurement</span>
+                            <span class="progress-value">72% Achieved</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" data-width="72"></div>
+                        </div>
+                        <div class="progress-target">
+                            <span>Current Progress</span>
+                            <span>Target: 100% by 2035</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-item reveal reveal-delay-3">
+                        <div class="progress-header">
+                            <span class="progress-label">Operational Water Reduction</span>
+                            <span class="progress-value">55% of Target</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" data-width="55"></div>
+                        </div>
+                        <div class="progress-target">
+                            <span>Baseline 2018</span>
+                            <span>Target: 20% reduction by 2030</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-item reveal reveal-delay-4">
+                        <div class="progress-header">
+                            <span class="progress-label">Waste Diverted from Landfill</span>
+                            <span class="progress-value">86% Diverted</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" data-width="86"></div>
+                        </div>
+                        <div class="progress-target">
+                            <span>Current Performance</span>
+                            <span>Target: 90% diversion by 2030</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             COMMUNITY IMPACT SECTION
+             ========================================== -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="content-block reveal" style="margin-bottom: 60px;">
+                    <div class="content-block-header">
+                        <span class="eyebrow accent-green">Community</span>
+                        <h2 class="h2-section">Making a <span class="accent-green">difference</span> in communities
+                            worldwide</h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">Through the CaraOmics Foundation and our corporate giving programs, we
+                            invest in the health and vitality of the communities where we live, work, and serve
+                            patients.</p>
+                    </div>
+                </div>
+
+                <div class="community-grid reveal">
+                    <div class="community-stats">
+                        <div class="community-stat-item reveal reveal-delay-1">
+                            <span class="community-stat-number">2M+</span>
+                            <p class="community-stat-label">Patients reached through access programs in underserved
+                                communities</p>
+                        </div>
+                        <div class="community-stat-item reveal reveal-delay-2">
+                            <span class="community-stat-number">$25M</span>
+                            <p class="community-stat-label">Donated in 2025 through the CaraOmics Foundation and
+                                corporate giving</p>
+                        </div>
+                        <div class="community-stat-item reveal reveal-delay-3">
+                            <span class="community-stat-number">150+</span>
+                            <p class="community-stat-label">Community organizations supported across 35 countries</p>
+                        </div>
+                        <div class="community-stat-item reveal reveal-delay-4">
+                            <span class="community-stat-number">80K+</span>
+                            <p class="community-stat-label">Employee volunteer hours contributed annually</p>
+                        </div>
+                    </div>
+                    <div class="community-right reveal reveal-delay-2">
+                        <p class="body-text">Our commitment to social impact goes beyond financial contributions.
+                            CaraOmics employees around the world dedicate their time, expertise, and passion to building
+                            stronger communities. From supporting STEM education to addressing health disparities, we
+                            work alongside local organizations to create meaningful, lasting change.</p>
+                        <div class="community-img">
+                            <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&q=80"
+                                alt="Community volunteers making a difference">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             REPORTS & DOWNLOADS SECTION
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="reveal" style="text-align: center; max-width: 640px; margin: 0 auto;">
+                    <span class="eyebrow accent-green">Resources</span>
+                    <h2 class="h2-section">ESG Reports &amp; Resources</h2>
+                    <p class="body-text" style="margin-top: 16px;">Access our latest sustainability reports and data to
+                        learn more about our progress and commitments.</p>
+                </div>
+
+                <div class="reports-grid">
+                    <!-- 2025 ESG Report -->
+                    <div class="report-card reveal reveal-delay-1">
+                        <div class="report-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                                <polyline points="10 9 9 9 8 9" />
+                            </svg>
+                        </div>
+                        <h4>2025 ESG Report</h4>
+                        <span class="report-year">Published March 2025</span>
+                        <a href="#" class="download-cta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Download PDF
+                        </a>
+                    </div>
+
+                    <!-- Environmental Data Summary -->
+                    <div class="report-card reveal reveal-delay-2">
+                        <div class="report-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10" />
+                                <line x1="12" y1="20" x2="12" y2="4" />
+                                <line x1="6" y1="20" x2="6" y2="14" />
+                            </svg>
+                        </div>
+                        <h4>Environmental Data Summary</h4>
+                        <span class="report-year">Updated Q4 2025</span>
+                        <a href="#" class="download-cta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Download PDF
+                        </a>
+                    </div>
+
+                    <!-- UN Global Compact Report -->
+                    <div class="report-card reveal reveal-delay-3">
+                        <div class="report-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="2" y1="12" x2="22" y2="12" />
+                                <path
+                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                            </svg>
+                        </div>
+                        <h4>UN Global Compact Report</h4>
+                        <span class="report-year">Published June 2025</span>
+                        <a href="#" class="download-cta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Download PDF
+                        </a>
+                    </div>
+
+                    <!-- Diversity & Inclusion Report -->
+                    <div class="report-card reveal reveal-delay-4">
+                        <div class="report-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                            </svg>
+                        </div>
+                        <h4>Diversity &amp; Inclusion Report</h4>
+                        <span class="report-year">Published April 2025</span>
+                        <a href="#" class="download-cta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Download PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             RECOGNITION SECTION
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="reveal" style="text-align: center; max-width: 640px; margin: 0 auto;">
+                    <span class="eyebrow accent-green">Recognition</span>
+                    <h2 class="h2-section">Awards &amp; Recognition</h2>
+                    <p class="body-text" style="margin-top: 16px;">Our sustainability efforts are recognized by leading
+                        organizations and indices worldwide.</p>
+                </div>
+
+                <div class="recognition-row">
+                    <div class="recognition-badge reveal reveal-delay-1">
+                        <div class="badge-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="7" />
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                            </svg>
+                        </div>
+                        <h4>Fortune 100 Best Companies to Work For</h4>
+                        <span class="badge-year">2025</span>
+                    </div>
+
+                    <div class="recognition-badge reveal reveal-delay-2">
+                        <div class="badge-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg>
+                        </div>
+                        <h4>Dow Jones Sustainability Index</h4>
+                        <span class="badge-year">Member since 2020</span>
+                    </div>
+
+                    <div class="recognition-badge reveal reveal-delay-3">
+                        <div class="badge-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66L7 18" />
+                                <path d="M17 8c2 3 1 7-2 10" />
+                                <path d="M17 8c-4 1-7 5-7 9" />
+                                <path d="M2 2l20 20" />
+                            </svg>
+                        </div>
+                        <h4>CDP Climate A-List</h4>
+                        <span class="badge-year">2024 - 2025</span>
+                    </div>
+
+                    <div class="recognition-badge reveal reveal-delay-4">
+                        <div class="badge-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <h4>MSCI ESG Rating: AA</h4>
+                        <span class="badge-year">2025</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <div class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="18 15 12 9 6 15" />
+        </svg></div>
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-close" id="videoModalClose"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg></div>
+        <div class="video-modal-inner">Video Player Placeholder</div>
+    </div>
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-banner-inner">
+            <p class="cookie-banner-text">We use cookies to enhance your experience. By continuing to visit this site
+                you agree to our use of cookies. <a href="#">Learn more</a></p>
+            <div class="cookie-banner-actions"><button class="cookie-accept" id="cookieAccept">Accept
+                    All</button><button class="cookie-settings" id="cookieSettings">Cookie Settings</button></div>
+        </div>
+    </div>
+    <script src="shared.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who We Are - CaraOmics</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;600;700;800&family=Playfair+Display:ital@1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ============================================
+           WHO WE ARE - PAGE-SPECIFIC STYLES
+           ============================================ */
+
+        /* Mission Section */
+        .mission-section {
+            padding: var(--section-padding) 0;
+        }
+
+        .mission-content .body-text {
+            max-width: 560px;
+        }
+
+        /* Leadership Section */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .leader-card {
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+        }
+
+        .leader-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .leader-card-img {
+            height: 360px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .leader-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-smooth);
+        }
+
+        .leader-card:hover .leader-card-img img {
+            transform: scale(1.05);
+        }
+
+        .leader-card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 102, 245, 0.85);
+            opacity: 0;
+            transition: opacity 0.4s var(--ease-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .leader-card:hover .leader-card-overlay {
+            opacity: 1;
+        }
+
+        .leader-card-overlay span {
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .leader-card-overlay span svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .leader-card-info {
+            padding: 24px 28px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 var(--radius-card) var(--radius-card);
+        }
+
+        .leader-card-info h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .leader-card-info p {
+            font-size: 15px;
+            color: var(--gray-600);
+            font-weight: 400;
+        }
+
+        /* History Timeline */
+        .timeline-section {
+            background: var(--off-white);
+        }
+
+        .timeline {
+            position: relative;
+            margin-top: 60px;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--blue-muted);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item .timeline-content {
+            width: calc(50% - 48px);
+            background: var(--white);
+            border-radius: var(--radius-card);
+            padding: 36px 40px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+            position: relative;
+        }
+
+        .timeline-item .timeline-content:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .timeline-item .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 18px;
+            background: var(--blue-brand);
+            border: 4px solid var(--off-white);
+            border-radius: var(--radius-circle);
+            z-index: 2;
+            top: 36px;
+        }
+
+        .timeline-item.left .timeline-content {
+            margin-right: auto;
+        }
+
+        .timeline-item.right .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-year {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--blue-brand);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .timeline-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .timeline-desc {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--gray-700);
+        }
+
+        /* Present-day timeline item */
+        .timeline-content-present {
+            border: 2px solid var(--blue-brand);
+        }
+
+        .timeline-dot-present {
+            width: 24px !important;
+            height: 24px !important;
+            background: var(--blue-brand) !important;
+            box-shadow: 0 0 0 6px rgba(0, 86, 210, 0.15);
+        }
+
+        /* Values Section */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .value-card {
+            background: var(--white);
+            border-radius: var(--radius-card);
+            padding: 48px 40px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth);
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: transparent;
+        }
+
+        .value-icon {
+            width: 72px;
+            height: 72px;
+            background: var(--off-white);
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 28px;
+            transition: background 0.4s var(--ease-smooth);
+        }
+
+        .value-card:hover .value-icon {
+            background: rgba(0, 102, 245, 0.1);
+        }
+
+        .value-icon svg {
+            width: 32px;
+            height: 32px;
+            color: var(--blue-brand);
+        }
+
+        .value-card h4 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .value-card p {
+            font-size: 16px;
+            line-height: 1.65;
+            color: var(--gray-700);
+        }
+
+        /* Global Presence Section */
+        .global-section {
+            background: var(--navy-dark);
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .global-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .global-text .eyebrow {
+            color: var(--blue-light);
+        }
+
+        .global-stat-number {
+            font-size: clamp(64px, 7vw, 96px);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--blue-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .global-stat-label {
+            font-size: 28px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 28px;
+        }
+
+        .global-text .body-text {
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 480px;
+        }
+
+        .global-map {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .global-map svg {
+            width: 100%;
+            max-width: 560px;
+            height: auto;
+            opacity: 0.4;
+        }
+
+        .map-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--blue-light);
+            border-radius: var(--radius-circle);
+            animation: mapPulse 2s ease-in-out infinite;
+        }
+
+        .map-dot::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            width: 20px;
+            height: 20px;
+            border-radius: var(--radius-circle);
+            border: 2px solid var(--blue-light);
+            opacity: 0.4;
+            animation: mapPulseRing 2s ease-in-out infinite;
+        }
+
+        .map-dot:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .map-dot:nth-child(2)::after {
+            animation-delay: 0.5s;
+        }
+
+        .map-dot:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .map-dot:nth-child(3)::after {
+            animation-delay: 1s;
+        }
+
+        .map-dot:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+
+        .map-dot:nth-child(4)::after {
+            animation-delay: 1.5s;
+        }
+
+        .map-dot:nth-child(5) {
+            animation-delay: 0.7s;
+        }
+
+        .map-dot:nth-child(5)::after {
+            animation-delay: 0.7s;
+        }
+
+        @keyframes mapPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes mapPulseRing {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.4;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Page-Specific Responsive */
+        @media (max-width: 1200px) {
+            .global-inner {
+                gap: 48px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .leadership-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .global-inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .global-map {
+                order: -1;
+            }
+
+            .timeline-item .timeline-content {
+                width: calc(50% - 40px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .leadership-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .leader-card-img {
+                height: 400px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Timeline mobile: single column */
+            .timeline::before {
+                left: 24px;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+            }
+
+            .timeline-item .timeline-dot {
+                left: 24px;
+                top: 0;
+            }
+
+            .timeline-item .timeline-content {
+                width: 100%;
+                margin-left: 56px !important;
+                margin-right: 0 !important;
+            }
+
+            .timeline-item.left .timeline-content,
+            .timeline-item.right .timeline-content {
+                width: calc(100% - 56px);
+            }
+
+            .global-stat-number {
+                font-size: 56px;
+            }
+
+            .global-stat-label {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#mainContent" class="skip-to-content">Skip to Main Content</a>
+    <div id="siteNav"></div>
+
+    <main id="mainContent">
+        <!-- ==========================================
+             SUBPAGE HERO
+             ========================================== -->
+        <section class="hero hero-sub">
+            <div class="hero-bg">
+                <video id="heroVid" autoplay muted loop playsinline>
+                    <source src="whoweare.mp4" type="video/mp4">
+                </video>
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <!-- <span class="eyebrow">Who We Are</span> -->
+                    <h1 class="h1-hero">Who We Are</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             MISSION SECTION
+             ========================================== -->
+        <section class="mission-section">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow accent-blue">OUR MISSION</span>
+                        <h2 class="h2-section">We eliminate the infrastructure bottleneck in Digital Health Twin
+                            development.</h2>
+                    </div>
+                    <div class="content-block-body mission-content">
+                        <p class="body-text">CaraOmics provides EU-compliant MLOps infrastructure for researchers and
+                            pharmaceutical companies building Digital Health Twins. We reduce the time, cost, and
+                            regulatory complexity of DHT development so more twins reach the clinic, for more diseases,
+                            for more patients.</p>
+                        <a href="science.html" class="cta-link">Explore Our Science <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                <polyline points="9 6 15 12 9 18" />
+                            </svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             LEADERSHIP SECTION
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="reveal">
+                    <span class="eyebrow accent-blue">Leadership</span>
+                    <h2 class="h2-section" style="max-width: 600px;">The team leading our <span
+                            class="accent-purple"></span>
+                        vision forward.</span></h2>
+                </div>
+
+                <div class="leadership-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <!-- Colm Coffey -->
+                    <div class="leader-card reveal reveal-delay-1" style="cursor: default;">
+                        <div class="leader-card-img" style="height: 520px;">
+                            <img src="founder_colm.png" alt="Colm Coffey">
+                        </div>
+                        <div class="leader-card-info">
+                            <h4>Colm Coffey</h4>
+                            <p style="font-weight: 600; color: var(--blue-brand); margin-bottom: 16px;">Co-founder & CEO
+                            </p>
+                            <p class="body-text" style="font-size: 15px; margin-bottom: 12px;">Originally from Ireland
+                                and now based in Amsterdam, I help companies in regulated industries make the most of
+                                AI - from initial concept and experimentation all the way through to production
+                                deployment
+                                on the cloud.</p>
+                            <p class="body-text" style="font-size: 15px; margin-bottom: 12px;">My journey started at the
+                                intersection of biomedical engineering and software, working with industry leaders like
+                                Johnson & Johnson, AbbVie, and Medtronic. I've also contributed to innovative startups
+                                including ClinCapture (San Francisco), smoothOp (Ireland), and Connected Health
+                                (Amsterdam).</p>
+                            <p class="body-text" style="font-size: 15px;">A recurring challenge I observed: 87% of
+                                organizations report they don't have a clear understanding of GDPR and AI Act
+                                requirements. This hesitation compounds when dealing with medical products. It drove me
+                                to build CaraOmics - a platform with compliance baked in.</p>
+                        </div>
+                    </div>
+
+                    <!-- Edouard Schneiders -->
+                    <div class="leader-card reveal reveal-delay-2" style="cursor: default;">
+                        <div class="leader-card-img" style="height: 520px;">
+                            <img src="edouard_schneiders.jpg" alt="Edouard Schneiders">
+                        </div>
+                        <div class="leader-card-info">
+                            <h4>Edouard Schneiders</h4>
+                            <p style="font-weight: 600; color: var(--blue-brand); margin-bottom: 16px;">Co-founder & COO
+                            </p>
+                            <p class="body-text" style="font-size: 15px; margin-bottom: 12px;">I'm Edouard, Co-founder
+                                at CaraOmics. Before embarking on this journey, I founded an AI startup through the
+                                global VC Antler. My experience is rooted in deep tech, having helped define and sell
+                                €100M+ lithography machines at ASML.</p>
+                            <p class="body-text" style="font-size: 15px; margin-bottom: 12px;">Leadership is at my core.
+                                I previously led a team of 37 engineers to victory at SpaceX's Hyperloop
+                                competition - twice. I understand how to translate complex technology into commercial
+                                value and build the high-performing teams necessary to deliver it.</p>
+                            <p class="body-text" style="font-size: 15px;">Though Dutch by nationality, I grew up
+                                globally, which shaped my adaptability and international perspective. I thrive in
+                                challenging environments and am passionate about technology and doing good for society.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             HISTORY TIMELINE
+             ========================================== -->
+        <section class="section-padding timeline-section">
+            <div class="container">
+                <div class="reveal" style="text-align: center; max-width: 640px; margin: 0 auto;">
+                    <span class="eyebrow accent-blue">INDUSTRY MILESTONES</span>
+                    <h2 class="h2-section">The convergence that made Digital Health Twins possible.</h2>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item left reveal">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2003</div>
+                            <h3 class="timeline-title">Human Genome Project Completed</h3>
+                            <p class="timeline-desc">After 13 years of international collaboration, the full human
+                                genome was sequenced for the first time. The biological blueprint needed to build
+                                patient-level computational models became available.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+
+                    <div class="timeline-item right reveal">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2012</div>
+                            <h3 class="timeline-title">FDA Clears AI Companion Diagnostics</h3>
+                            <p class="timeline-desc">US regulators acknowledged that AI could play a direct role in
+                                clinical decision-making, clearing the first wave of AI-assisted companion diagnostics
+                                for targeted cancer therapies.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+
+                    <div class="timeline-item left reveal">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2018</div>
+                            <h3 class="timeline-title">GDPR and the First Autonomous AI Diagnostic</h3>
+                            <p class="timeline-desc">The EU's General Data Protection Regulation entered force,
+                                establishing the data governance framework health AI would need. That same year, the FDA
+                                approved IDx-DR, the first AI system authorised to make a clinical diagnosis without
+                                physician oversight.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+
+                    <div class="timeline-item right reveal">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2020</div>
+                            <h3 class="timeline-title">AlphaFold 2 Solves Protein Folding</h3>
+                            <p class="timeline-desc">DeepMind's AlphaFold 2 solved the 50-year-old protein folding
+                                problem at CASP14, predicting 3D protein structures with experimental accuracy. AI
+                                proved it could understand fundamental biology. The question of whether machines could
+                                model human biology stopped being theoretical.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+
+                    <div class="timeline-item left reveal">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2023</div>
+                            <h3 class="timeline-title">Regulators Address Digital Twins Directly</h3>
+                            <p class="timeline-desc">The FDA published draft guidance on digital health technologies in
+                                clinical investigations, directly addressing digital twins. The EU Parliament approved
+                                the AI Act, creating the first comprehensive regulatory framework for AI in healthcare.
+                                For the first time, there was an explicit regulatory pathway for this technology.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+
+                    <div class="timeline-item right reveal">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2024</div>
+                            <h3 class="timeline-title">The Industry Moves</h3>
+                            <p class="timeline-desc">The EU AI Act entered force. Novartis, Roche, and AstraZeneca
+                                expanded digital twin programmes. The FDA accepted digital twin models as replacements
+                                for control arms in clinical trials. The industry is no longer asking whether to build
+                                Digital Health Twins. It is asking how.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+
+                    <div class="timeline-item left reveal">
+                        <div class="timeline-content timeline-content-present">
+                            <div class="timeline-year">2025</div>
+                            <h3 class="timeline-title">CaraOmics Founded</h3>
+                            <p class="timeline-desc">CaraOmics launches in Amsterdam to close the infrastructure gap. An
+                                EU-sovereign MLOps platform purpose-built for Digital Health Twin development, with
+                                regulatory compliance embedded from day one. The missing layer between research and
+                                patient impact.</p>
+                        </div>
+                        <div class="timeline-dot timeline-dot-present"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+             GLOBAL PRESENCE SECTION
+             ========================================== -->
+        <section class="section-padding global-section">
+            <div class="container">
+                <div class="global-inner">
+                    <div class="global-text reveal">
+                        <span class="eyebrow">Digital Sovereignty</span>
+                        <div class="global-stat-number">EU</div>
+                        <div class="global-stat-label">Sovereign Infrastructure</div>
+                        <p class="body-text">Patient data deserves the highest standard of protection. Our
+                            infrastructure is EU-sovereign by design, built on European cloud with full GDPR, AI Act,
+                            and MDR alignment. Based in Amsterdam, home of the European Medicines Agency, we operate at
+                            the regulatory centre of global life sciences.</p>
+                        <p class="body-text" style="margin-top: 16px;">For organisations worldwide, that sovereignty is
+                            not a limitation. It is the strongest data governance foundation available for building
+                            Digital Health Twins.</p>
+                        <button class="cta-link open-contact-modal"
+                            style="color: var(--blue-light); background:none; border:none; cursor:pointer; font-family:inherit;">Get
+                            in
+                            Touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round">
+                                <polyline points="9 6 15 12 9 18" />
+                            </svg></button>
+                    </div>
+                    <div class="global-map reveal reveal-delay-2">
+                        <img src="europe_map_clean.svg" alt="Map of Europe"
+                            style="width: 100%; max-width: 700px; height: auto; border-radius: var(--radius-card);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CTA BANNER
+             ========================================== -->
+        <section class="section-padding" style="padding-bottom: 0;">
+            <div class="container" style="margin-bottom: 120px;">
+                <div class="cta-banner-fullwidth" style="border-radius: var(--radius-card);">
+                    <div
+                        style="display: flex; align-items: center; justify-content: space-between; gap: 48px; padding: 64px;">
+                        <h2
+                            style="color: white; font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1.25; max-width: 560px;">
+                            Every Digital Twin that reaches the clinic is a patient who benefits sooner.</h2>
+                        <button class="cta-btn-outline open-contact-modal"
+                            style="border-color: white; color: white; flex-shrink: 0; text-decoration: none; display: inline-block; background:none; cursor:pointer; font-family:inherit;">Discuss
+                            Your Project</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <div class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </div>
+
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-close" id="videoModalClose">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </div>
+        <div class="video-modal-inner">Video Player Placeholder</div>
+    </div>
+
+    <div id="siteCookies"></div>
+
+    <script src="shared.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

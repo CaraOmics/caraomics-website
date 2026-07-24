@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaraOmics - Innovating for the Vulnerable Through Digital Precision</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;600;700;800&family=Playfair+Display:ital@1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <a href="#mainContent" class="skip-to-content">Skip to Main Content</a>
+    <div id="siteNav"></div>
+
+    <main id="mainContent">
+        <!-- ==========================================
+             HERO SECTION
+             ========================================== -->
+        <section class="hero">
+            <div class="hero-bg">
+                <video autoplay muted loop playsinline id="homeHeroVideo"
+                    style="opacity: 0; transition: opacity 0.6s ease;">
+                    <source src="vidhome.mp4" type="video/mp4">
+                </video>
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="h1-hero">
+                        Innovating for the Vulnerable<br>
+                        Through Digital Precision
+                    </h1>
+                    <p class="body-text"
+                        style="color: rgba(255,255,255,0.9); margin-top: 24px; font-size: 20px; max-width: 600px;">
+                        Digital Health Twins predict how a patient will respond to treatment before it begins. The
+                        technology exists. What's missing is the infrastructure to build them at scale.
+                    </p>
+                    <div style="margin-top: 40px;">
+                        <button class="cta-btn-outline open-contact-modal"
+                            style="background: var(--blue-brand); border-color: var(--blue-brand); color: white; display: inline-block; text-decoration: none; cursor: pointer; font-family: inherit; font-size: 16px; padding: 16px 32px;">Discuss
+                            Your Project</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             WHO WE SERVE — immediate self-selection
+             ========================================== -->
+        <section class="section-padding" id="whatWeDo">
+            <div class="container">
+                <div class="patients-grid">
+                    <div class="patient-card reveal reveal-delay-1">
+                        <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=800&q=80"
+                            alt="Researchers collaborating in a clinical setting">
+                        <div class="patient-card-overlay">
+                            <h3>For Researchers</h3>
+                            <p style="color: rgba(255,255,255,0.9); margin-bottom: 16px;">You have the science. We have
+                                the regulatory roadmap and secure cloud to take your Digital Twin from prototype to
+                                product.</p>
+                            <button class="cta-link open-contact-modal"
+                                style="background:none; border:none; cursor:pointer; font-family:inherit;">Start Your
+                                Pilot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></button>
+                        </div>
+                    </div>
+                    <div class="patient-card reveal reveal-delay-2">
+                        <img src="simlab.png" alt="Pharmaceutical laboratory setting">
+                        <div class="patient-card-overlay">
+                            <h3>For Pharma & Biotech</h3>
+                            <p style="color: rgba(255,255,255,0.9); margin-bottom: 16px;">Deploy Digital Health Twins
+                                into your pipeline with a platform built for compliance, scale, and speed to patient
+                                impact.</p>
+                            <button class="cta-link open-contact-modal"
+                                style="background:none; border:none; cursor:pointer; font-family:inherit;">Discuss Your
+                                Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round">
+                                    <polyline points="9 6 15 12 9 18" />
+                                </svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TWIN DEMO CONSOLE — scripted product demo
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;" id="twinDemoSection">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow">See It In Action</span>
+                        <h2 class="h2-section">Ask the Twin. <span class="accent-blue">Watch It Work.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">A clinician asks a question. The twin loads patient state, runs the
+                            simulation, and answers with its sources attached. This is what the platform feels like.</p>
+                    </div>
+                </div>
+
+                <div class="twin-console reveal" id="twinDemo">
+                    <div class="twin-aurora">
+                        <span class="ta1"></span>
+                        <span class="ta2"></span>
+                        <span class="ta3"></span>
+                    </div>
+                    <div class="twin-grid"></div>
+
+                    <div class="twin-inner">
+                        <div class="twin-toprow">
+                            <div class="twin-tabs twin-lg"></div>
+                            <span class="twin-session">Twin Console &middot; scripted demo</span>
+                        </div>
+
+                        <h3 class="twin-headline">&nbsp;</h3>
+
+                        <div class="twin-stage">
+                            <div class="twin-qrow">
+                                <div class="twin-qbubble twin-lg">&nbsp;</div>
+                            </div>
+                            <div class="twin-thinking twin-lg">
+                                <div class="twin-tlabel">Reasoning</div>
+                                <div class="twin-tlines"></div>
+                            </div>
+                            <div class="twin-apanel twin-lg">
+                                <div class="twin-aparas"></div>
+                                <div class="twin-sources"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="twin-footnote">Illustrative, scripted demonstration. No live model and no real patient data.
+                </p>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             WHY IT MATTERS — urgency narrative
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow">Why It Matters</span>
+                        <h2 class="h2-section">The Vulnerable Can't Wait. <span class="accent-blue">Neither Can
+                                We.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">Today, building a Digital Health Twin requires years and millions in custom
+                            infrastructure. That means fewer twins get built, and the patients who need innovation most
+                            keep waiting. We're changing that equation.</p>
+                    </div>
+                </div>
+
+                <div class="three-col-grid">
+                    <div class="grid-item reveal reveal-delay-1">
+                        <div class="grid-item-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h4>More Twins, Not More Engineers</h4>
+                        <p class="body-text-sm">One domain expert can take a Digital Twin from concept to deployment. No
+                            cloud team required. That means more twins get built, for more diseases, for more patients.
+                        </p>
+                    </div>
+                    <div class="grid-item reveal reveal-delay-2">
+                        <div class="grid-item-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                        </div>
+                        <h4>Prototype to Product in Months</h4>
+                        <p class="body-text-sm">What used to take years and millions now takes months. The faster a
+                            Digital Twin reaches the clinic, the sooner a patient gets the right treatment.</p>
+                    </div>
+                    <div class="grid-item reveal reveal-delay-3">
+                        <div class="grid-item-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <line x1="19" y1="5" x2="5" y2="19"></line>
+                                <circle cx="6.5" cy="6.5" r="2.5"></circle>
+                                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+                            </svg>
+                        </div>
+                        <h4>Compliance Without the Bottleneck</h4>
+                        <p class="body-text-sm">EU regulatory compliance is the wall where most Digital Twins stall. Our
+                            built-in regulatory roadmap turns that wall into a door.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             THE PLATFORM — how it works (compact)
+             ========================================== -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow">The Platform</span>
+                        <h2 class="h2-section">Prototype to <span class="accent-blue">Product.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">The compliance bridge between your research and a deployed Digital Health
+                            Twin.</p>
+                    </div>
+                </div>
+
+                <div class="stats-row" style="grid-template-columns: repeat(4, 1fr); gap: 20px;">
+                    <!-- Card 1: Secure Cloud -->
+                    <div class="stat-card reveal reveal-delay-1" style="min-height: 280px; padding: 32px;">
+                        <div>
+                            <svg style="width: 32px; height: 32px; color: var(--blue-brand); margin-bottom: 20px;"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                            </svg>
+                            <h3 class="h3-card" style="margin-bottom: 12px;">Secure Cloud</h3>
+                            <p class="body-text-sm">Connect multi-modal patient data in an EU-compliant secure cloud.
+                                The foundation every Digital Twin needs.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Build & Validate -->
+                    <div class="stat-card reveal reveal-delay-2" style="min-height: 280px; padding: 32px;">
+                        <div>
+                            <svg style="width: 32px; height: 32px; color: var(--blue-brand); margin-bottom: 20px;"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                                <polyline points="2 17 12 22 22 17" />
+                                <polyline points="2 12 12 17 22 12" />
+                            </svg>
+                            <h3 class="h3-card" style="margin-bottom: 12px;">Build & Validate</h3>
+                            <p class="body-text-sm">Develop, test, and iterate Digital Health Twin models in secure,
+                                auditable environments designed for clinical rigour.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Compliance Bridge -->
+                    <div class="stat-card reveal reveal-delay-3" style="min-height: 280px; padding: 32px;">
+                        <div>
+                            <svg style="width: 32px; height: 32px; color: var(--blue-brand); margin-bottom: 20px;"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                            <h3 class="h3-card" style="margin-bottom: 12px;">Compliance Bridge</h3>
+                            <p class="body-text-sm">Automated regulatory documentation and explainable AI. The roadmap
+                                from research to market approval.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Deploy to Patients -->
+                    <div class="stat-card reveal reveal-delay-4" style="min-height: 280px; padding: 32px;">
+                        <div>
+                            <svg style="width: 32px; height: 32px; color: var(--blue-brand); margin-bottom: 20px;"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                            <h3 class="h3-card" style="margin-bottom: 12px;">Deploy to Patients</h3>
+                            <p class="body-text-sm">Deliver predictions directly to clinicians and hospital systems,
+                                where Digital Twins become real patient impact.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             PARTNERSHIPS — reframed as collaboration stories
+             ========================================== -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="content-block reveal">
+                    <div class="content-block-header">
+                        <span class="eyebrow">Our Partners</span>
+                        <h2 class="h2-section">Building the Future of <span class="accent-blue">Digital Twins
+                                Together.</span></h2>
+                    </div>
+                    <div class="content-block-body">
+                        <p class="body-text">We work alongside the institutions pioneering Digital Health Twin research,
+                            providing the platform infrastructure so they can focus on the science.</p>
+                    </div>
+                </div>
+
+                <div class="investor-grid">
+                    <div class="investor-card featured reveal reveal-delay-1" style="text-align: left;">
+                        <div>
+                            <img src="turku.png" alt="Åbo Akademi University Logo"
+                                style="height: 60px; width: auto; margin-bottom: 24px;">
+                            <h3 style="font-size: 24px;">Åbo Akademi University</h3>
+                            <p class="body-text-sm" style="color: var(--gray-700); margin-top: 12px;">Collaborating on
+                                Digital Health Twin development for neurodegenerative disease research. Turku's clinical
+                                data expertise combined with our deployment infrastructure is accelerating the path from
+                                academic validation to patient-facing tools.</p>
+                        </div>
+                    </div>
+                    <div class="investor-card bordered reveal reveal-delay-2" style="text-align: left;">
+                        <div>
+                            <img src="plnt.png" alt="PLNT Leiden Logo"
+                                style="height: 60px; width: auto; margin-bottom: 24px;">
+                            <h3 style="font-size: 24px;">PLNT Leiden</h3>
+                            <p class="body-text-sm" style="color: var(--gray-700); margin-top: 12px;">Supported by
+                                Leiden's BioScience Park incubator, where CaraOmics was built alongside Europe's leading
+                                life sciences ecosystem. PLNT provides the network connecting our platform to clinical
+                                and pharmaceutical partners across the continent.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CTA BANNER — full-width, navy, single action
+             ========================================== -->
+        <section class="cta-banner-fullwidth">
+            <div class="container"
+                style="display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-top: 80px; padding-bottom: 80px;">
+                <h2
+                    style="color: white; font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1.25; max-width: 560px;">
+                    Every Digital Twin that reaches the clinic is a patient who benefits sooner.</h2>
+                <button class="cta-btn-outline open-contact-modal"
+                    style="border-color: white; color: white; flex-shrink: 0; text-decoration: none; display: inline-block; background:none; cursor:pointer;">Discuss
+                    Your Project</button>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <!-- Back to Top -->
+    <div class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </div>
+
+    <!-- Video Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-close" id="videoModalClose">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </div>
+        <div class="video-modal-inner">
+            Video Player Placeholder
+        </div>
+    </div>
+
+    <div id="siteCookies"></div>
+
+    <!-- Refraction filter for the twin demo glass edges (Chromium) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="twinLens" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.012" numOctaves="1" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="24" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
+
+    <script src="shared.js"></script>
+    <script src="main.js"></script>
+    <script>
+/* ==========================================================================
+   TWIN DEMO CONSOLE — scripted homepage demo engine
+   Edit SCENARIOS to change the content; the engine adapts automatically.
+
+   NOTE: scenarios below are illustrative and deliberately unattributed.
+   Replace institution/source labels only with partnerships that are
+   public. No real patient data is depicted.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var SCENARIOS = {
+
+    vascular: {
+      tab: 'Vascular',
+      headline: 'Pre-operative risk assessment',
+      question: 'What are the first steps in assessing this patient’s aneurysm risk?',
+      thinking: [
+        'Loading twin state · last imaging sync 14 days ago',
+        'Running haemodynamic flow simulation',
+        'Cross-checking against validation cohort'
+      ],
+      answer: [
+        ['Start with the twin’s current ', { term: 'aneurysm' }, ' diameter and growth rate against the last three scans.', { cite: 1 }],
+        ['If growth exceeds threshold, the twin runs a full flow simulation to check ', { term: 'wall shear stress' }, ' across the affected segment.', { cite: 2 }],
+        ['Anything outside cohort norms is flagged automatically, with the full audit trail attached for the surgical team.']
+      ],
+      sources: [
+        { n: 1, label: 'Validation cohort · vascular surgery' },
+        { n: 2, label: 'Simulation Lab · flow solver' }
+      ]
+    },
+
+    cardiac: {
+      tab: 'Cardiac',
+      headline: 'Post-ablation follow-up',
+      question: 'Has the twin flagged any arrhythmia recurrence this week?',
+      thinking: [
+        'Ingesting 7-day wearable ECG stream',
+        'Running recurrence detection against twin baseline',
+        'Checking result against escalation protocol'
+      ],
+      answer: [
+        ['No ', { term: 'atrial fibrillation' }, ' recurrence markers in the past seven days of ECG data.', { cite: 1 }],
+        ['One short run of ', { term: 'PVCs' }, ' was logged — single morphology, below the escalation threshold.', { cite: 2 }],
+        ['Routine review at the scheduled two-week check is sufficient; the decision and its basis are logged to the governance trail.']
+      ],
+      sources: [
+        { n: 1, label: 'Data Harbor · wearable ingestion' },
+        { n: 2, label: 'Clinic escalation protocol' }
+      ]
+    },
+
+    neuro: {
+      tab: 'Neurology',
+      headline: 'Progression monitoring',
+      question: 'How is this patient tracking against their predicted progression curve?',
+      thinking: [
+        'Loading longitudinal twin state',
+        'Comparing motor-assessment series against model prediction',
+        'Computing deviation and confidence interval'
+      ],
+      answer: [
+        ['The patient is tracking within the twin’s predicted ', { term: 'progression corridor' }, ' — no significant deviation this quarter.', { cite: 1 }],
+        ['The next scheduled assessment will tighten the ', { term: 'confidence interval' }, ' further as new data syncs into the model.', { cite: 2 }],
+        ['If deviation emerges, the twin flags it for clinical review before the next routine visit.']
+      ],
+      sources: [
+        { n: 1, label: 'Twin Builder · progression model' },
+        { n: 2, label: 'Governance & Audit · review log' }
+      ]
+    }
+  };
+
+  /* Timing — calm, deliberate pace. */
+  var TIMING = {
+    typeChar: 46,
+    typeJitter: 42,
+    punctPause: 280,
+    afterQuestion: 900,
+    thinkingLine: 1150,
+    afterThinking: 850,
+    wordStream: 60,
+    paraPause: 380,
+    beforeSources: 450
+  };
+
+  /* ---------------- engine ---------------- */
+  var root = document.getElementById('twinDemo');
+  if (!root) return;
+
+  var tabsEl = root.querySelector('.twin-tabs');
+  var headlineEl = root.querySelector('.twin-headline');
+  var qBubble = root.querySelector('.twin-qbubble');
+  var thinkingEl = root.querySelector('.twin-thinking');
+  var thinkingLines = root.querySelector('.twin-tlines');
+  var aPanel = root.querySelector('.twin-apanel');
+  var aParas = root.querySelector('.twin-aparas');
+  var sourcesEl = root.querySelector('.twin-sources');
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var runToken = 0;
+  var started = false;
+
+  Object.keys(SCENARIOS).forEach(function (key) {
+    var btn = document.createElement('button');
+    btn.className = 'twin-tab';
+    btn.type = 'button';
+    btn.textContent = SCENARIOS[key].tab;
+    btn.dataset.key = key;
+    btn.addEventListener('click', function () { playScenario(key); });
+    tabsEl.appendChild(btn);
+  });
+
+  function setActiveTab(key) {
+    Array.prototype.forEach.call(tabsEl.children, function (b) {
+      b.classList.toggle('active', b.dataset.key === key);
+    });
+  }
+
+  function wait(ms) {
+    return new Promise(function (r) { setTimeout(r, reducedMotion ? 0 : ms); });
+  }
+
+  function typeQuestion(text, token) {
+    if (reducedMotion) { qBubble.textContent = text; return Promise.resolve(); }
+    var cursor = document.createElement('span');
+    cursor.className = 'twin-cursor';
+    var textNode = document.createTextNode('');
+    qBubble.textContent = '';
+    qBubble.appendChild(textNode);
+    qBubble.appendChild(cursor);
+    var chars = Array.from(text);
+    var i = 0;
+    return new Promise(function (resolve) {
+      function step() {
+        if (token !== runToken) { resolve(); return; }
+        if (i >= chars.length) {
+          setTimeout(function () {
+            if (token === runToken) cursor.remove();
+            resolve();
+          }, 400);
+          return;
+        }
+        var ch = chars[i++];
+        textNode.textContent += ch;
+        var delay = TIMING.typeChar + Math.random() * TIMING.typeJitter;
+        if (',.?!'.indexOf(ch) !== -1) delay += TIMING.punctPause;
+        setTimeout(step, delay);
+      }
+      step();
+    });
+  }
+
+  async function playThinking(lines, token) {
+    if (!lines || !lines.length) return;
+    thinkingLines.textContent = '';
+    thinkingEl.classList.remove('done');
+    thinkingEl.classList.add('show');
+    for (var i = 0; i < lines.length; i++) {
+      if (token !== runToken) return;
+      var d = document.createElement('div');
+      d.className = 'twin-tline';
+      d.textContent = lines[i];
+      var dots = document.createElement('span');
+      dots.className = 'twin-tdots';
+      d.appendChild(dots);
+      thinkingLines.appendChild(d);
+      await wait(TIMING.thinkingLine);
+      if (token !== runToken) return;
+      dots.remove();
+    }
+    await wait(TIMING.afterThinking);
+    if (token !== runToken) return;
+    thinkingEl.classList.add('done');
+  }
+
+  async function streamAnswer(answer, token) {
+    for (var i = 0; i < answer.length; i++) {
+      if (token !== runToken) return;
+      var p = document.createElement('p');
+      p.className = 'twin-para';
+      aParas.appendChild(p);
+      var tokens = answer[i];
+      for (var t = 0; t < tokens.length; t++) {
+        if (token !== runToken) return;
+        var tok = tokens[t];
+        if (typeof tok === 'string') {
+          var pieces = tok.split(/(\s+)/);
+          for (var w = 0; w < pieces.length; w++) {
+            if (token !== runToken) return;
+            if (!pieces[w]) continue;
+            p.appendChild(document.createTextNode(pieces[w]));
+            if (pieces[w].trim()) await wait(TIMING.wordStream);
+          }
+        } else {
+          var s = document.createElement('span');
+          if (tok.term) { s.className = 'twin-term'; s.textContent = tok.term; }
+          else if (tok.cite) { s.className = 'twin-cite'; s.textContent = tok.cite; }
+          p.appendChild(s);
+          await wait(TIMING.wordStream);
+        }
+      }
+      if (i < answer.length - 1) await wait(TIMING.paraPause);
+    }
+  }
+
+  async function playScenario(key) {
+    runToken++;
+    var token = runToken;
+    var s = SCENARIOS[key];
+
+    setActiveTab(key);
+    headlineEl.textContent = s.headline;
+    qBubble.innerHTML = '&nbsp;';
+    thinkingEl.classList.remove('show', 'done');
+    thinkingLines.textContent = '';
+    aParas.textContent = '';
+    sourcesEl.textContent = '';
+    aPanel.classList.remove('show');
+    sourcesEl.classList.remove('show');
+
+    await typeQuestion(s.question, token);
+    if (token !== runToken) return;
+    await wait(TIMING.afterQuestion);
+    if (token !== runToken) return;
+
+    await playThinking(s.thinking, token);
+    if (token !== runToken) return;
+
+    aPanel.classList.add('show');
+    await wait(350);
+    if (token !== runToken) return;
+
+    await streamAnswer(s.answer, token);
+    if (token !== runToken) return;
+
+    (s.sources || []).forEach(function (src) {
+      var chip = document.createElement('div');
+      chip.className = 'twin-chip';
+      var b = document.createElement('b');
+      b.textContent = src.n;
+      chip.appendChild(b);
+      chip.appendChild(document.createTextNode(src.label));
+      sourcesEl.appendChild(chip);
+    });
+
+    await wait(TIMING.beforeSources);
+    if (token !== runToken) return;
+    sourcesEl.classList.add('show');
+  }
+
+  var firstKey = Object.keys(SCENARIOS)[0];
+  setActiveTab(firstKey);
+  headlineEl.textContent = SCENARIOS[firstKey].headline;
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !started) {
+          started = true;
+          playScenario(firstKey);
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0.35 });
+    io.observe(root);
+  } else {
+    playScenario(firstKey);
+  }
+})();
+    </script>
+    <script>
+        // Fade in hero video once it starts playing to prevent flash
+        var heroVid = document.getElementById('homeHeroVideo');
+        if (heroVid) {
+            heroVid.addEventListener('playing', function () {
+                heroVid.style.opacity = '1';
+            });
+            // Fallback: if video can play through, show it
+            heroVid.addEventListener('canplay', function () {
+                heroVid.style.opacity = '1';
+            });
+        }
+    </script>
+</body>
+
+</html>
