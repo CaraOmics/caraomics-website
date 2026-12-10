@@ -57,7 +57,7 @@ svg text{font-family:inherit;fill:var(--ink)}
 <section class="screen" data-steps="1">
  <h1>Digital twins need infrastructure</h1>
  <div class="fig"><svg viewBox="0 0 1136 446" width="1136" height="446" id="loop"></svg></div>
-<div class="cap">Partner data runs through the loop and comes out as an audited twin model for trials.</div>
+<div class="cap">Every batch of partner data is built into twins and audited the same way before it reaches a trial.</div>
 </section>
 
 <section class="screen" data-steps="1">
@@ -219,22 +219,20 @@ const K={ink:'#0f2747',soft:'#5b6f86',line:'#c9d5e0',twin:'#0b8c86',std:'#8b9bb0
 })();
 
 /* loop */
-const LG={};(function(){const s=document.getElementById('loop'),cx=600,cy=215,rx=300,ry=165;Object.assign(LG,{cx,cy,rx,ry});
- el(s,'ellipse',{cx,cy,rx,ry,fill:'none',stroke:K.twin,'stroke-width':2.5,'stroke-dasharray':'2 8','stroke-linecap':'round'});
- const N=[['1','Consent and intake','Data enters with consent'],['2','Learn','From many patients'],['3','Personalise','A twin for one person'],
-  ['4','Keep in sync','Updates with new readings'],['5','Prove','Checked on unseen patients'],['6','Use','Trials, then monitoring']];
- const pos=[];N.forEach((n,i)=>{const a=(210+60*i)*Math.PI/180,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);pos.push([x,y]);
-  const rep=false;el(s,'rect',{x:x-104,y:y-30,width:250,height:60,rx:30,fill:'#fff',stroke:rep?K.twin:K.ink,'stroke-width':2});
-  el(s,'circle',{cx:x-74,cy:y,r:17,fill:rep?K.twin:K.ink});el(s,'text',{x:x-74,y:y+6,'text-anchor':'middle',style:'font-size:16px;font-weight:600;fill:#fff'},n[0]);
-  el(s,'text',{x:x-48,y:y+6,style:'font-size:18px;font-weight:600'},n[1])});
- const box=(y,t1,t2,hi)=>{el(s,'rect',{x:0,y,width:150,height:64,rx:12,fill:hi?'#e7f4f3':'#fff',stroke:hi?K.twin:K.std,'stroke-width':2});
-  el(s,'text',{x:75,y:y+38,'text-anchor':'middle',style:'font-size:17px;font-weight:600'},t1)};
- box(pos[0][1]-32,'Data partner','brings patient data',true);box(pos[5][1]-32,'Trial sponsor','runs smaller trials',false);
- const arr=(x1,y,x2,col)=>{el(s,'line',{x1,y1:y,x2:x2-8,y2:y,stroke:col,'stroke-width':2.5});el(s,'path',{d:`M${x2-10},${y-6} l8,6 l-8,6`,fill:'none',stroke:col,'stroke-width':2.5})};
- arr(152,pos[0][1],pos[0][0]-106,K.twin);LG.pos=pos;LG.nodes=[...s.querySelectorAll('rect')].slice(0,6);el(s,'g',{id:'loopAnim'});
- el(s,'line',{x1:pos[5][0]-106,y1:pos[5][1],x2:160,y2:pos[5][1],stroke:K.ink,'stroke-width':2.5});el(s,'path',{d:`M${162},${pos[5][1]-6} l-8,6 l8,6`,fill:'none',stroke:K.ink,'stroke-width':2.5});
-
+const LG={};(function(){const s=document.getElementById('loop');s.style.overflow='visible';
+ const by=385,st=[330,568,806],names=['Prepare','Build','Audit'],SC=1.85;Object.assign(LG,{by,st,SC});
+ el(s,'rect',{x:176,y:by-2,width:784,height:18,rx:9,fill:'#e3e9ef'});
+ for(let x=196;x<960;x+=56)el(s,'circle',{cx:x,cy:by+26,r:8,fill:'#fff',stroke:'#c9d5e0','stroke-width':2});
+ st.forEach((x,i)=>{el(s,'path',{d:`M${x-92},${by-4} V${by-200} Q${x-92},${by-214} ${x-78},${by-214} H${x+78} Q${x+92},${by-214} ${x+92},${by-200} V${by-4}`,fill:'#f6f8fa',stroke:K.ink,'stroke-width':2.5});
+  el(s,'text',{x,y:by-230,'text-anchor':'middle',style:'font-size:28px;font-weight:600'},names[i])});
+ el(s,'rect',{x:0,y:by-164,width:170,height:160,rx:12,fill:'#e7f4f3',stroke:K.twin,'stroke-width':2});
+ el(s,'text',{x:85,y:by-130,'text-anchor':'middle',style:'font-size:19px;font-weight:600'},'Data partner');
+ const sb=el(s,'rect',{x:966,y:by-164,width:170,height:160,rx:12,fill:'#fff',stroke:K.std,'stroke-width':2});sb.id='sponsorBox';
+ el(s,'text',{x:1051,y:by-130,'text-anchor':'middle',style:'font-size:19px;font-weight:600'},'Trial sponsor');
+ el(s,'g',{id:'belt'});const src=el(s,'g',{});el(s,'g',{id:'loopAnim'});
+ LG.src=src;
 })();
+setTimeout(()=>animLoop(performance.now()),0);
 
 /* person */
 const PE={s1:101,s2:130,s3:120,fb:136,ft:119};
@@ -276,22 +274,31 @@ function drawPerson(){const s=document.getElementById('person');s.innerHTML='';
 
 /* loop animation */
 let loopT0=null;
-function animLoop(now){const g=document.getElementById('loopAnim');
- if(cur!==3||step<1){g.innerHTML='';loopT0=null;LG.nodes.forEach(n=>n.setAttribute('fill','#fff'));return}
- if(loopT0==null)loopT0=now;const t=(now-loopT0)/1000;g.innerHTML='';const {cx,cy,rx,ry,pos}=LG;
- const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,k=ease(Math.min(1,t/6));
- const ept=a=>{const r=a*Math.PI/180;return[cx+rx*Math.cos(r),cy+ry*Math.sin(r)]};
- let d='';for(let i=0;i<=80;i++){const p=ept(210+300*k*i/80);d+=(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)}
- el(g,'path',{d,fill:'none',stroke:K.twin,'stroke-width':3.5,'stroke-linecap':'round'});
- LG.nodes.forEach((n,j)=>n.setAttribute('fill',k*5+.01>=j?'#e7f4f3':'#fff'));
- g.parentNode.appendChild(g);LG.nodes.forEach(n=>n.parentNode.appendChild(n));
- [...document.getElementById('loop').querySelectorAll('circle,text')].forEach(n=>n.parentNode.appendChild(n));
- const st=Math.min(1,Math.max(0,(t-6.4)/.8));
- if(st>0){const sx=40,sy=pos[5][1]-66,sg=el(g,'g',{opacity:st,transform:`translate(${sx},${sy}) scale(${.85+.15*st})`});
-  el(sg,'circle',{r:26,fill:'#fff',stroke:K.twin,'stroke-width':2.5});
-  el(sg,'path',{d:'M-10,0 l7,7 l13,-14',fill:'none',stroke:K.twin,'stroke-width':3.5,'stroke-linecap':'round','stroke-linejoin':'round'});
-  el(sg,'text',{x:42,y:6,style:'font-size:17px;font-weight:600;fill:'+K.twin},'Audited')}
- if(t<7.4)requestAnimationFrame(animLoop)}
+function glyphs(g,x,y,s){const T='#0b8c86',A='#d9892b',B='#2f5d8a';
+ el(g,'rect',{x:x-16*s,y:y-16*s,width:14*s,height:12*s,rx:2*s,fill:'#fff',stroke:T,'stroke-width':2});el(g,'polyline',{points:`${x-14.5*s},${y-5.5*s} ${x-10.5*s},${y-10*s} ${x-7.5*s},${y-7*s} ${x-6*s},${y-8.5*s} ${x-3.5*s},${y-5.5*s}`,fill:'none',stroke:T,'stroke-width':1.8,'stroke-linejoin':'round'});el(g,'circle',{cx:x-5.5*s,cy:y-12.5*s,r:1.4*s,fill:T});
+ el(g,'path',{d:`M${x+5*s},${y-16*s} v11 a3,3 0 0 0 6,0 v-11 Z`.replace('v11',`v${11*s}`).replace('a3,3',`a${3*s},${3*s}`).replace('6,0',`${6*s},0`).replace('v-11',`v${-11*s}`),fill:'#fff',stroke:A,'stroke-width':2});
+ el(g,'rect',{x:x+5*s+1,y:y-10*s,width:6*s-2,height:6*s,fill:A,rx:1});
+ el(g,'polyline',{points:`${x-14*s},${y+8*s} ${x-8*s},${y+8*s} ${x-5*s},${y+2*s} ${x-1*s},${y+13*s} ${x+3*s},${y+5*s} ${x+6*s},${y+8*s} ${x+14*s},${y+8*s}`,fill:'none',stroke:B,'stroke-width':2.2,'stroke-linejoin':'round','stroke-linecap':'round'})}
+function item(g,x,y,k){
+ if(k===0)glyphs(g,x,y,1);
+ else if(k===1){el(g,'rect',{x:x-22,y:y-22,width:44,height:42,rx:8,fill:'#fff',stroke:K.ink,'stroke-width':2});glyphs(g,x,y,.8)}
+ else{el(g,'circle',{cx:x+9,cy:y-9,r:13,fill:'#fff',stroke:K.twin,'stroke-width':2.5});el(g,'circle',{cx:x,cy:y,r:13,fill:K.ink});
+  if(k===3){el(g,'circle',{cx:x+16,cy:y+12,r:10,fill:K.twin});el(g,'path',{d:`M${x+11},${y+12} l3.5,3.5 l6,-7`,fill:'none',stroke:'#fff','stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'})}}}
+function animLoop(now){const g=document.getElementById('loopAnim'),bl=document.getElementById('belt'),sp=document.getElementById('sponsorBox');
+ const {by,st,SC}=LG;const put=(p,x,y,k,o)=>{const q=el(p,'g',{transform:`translate(${x},${y}) scale(${SC})`,opacity:o==null?1:o});item(q,0,0,k)};
+ if(!LG.srcDone){const q=el(LG.src,'g',{transform:`translate(85,${by-62}) scale(2.4)`});item(q,0,0,0);LG.srcDone=1}
+ if(cur!==3||step<1){g.innerHTML='';bl.innerHTML='';loopT0=null;sp.setAttribute('fill','#fff');sp.setAttribute('stroke',K.std);return}
+ if(loopT0==null)loopT0=now;const t=(now-loopT0)/1000;g.innerHTML='';bl.innerHTML='';
+ const starts=[0,2.2,4.4],D=6,X0=85,X1=1000,run=t<starts[2]+D,off=(t*70)%28;
+ if(run)for(let x=180+off;x<956;x+=28)el(bl,'line',{x1:x,x2:x,y1:by+2,y2:by+13,stroke:'#c9d5e0','stroke-width':2});
+ const x0=X0+(t-starts[0])/D*(X1-X0);
+ st.forEach((sx,i)=>{if(x0>=sx+40){const o=Math.min(1,(x0-sx-40)/40);put(g,sx,by-110,i+1,o);el(g,'text',{x:sx,y:by+66,'text-anchor':'middle',opacity:o,style:'font-size:21px;font-weight:600;fill:'+(i===2?K.twin:K.ink)},['Data','Twin model','Trial-ready'][i])}});
+ let arrived=0;starts.forEach(t0=>{const u=(t-t0)/D;if(u<0)return;if(u>=1){arrived++;return}
+  const x=X0+(X1-X0)*u,y=x<176?by-62+18*((x-X0)/(176-X0)):by-44,k=x>=st[2]?3:x>=st[1]?2:x>=st[0]?1:0;put(g,x,y,k,Math.min(1,(1-u)*14))});
+ sp.setAttribute('fill',arrived?'#e7f4f3':'#fff');sp.setAttribute('stroke',arrived?K.twin:K.std);
+ for(let i=0;i<arrived;i++){const q=el(g,'g',{transform:`translate(${999+i*50},${by-62}) scale(1.3)`});item(q,0,0,3)}
+
+ if(t<starts[2]+D+.8)requestAnimationFrame(animLoop)}
 
 /* end field */
 function drawEnd(){const c=document.getElementById('endField'),x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,500,500);
