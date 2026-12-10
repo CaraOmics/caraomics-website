@@ -151,7 +151,10 @@ function stepF(t,dt){
 
 function draw(t){
  g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,W,H);
- if(patientT!=null){const la=cl((t-(TT()+3.3))/.9);if(la>0){g.globalAlpha=la;g.fillStyle=rgb(INK);g.font='600 30px "Segoe UI",system-ui,sans-serif';g.fillText('From many patients a forecast for one',72,664);g.globalAlpha=1}}
+ {g.font='600 30px "Segoe UI",system-ui,sans-serif';g.fillStyle=rgb(INK);const p1='From many patients, ',a1=cl((t-1.2)/.8);
+  if(a1>0){g.globalAlpha=a1;g.fillText(p1,72,664)}
+  if(patientT!=null){const a2=cl((t-patientT)/.8);if(a2>0){g.globalAlpha=a2;g.fillStyle=rgb(TWIN);g.fillText('a forecast for one',72+g.measureText(p1).width,664)}}
+  g.globalAlpha=1}
  const pt=patientT!=null?cl((t-patientT)/.5):0;
  if(pt>0){const rg=g.createRadialGradient(P[0],P[1],0,P[0],P[1],70);rg.addColorStop(0,'rgba(15,39,71,.12)');rg.addColorStop(1,'rgba(15,39,71,0)');
   g.globalAlpha=pt;g.fillStyle=rg;g.fillRect(P[0]-70,P[1]-70,140,140);g.globalAlpha=1}
