@@ -64,7 +64,7 @@ svg text{font-family:inherit;fill:var(--ink)}
  <h1>Our testing on open data</h1>
  <div class="fig"><svg viewBox="0 0 1136 446" width="1136" height="446" id="person"></svg></div>
  <div class="note">A woman aged 47 from the Framingham Heart Study teaching data. Systolic blood pressure in mmHg.</div>
-<div class="cap">One woman from open data: the standard forecast said 136, her twin said 119, and she came in at 120.</div>
+<div class="cap">One woman from open data: the usual prediction said 136, her twin said 119, and she came in at 120.</div>
 </section>
 
 <section class="screen" data-steps="1">
@@ -238,8 +238,9 @@ setTimeout(()=>animLoop(performance.now()),0);
 const PE={s1:101,s2:130,s3:120,fb:136,ft:119};
 function drawPerson(){const s=document.getElementById('person');s.innerHTML='';
  const X=[170,470,860],y=v=>400-(v-90)*6.2;
+ el(s,'text',{x:0,y:y(140)-34,style:'font-size:17px;font-weight:600;fill:'+K.soft},'Blood pressure');
  [100,120,140].forEach(v=>{el(s,'line',{x1:90,x2:1040,y1:y(v),y2:y(v),stroke:K.line});el(s,'text',{x:50,y:y(v)+5,style:'font-size:14px;fill:'+K.soft},v)});
- ['Six years earlier','Start of trial','End of trial'].forEach((t,i)=>el(s,'text',{x:X[i],y:436,'text-anchor':'middle',style:'font-size:17px'},t));
+ ['Six years earlier','Today','Six years later'].forEach((t,i)=>el(s,'text',{x:X[i],y:436,'text-anchor':'middle',style:'font-size:17px'},t));
  el(s,'polyline',{points:`${X[0]},${y(PE.s1)} ${X[1]},${y(PE.s2)}`,fill:'none',stroke:K.ink,'stroke-width':3});
  [[X[0],PE.s1],[X[1],PE.s2]].forEach(([x,v])=>{el(s,'circle',{cx:x,cy:y(v),r:9,fill:K.ink});el(s,'text',{x,y:y(v)-18,'text-anchor':'middle',style:'font-size:28px;font-weight:600'},v)});
  const g1=el(s,'g',{'data-step':1});const L=Math.hypot(X[2]-X[1],y(PE.s3)-y(PE.s2));
@@ -249,11 +250,11 @@ function drawPerson(){const s=document.getElementById('person');s.innerHTML='';
  const g2=el(s,'g',{'data-step':2});
  el(g2,'line',{x1:X[1],y1:y(PE.s2),x2:X[2],y2:y(PE.fb),stroke:K.std,'stroke-width':2.5,'stroke-dasharray':'7 7'});
  el(g2,'circle',{cx:X[2],cy:y(PE.fb),r:10,fill:'#fff',stroke:K.std,'stroke-width':3});
- el(g2,'text',{x:X[2]+22,y:y(PE.fb)+6,style:'font-size:17px'},'Standard forecast '+PE.fb);
+ el(g2,'text',{x:X[2]+22,y:y(PE.fb)+6,style:'font-size:17px'},'Usual prediction '+PE.fb);
  const g3=el(s,'g',{'data-step':3});
  el(g3,'line',{x1:X[1],y1:y(PE.s2),x2:X[2],y2:y(PE.ft),stroke:K.twin,'stroke-width':3,'stroke-dasharray':'7 7'});
  el(g3,'circle',{cx:X[2],cy:y(PE.ft),r:10,fill:K.twin});
- el(g3,'text',{x:X[2]+24,y:y(PE.ft)+30,style:'font-size:18px;font-weight:600;fill:'+K.twin},'Twin forecast '+PE.ft);
+ el(g3,'text',{x:X[2]+24,y:y(PE.ft)+30,style:'font-size:18px;font-weight:600;fill:'+K.twin},'Twin prediction '+PE.ft);
  const on=step>=1;requestAnimationFrame(()=>requestAnimationFrame(()=>s.querySelectorAll('[data-step]').forEach(n=>n.classList.toggle('show',on||+n.dataset.step<=0))))}
 
 /* levers */
