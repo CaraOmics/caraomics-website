@@ -151,10 +151,10 @@ function stepF(t,dt){
 
 function draw(t){
  g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,W,H);
- {g.font='600 30px "Segoe UI",system-ui,sans-serif';const p1='From many patients, ',p2='a forecast for one';
-  const n1=Math.floor(p1.length*cl((t-1.2)/1.4)),n2=Math.floor(p2.length*cl((t-14.4)/1.7));
-  g.fillStyle=rgb(INK);g.fillText(p1.slice(0,n1),72,664);
-  if(n2>0){g.fillStyle=rgb(TWIN);g.fillText(p2.slice(0,n2),72+g.measureText(p1).width,664)}}
+ {g.font='600 30px "Segoe UI",system-ui,sans-serif';const p1='From many patients, ',a1=cl((t-13)/.7);
+  if(a1>0){g.globalAlpha=a1;g.fillStyle=rgb(INK);g.fillText(p1,72,664)}
+  if(patientT!=null){const a2=cl((t-patientT)/.7);if(a2>0){g.globalAlpha=a2;g.fillStyle=rgb(TWIN);g.fillText('a forecast for one',72+g.measureText(p1).width,664)}}
+  g.globalAlpha=1}
  const pt=patientT!=null?cl((t-patientT)/.5):0;
  if(pt>0){const rg=g.createRadialGradient(P[0],P[1],0,P[0],P[1],70);rg.addColorStop(0,'rgba(15,39,71,.12)');rg.addColorStop(1,'rgba(15,39,71,0)');
   g.globalAlpha=pt;g.fillStyle=rg;g.fillRect(P[0]-70,P[1]-70,140,140);g.globalAlpha=1}
